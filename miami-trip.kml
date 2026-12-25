@@ -2,7 +2,7 @@
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
     <name>South Florida &amp; Keys Road Trip (Mon Dec 28 – Thu Dec 31, 2026)</name>
-    <description><![CDATA[Justin & Ryan · Fort Lauderdale → Miami → Key Largo → Everglades (US-41) → Naples<br/>Arriving FLL Mon Dec 28 at 8:00 PM · Anchor Event: Revs Institute (Naples) Thu Dec 31 at 12:00 PM]]></description>
+    <description><![CDATA[Justin & Ryan · FLL → Scenic A1A → Miami → Key Largo → Everglades (US-41) → Naples<br/>Arriving FLL Mon Dec 28 at 8:00 PM · Anchor Event: Revs Institute (Naples) Thu Dec 31 at 12:00 PM]]></description>
     <Style id="pin-day1">
       <IconStyle>
         <scale>1.1</scale>
@@ -51,7 +51,13 @@
         <width>5</width>
       </LineStyle>
     </Style>
-    <Style id="line-route-day2">
+    <Style id="line-route-day2-a1a">
+      <LineStyle>
+        <color>ee1673f9</color>
+        <width>5</width>
+      </LineStyle>
+    </Style>
+    <Style id="line-route-day2-south">
       <LineStyle>
         <color>ee0c58ea</color>
         <width>5</width>
@@ -77,10 +83,10 @@
     </Style>
     <Folder>
       <name>Day 1 · Mon, Dec 28 — Touchdown in Fort Lauderdale</name>
-      <description><![CDATA[Land at FLL at 8:00 PM, grab the rental car (~8:45 PM), and either crash 12 mins away on Las Olas Blvd or push ~40 mins south to Coconut Grove/Brickell while evening traffic is light.<br/><br/>Turn-by-turn route: https://www.google.com/maps/dir/Fort+Lauderdale-Hollywood+International+Airport,+FL/100+E+Las+Olas+Blvd,+Fort+Lauderdale,+FL+33301/3000+Florida+Ave,+Miami,+FL+33133]]></description>
+      <description><![CDATA[Land at FLL at 8:00 PM, grab the rental car (~8:45 PM), and crash 12 mins away on Las Olas Blvd so you're perfectly positioned to start Tuesday morning cruising south down scenic A1A.<br/><br/>Turn-by-turn route: https://www.google.com/maps/dir/Fort+Lauderdale-Hollywood+International+Airport,+FL/100+E+Las+Olas+Blvd,+Fort+Lauderdale,+FL+33301]]></description>
       <Placemark>
         <name>Fort Lauderdale-Hollywood Int&apos;l Airport (FLL)</name>
-        <description><![CDATA[<b>Mon Dec 28 · 8:00 PM</b> · Logistics<br/>Address: 100 Terminal Dr, Fort Lauderdale, FL 33315<br/>Our South Florida launchpad! We touch down at 8:00 PM, grab our bags, and head straight to the Rental Car Center (connected right at the airport) to pick up our road-trip wheels for the next three days.<br/>Tip: Expect ~45 min from landing to rolling out of the rental garage. Check Sixt or Turo at FLL if we want a fun road-trip car for the Keys & Everglades!<br/>Website: https://www.broward.org/Airport<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=26.0725,-80.1528]]></description>
+        <description><![CDATA[<b>Mon Dec 28 · 8:00 PM</b> · Logistics<br/>Address: 100 Terminal Dr, Fort Lauderdale, FL 33315<br/>Our South Florida launchpad! We touch down at 8:00 PM, grab our bags, and head straight to the Rental Car Center (connected right at the airport) to pick up our road-trip wheels for the next three days.<br/>Tip: Expect ~45 min from landing to rolling out of the rental garage. Check Sixt or Turo at FLL if we want a fun coastal-cruising car!<br/>Website: https://www.broward.org/Airport<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=26.0725,-80.1528]]></description>
         <styleUrl>#pin-anchor</styleUrl>
         <Point>
           <coordinates>-80.1528,26.0725,0</coordinates>
@@ -88,36 +94,76 @@
       </Placemark>
       <Placemark>
         <name>Las Olas Boulevard (Fort Lauderdale)</name>
-        <description><![CDATA[<b>Mon Dec 28 · 9:15 PM (if staying FLL)</b> · Dining & Stroll<br/>Address: E Las Olas Blvd, Fort Lauderdale, FL 33301<br/>Fort Lauderdale's signature palm-lined strip—just 12 minutes from FLL—packed with open-air patios, late-night restaurants, gelato spots, and yachts gliding along the Intracoastal canals. It's an easy, lively place to stretch our legs and grab a late arrival dinner on Night 1.<br/>Tip: Great late arrival bite if staying in FLL: Louie Bossi's (wood-fired pizza/Italian, open late) or Rocco's Tacos right on the boulevard.<br/>Website: https://www.lasolasboulevard.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Las+Olas+Boulevard+Fort+Lauderdale+FL]]></description>
+        <description><![CDATA[<b>Mon Dec 28 · 9:15 PM</b> · Dining & Stroll<br/>Address: E Las Olas Blvd, Fort Lauderdale, FL 33301<br/>Fort Lauderdale's signature palm-lined strip—just 12 minutes from FLL—packed with open-air patios, late-night restaurants, gelato spots, and yachts gliding along the canals. Leads straight east onto Fort Lauderdale Beach and Highway A1A the next morning.<br/>Tip: Great late arrival bite: Louie Bossi's (wood-fired pizza/Italian, open late) or Rocco's Tacos right on the boulevard.<br/>Website: https://www.lasolasboulevard.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Las+Olas+Boulevard+Fort+Lauderdale+FL]]></description>
         <styleUrl>#pin-day1</styleUrl>
         <Point>
           <coordinates>-80.138,26.119,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
-        <name>Day 1 · Arrival (FLL → Las Olas or Miami)</name>
-        <description><![CDATA[6 mi to Las Olas · 32 mi to Coconut Grove · 12 min to Las Olas · 40 min to Grove]]></description>
+        <name>Day 1 · Arrival (FLL → Las Olas)</name>
+        <description><![CDATA[6 mi · 12–15 min]]></description>
         <styleUrl>#line-route-day1</styleUrl>
         <LineString>
           <tessellate>1</tessellate>
-          <coordinates>-80.1528,26.0725,0 -80.1418,26.1188,0 -80.1528,26.0725,0 -80.165,25.986,0 -80.1571,25.9145,0 -80.2001,25.8037,0 -80.2415,25.729,0</coordinates>
+          <coordinates>-80.1528,26.0725,0 -80.145,26.101,0 -80.1418,26.1188,0</coordinates>
         </LineString>
       </Placemark>
     </Folder>
     <Folder>
-      <name>Day 2 · Tue, Dec 29 — Miami, Micro Center &amp; Key Largo Sunset</name>
-      <description><![CDATA[Morning in Wynwood + Walt Grace Vintage (opens 11 AM Tue!), Cuban lunch at Versailles, PC-paradise stop at Micro Center Miami, then cruise south to Key Largo for Florida Bay sunset & Key Lime Pie.<br/><br/>Turn-by-turn route: https://www.google.com/maps/dir/300+NW+26th+St,+Miami,+FL+33127/3555+SW+8th+St,+Miami,+FL+33135/7795+W+Flagler+St,+Miami,+FL+33144/102601+Overseas+Hwy,+Key+Largo,+FL+33037/103900+Overseas+Hwy,+Key+Largo,+FL+33037/99336+Overseas+Hwy,+Key+Largo,+FL+33037]]></description>
+      <name>Day 2 · Tue, Dec 29 — Scenic A1A Drive → Miami &amp; Micro Center → Key Largo</name>
+      <description><![CDATA[Cruise oceanfront A1A through Dania Beach, Hollywood (Anne Kolb tower & Broadwalk), and Haulover Inlet, then cut inland before slow South Beach traffic into Wynwood, Walt Grace Vintage, Versailles, Micro Center, and south via Old Cutler/Coral Castle to Key Largo sunset!<br/><br/>Turn-by-turn route: https://www.google.com/maps/dir/100+E+Las+Olas+Blvd,+Fort+Lauderdale,+FL+33301/6503+N+Ocean+Dr,+Dania+Beach,+FL+33004/751+Sheridan+St,+Hollywood,+FL+33019/200+Johnson+St,+Hollywood,+FL+33019/10800+Collins+Ave,+Miami+Beach,+FL+33154/300+NW+26th+St,+Miami,+FL+33127/3555+SW+8th+St,+Miami,+FL+33135/7795+W+Flagler+St,+Miami,+FL+33144/28655+S+Dixie+Hwy,+Homestead,+FL+33033/103900+Overseas+Hwy,+Key+Largo,+FL+33037]]></description>
+      <Placemark>
+        <name>Dr. Von D. Mizell-Eula Johnson State Park (A1A · Dania)</name>
+        <description><![CDATA[<b>Tue Dec 29 · 8:45 AM (A1A Drive)</b> · Park & Scenic A1A<br/>Address: 6503 N Ocean Dr, Dania Beach, FL 33004<br/>A rare undeveloped stretch of barrier-island beach right along A1A just south of Port Everglades. From the north jetty you can watch towering cruise ships and mega-yachts glide right past the beach, plus walk shaded coastal hammock boardwalks away from the high-rises.<br/>Tip: Open 8 AM to sunset ($6/car). Even a quick 15-minute drive through the park road is super scenic right off A1A!<br/>Website: https://www.floridastateparks.org/mizell<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Dr+Von+D+Mizell+Eula+Johnson+State+Park+Dania+Beach+FL]]></description>
+        <styleUrl>#pin-day2</styleUrl>
+        <Point>
+          <coordinates>-80.1106,26.0847,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Anne Kolb Nature Center &amp; 68-ft Tower (Hollywood)</name>
+        <description><![CDATA[<b>Tue Dec 29 · 9:15 AM (Opens 9 AM)</b> · Park & Museum<br/>Address: 751 Sheridan St, Hollywood, FL 33019<br/>A hidden gem just 2 minutes off A1A in Hollywood spanning 1,500 acres of coastal mangrove wetlands. Climb the 68-foot observation tower for sweeping views of the Atlantic Ocean and Intracoastal skyline, then pop inside the small coastal nature museum & 3,500-gallon saltwater aquarium.<br/>Tip: Trails open at 8 AM; exhibit hall/aquarium opens 9 AM–5 PM. Free/tiny entry fee and an awesome quick Hollywood stop!<br/>Website: https://www.broward.org/parks/annekolbnaturecenter/Pages/Default.aspx<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Anne+Kolb+Nature+Center+751+Sheridan+St+Hollywood+FL]]></description>
+        <styleUrl>#pin-day2</styleUrl>
+        <Point>
+          <coordinates>-80.1294,26.0463,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Hollywood Beach Broadwalk (A1A Ocean Cruise)</name>
+        <description><![CDATA[<b>Tue Dec 29 · 9:45 AM</b> · Scenic A1A<br/>Address: 200 Johnson St, Hollywood, FL 33019<br/>A classic retro-Florida 2.5-mile brick oceanfront promenade running parallel to A1A, lined with palm trees, surf shops, beachfront cafes, and lively street performers. Way more laid-back and driveable than South Beach—great for a slow window-down cruise or quick beachside coffee.<br/>Tip: A1A runs right along the beach here with great ocean views through the windshield—keep rolling south through Hallandale & Sunny Isles!<br/>Website: https://www.hollywoodfl.org<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Hollywood+Beach+Broadwalk+Hollywood+FL]]></description>
+        <styleUrl>#pin-day2</styleUrl>
+        <Point>
+          <coordinates>-80.119,26.0112,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Oleta River State Park (North Miami Beach)</name>
+        <description><![CDATA[<b>Tue Dec 29 · 10:15 AM</b> · Park & Nature<br/>Address: 3400 NE 163rd St, North Miami Beach, FL 33160<br/>Florida's largest urban park—over 1,000 acres of wild mangrove river, mountain-bike trails, kayak launches, and a calm sandy bay beach tucked right behind the Sunny Isles skyline. Feels like another planet despite being five minutes from high-rises and Prestige Imports.<br/>Tip: Open 8 AM–sundown ($6/car). Heads-up: gates can fill up mid-afternoon on holiday week, so morning is the best time!<br/>Website: https://www.floridastateparks.org/OletaRiver<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Oleta+River+State+Park+North+Miami+Beach+FL]]></description>
+        <styleUrl>#pin-day2</styleUrl>
+        <Point>
+          <coordinates>-80.1394,25.9188,0</coordinates>
+        </Point>
+      </Placemark>
       <Placemark>
         <name>Prestige Imports / Lamborghini Miami</name>
-        <description><![CDATA[<b>Tue Dec 29 · 9:45 AM (en route from FLL)</b> · Car Culture<br/>Address: 14800 Biscayne Blvd, North Miami Beach, FL 33181<br/>One of the most famous exotic car dealerships in the country, sitting right on Biscayne Boulevard between Fort Lauderdale and Miami. Even a quick 20-minute walkthrough puts you face-to-face with rare Lamborghinis, Paganis, Bugattis, and wild custom hypercars you almost never see in person.<br/>Tip: Super easy warm-up stop if we start Tuesday morning in Fort Lauderdale before heading into Wynwood.<br/>Website: https://www.prestigeimports.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Prestige+Imports+14800+Biscayne+Blvd+North+Miami+Beach+FL]]></description>
+        <description><![CDATA[<b>Tue Dec 29 · 10:15 AM (5 min from Oleta/A1A)</b> · Car Culture<br/>Address: 14800 Biscayne Blvd, North Miami Beach, FL 33181<br/>One of the most famous exotic car dealerships in the country, sitting just 5 minutes inland from Sunny Isles & Oleta River. Even a quick 15-minute walkthrough puts you face-to-face with rare Lamborghinis, Paganis, Bugattis, and wild custom hypercars you almost never see in person.<br/>Tip: Easy 5-minute side hop right off 163rd St before jumping back onto A1A for Haulover Inlet!<br/>Website: https://www.prestigeimports.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Prestige+Imports+14800+Biscayne+Blvd+North+Miami+Beach+FL]]></description>
         <styleUrl>#pin-day2</styleUrl>
         <Point>
           <coordinates>-80.1571,25.9145,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
+        <name>Haulover Park &amp; Haulover Inlet (A1A Boat Spotting)</name>
+        <description><![CDATA[<b>Tue Dec 29 · 10:30 AM (Last A1A Stop!)</b> · Park & Scenic A1A<br/>Address: 10800 Collins Ave, Miami Beach, FL 33154<br/>Right on A1A sits the internet-famous Haulover Inlet—one of the wildest boating channels in America, where massive center-consoles and yachts punch straight through churning Atlantic swells. The surrounding oceanfront park also has huge breezy kite-flying lawns and coastal pier views.<br/>Tip: Local traffic pro-tip: Right after Haulover & Bal Harbour (~96th St / Broad Causeway), cut west across the bay into Wynwood to completely dodge slow Mid-Beach & South Beach traffic!<br/>Website: https://www.miamidade.gov/global/service.page?Mduid_service=ser1467139399994649<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Haulover+Park+10800+Collins+Ave+Miami+Beach+FL]]></description>
+        <styleUrl>#pin-day2</styleUrl>
+        <Point>
+          <coordinates>-80.1285,25.8932,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
         <name>Wynwood Walls &amp; Arts District</name>
-        <description><![CDATA[<b>Tue Dec 29 · 10:15 AM</b> · Explore<br/>Address: 2516 NW 2nd Ave, Miami, FL 33127<br/>Miami's colorful outdoor street-art neighborhood where entire warehouse blocks are covered in giant murals by world-famous graffiti artists. Surrounding the gated Wynwood Walls museum are walkable blocks of indie sneaker shops, local cafes, and cool photo backdrops.<br/>Tip: Park once in a Wynwood garage and walk to both Wynwood Walls and Walt Grace Vintage (they're just 3 minutes apart).<br/>Website: https://thewynwoodwalls.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Wynwood+Walls+Miami+FL]]></description>
+        <description><![CDATA[<b>Tue Dec 29 · 11:00 AM</b> · Explore<br/>Address: 2516 NW 2nd Ave, Miami, FL 33127<br/>Miami's colorful outdoor street-art neighborhood—and a major real-life inspiration for GTA 6's mural-covered arts district—where entire warehouse blocks are painted by world-famous graffiti artists alongside indie sneaker shops and cafes.<br/>Tip: Park once in a Wynwood garage and walk to both Wynwood Walls and Walt Grace Vintage (they're just 3 minutes apart).<br/>Website: https://thewynwoodwalls.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Wynwood+Walls+Miami+FL]]></description>
         <styleUrl>#pin-day2</styleUrl>
         <Point>
           <coordinates>-80.1994,25.801,0</coordinates>
@@ -125,15 +171,31 @@
       </Placemark>
       <Placemark>
         <name>Walt Grace Vintage (Cars · Guitars · Cafe)</name>
-        <description><![CDATA[<b>Tue Dec 29 · 11:00 AM (Opens 11 AM)</b> · Car Culture<br/>Address: 300 NW 26th St, Miami, FL 33127<br/>A genuinely one-of-a-kind Wynwood gallery that blends three awesome worlds under one roof: museum-grade classic Porsches and Ferraris, walls of rare vintage electric guitars, and a killer specialty espresso bar. You can sip a coffee while checking out multi-million-dollar analog supercars up close.<br/>Tip: Closed Mondays, OPEN Tuesdays 11 AM – 7 PM — lines up right with Dec 29! Arrive right at 11 AM so we stay on schedule for Micro Center & Key Largo.<br/>Website: https://waltgracevintage.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Walt+Grace+Vintage+300+NW+26th+St+Miami+FL]]></description>
+        <description><![CDATA[<b>Tue Dec 29 · 11:30 AM (Opens 11 AM)</b> · Car Culture<br/>Address: 300 NW 26th St, Miami, FL 33127<br/>A genuinely one-of-a-kind Wynwood gallery that blends three awesome worlds under one roof: museum-grade classic Porsches and Ferraris, walls of rare vintage electric guitars, and a killer specialty espresso bar. You can sip a coffee while checking out multi-million-dollar analog supercars up close.<br/>Tip: Closed Mondays, OPEN Tuesdays 11 AM – 7 PM — lines up right with Dec 29!<br/>Website: https://waltgracevintage.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Walt+Grace+Vintage+300+NW+26th+St+Miami+FL]]></description>
         <styleUrl>#pin-day2</styleUrl>
         <Point>
           <coordinates>-80.2001,25.8037,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
+        <name>Venetian Causeway (GTA 6 &apos;Rialto Islands&apos; Cruise)</name>
+        <description><![CDATA[<b>Tue Dec 29 · Quick 10-Min Bay Loop from Wynwood</b> · GTA 6 · Scenic Drive<br/>Address: Venetian Causeway, Miami, FL 33139<br/>Featured prominently in the GTA 6 trailers as the 'Rialto Islands,' this historic chain of artificial islands and low-lying drawbridges stretches across Biscayne Bay between Downtown Miami and Miami Beach. Rockstar recreated it right down to the toll booth and waterfront mansions—super fun, low-stress car sightseeing just 5 minutes from Wynwood.<br/>Tip: Small toll ($2.25). Great quick bay cruise right out of Wynwood—and you can turn back before hitting South Beach traffic if Ocean Drive looks jammed!<br/>Website: https://www.miamidade.gov<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Venetian+Causeway+Miami+FL]]></description>
+        <styleUrl>#pin-day2</styleUrl>
+        <Point>
+          <coordinates>-80.165,25.791,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ocean Drive &amp; The Colony Hotel (GTA 6 &apos;Ocean Beach&apos;)</name>
+        <description><![CDATA[<b>Tue Dec 29 · Optional (Skip if South Beach is slow)</b> · GTA 6 · Optional Detour<br/>Address: 736 Ocean Dr, Miami Beach, FL 33139<br/>The iconic pastel neon Art Deco strip featured all over the GTA 6 trailers as 'Ocean Beach,' anchored by The Colony Hotel's glowing blue sign and classic palm-lined beachfront. Worth a quick look if traffic is moving, or skip cleanly if South Beach looks backed up—we'll make the game-time call!<br/>Tip: Check the live 🚦 Traffic toggle on this map before crossing to South Beach; real-life Ocean Drive is partially pedestrianized and slow during holiday week.<br/>Website: https://colonymiami.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=The+Colony+Hotel+736+Ocean+Dr+Miami+Beach+FL]]></description>
+        <styleUrl>#pin-day2</styleUrl>
+        <Point>
+          <coordinates>-80.1316,25.7775,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
         <name>Little Havana &amp; Versailles Cuban Bakery</name>
-        <description><![CDATA[<b>Tue Dec 29 · 12:15 PM</b> · Food & Culture<br/>Address: 3555 SW 8th St, Miami, FL 33135<br/>Opened in 1971 on Calle Ocho, Versailles is the unofficial town square of Cuban Miami. It's famous for crispy pressed Cuban sandwiches, medianoches, hot ham croquetas, guava pastelitos, and rocket-fuel Cuban coffee served straight from the walk-up window (ventanita).<br/>Tip: Hit the bakery counter & walk-up ventanita for a quick, authentic lunch — Micro Center is just 10 mins straight west from here!<br/>Website: https://www.versaillesrestaurant.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Versailles+Restaurant+3555+SW+8th+St+Miami+FL]]></description>
+        <description><![CDATA[<b>Tue Dec 29 · 12:30 PM</b> · Food & Culture<br/>Address: 3555 SW 8th St, Miami, FL 33135<br/>Opened in 1971 on Calle Ocho—the real-life inspiration for GTA 6's 'Little Cuba'—Versailles is the unofficial town square of Cuban Miami. Famous for crispy pressed Cuban sandwiches, medianoches, hot ham croquetas, guava pastelitos, and rocket-fuel Cuban coffee from the walk-up window.<br/>Tip: Hit the bakery counter & walk-up ventanita for a quick, authentic lunch — Micro Center is just 10 mins straight west from here!<br/>Website: https://www.versaillesrestaurant.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Versailles+Restaurant+3555+SW+8th+St+Miami+FL]]></description>
         <styleUrl>#pin-day2</styleUrl>
         <Point>
           <coordinates>-80.2528,25.765,0</coordinates>
@@ -141,23 +203,47 @@
       </Placemark>
       <Placemark>
         <name>Micro Center Miami (PC &amp; Tech Paradise)</name>
-        <description><![CDATA[<b>Tue Dec 29 · 1:15 PM (Open 10 AM – 9 PM)</b> · Tech & PC Gear<br/>Address: 7795 W Flagler St, Ste M31, Miami, FL 33144<br/>Basically Disneyland for PC builders and tech nerds—one of the few Micro Center stores in the country. Expect massive aisles of GPUs, custom mechanical keyboards you can test out, 3D printers, sim-racing rigs, DIY electronics, and legendary in-store-only CPU/motherboard bundle deals.<br/>Tip: Only 10 mins west of Versailles and right by SR-826 / Florida Turnpike for a clean shot straight south to Key Largo. Open Mon–Sat 10 AM–9 PM.<br/>Website: https://www.microcenter.com/locations/0068/miami-fl<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Micro+Center+7795+W+Flagler+St+Miami+FL+33144]]></description>
+        <description><![CDATA[<b>Tue Dec 29 · 1:15 PM (Open 10 AM – 9 PM)</b> · Tech & PC Gear<br/>Address: 7795 W Flagler St, Ste M31, Miami, FL 33144<br/>Basically Disneyland for PC builders and tech nerds—one of the few Micro Center stores in the country. Expect massive aisles of GPUs, custom mechanical keyboards you can test out, 3D printers, sim-racing rigs, DIY electronics, and legendary in-store-only CPU/motherboard bundle deals.<br/>Tip: Only 10 mins west of Versailles and right by SR-826 / Florida Turnpike for a clean shot south toward Old Cutler, Coral Castle & Key Largo.<br/>Website: https://www.microcenter.com/locations/0068/miami-fl<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Micro+Center+7795+W+Flagler+St+Miami+FL+33144]]></description>
         <styleUrl>#pin-day2</styleUrl>
         <Point>
           <coordinates>-80.32227,25.77231,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
+        <name>Matheson Hammock Park &amp; Old Cutler Drive (Coral Gables)</name>
+        <description><![CDATA[<b>Tue Dec 29 · 2:30 PM (Scenic Route South)</b> · Park & Scenic Drive<br/>Address: 9610 Old Cutler Rd, Coral Gables, FL 33156<br/>Tucked along Old Cutler Road—one of South Florida's most gorgeous canopy-tree drives shaded by giant banyans—this historic 1930s bayfront park features a famous circular coral-rock atoll lagoon naturally flushed by Biscayne Bay tides, a marina, and wide Miami skyline views.<br/>Tip: Open sunrise to sunset. Awesome scenic detour on the drive south if we want tree-lined coastal cruising instead of the Turnpike!<br/>Website: https://www.miamidade.gov/global/service.page?Mduid_service=ser146911529731649<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Matheson+Hammock+Park+Coral+Gables+FL]]></description>
+        <styleUrl>#pin-day2</styleUrl>
+        <Point>
+          <coordinates>-80.2644,25.7119,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
         <name>Rickenbacker Causeway &amp; Cape Florida (Optional)</name>
-        <description><![CDATA[<b>Tue Dec 29 · Optional Midday Detour</b> · Scenic Drive<br/>Address: 1200 Crandon Blvd, Key Biscayne, FL 33149<br/>Hands down the best scenic drive in Miami: crossing the sweeping Rickenbacker Causeway over Biscayne Bay with panoramic downtown skyline views all the way to the tip of Key Biscayne, home to an 1825 oceanfront lighthouse and quiet, palm-lined beach.<br/>Tip: Great 30-min scenic loop if we have extra midday time; skip if we'd rather spend longer at Micro Center and get to Key Largo with more daylight.<br/>Website: https://www.floridastateparks.org/parks-and-trails/bill-baggs-cape-florida-state-park<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Bill+Baggs+Cape+Florida+State+Park+Key+Biscayne+FL]]></description>
+        <description><![CDATA[<b>Tue Dec 29 · Optional Skyline Loop</b> · Park & Scenic Drive<br/>Address: 1200 Crandon Blvd, Key Biscayne, FL 33149<br/>Hands down the best skyline drive in Miami: crossing the sweeping Rickenbacker Causeway over Biscayne Bay all the way to the tip of Key Biscayne, home to an 1825 oceanfront lighthouse and quiet, palm-lined beach inside Bill Baggs State Park.<br/>Tip: Pick either this OR Matheson Hammock + Coral Castle so we still catch the 5:40 PM sunset in Key Largo!<br/>Website: https://www.floridastateparks.org/parks-and-trails/bill-baggs-cape-florida-state-park<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Bill+Baggs+Cape+Florida+State+Park+Key+Biscayne+FL]]></description>
         <styleUrl>#pin-day2</styleUrl>
         <Point>
           <coordinates>-80.1594,25.6736,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
+        <name>Coral Castle Museum (Homestead · On Way to Keys)</name>
+        <description><![CDATA[<b>Tue Dec 29 · 3:30 PM (Open til 8 PM)</b> · Museum<br/>Address: 28655 S Dixie Hwy, Homestead, FL 33033<br/>One of Florida's coolest, most mysterious little open-air museums, sitting right on US-1 before the Keys. Between 1923 and 1951, one 100-pound Latvian immigrant secretly hand-carved and moved over 1,100 tons of solid coral rock by himself—including a 9-ton stone gate balanced so precisely it pushes open with one finger.<br/>Tip: Open daily 9 AM–8 PM (last tour 7 PM). Takes about 40–50 minutes and sits literally on the road down to Key Largo!<br/>Website: https://coralcastle.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Coral+Castle+Museum+Homestead+FL]]></description>
+        <styleUrl>#pin-day2</styleUrl>
+        <Point>
+          <coordinates>-80.4444,25.5005,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Caribbean Club — Key Largo (GTA 6 &apos;The Rusty Anchor&apos;)</name>
+        <description><![CDATA[<b>Tue Dec 29 · 4:30 PM (2 mins from Sundowners!)</b> · GTA 6 Landmark<br/>Address: 104080 Overseas Hwy, Key Largo, FL 33037<br/>THE famous Key Largo waterfront dive bar that inspired 'The Rusty Anchor' in GTA 6's Leonida Keys (Key Lento)—and also where the classic 1948 Humphrey Bogart movie 'Key Largo' was filmed! Complete with its weathered bayside pier, sticker-plastered walls, old-school Florida vibe, and historic rooftop windmill aesthetic, it's become a huge IRL pilgrimage stop for GTA fans.<br/>Tip: Sits literally 2 minutes north of Pennekamp & Sundowners right on US-1! (Note: it's an old-school 21+ dive bar inside, so if Ryan's under 21 it's still an awesome quick outdoor pier/waterfront sunset photo & merch stop!)<br/>Website: https://www.caribbeanclubkl.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Caribbean+Club+104080+Overseas+Hwy+Key+Largo+FL]]></description>
+        <styleUrl>#pin-day2</styleUrl>
+        <Point>
+          <coordinates>-80.3944,25.1486,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
         <name>John Pennekamp Coral Reef State Park (Key Largo)</name>
-        <description><![CDATA[<b>Tue Dec 29 · 3:45 PM (or Wed Morning)</b> · Florida Keys<br/>Address: 102601 Overseas Hwy, Key Largo, FL 33037<br/>America's first undersea state park, protecting miles of living coral reefs and crystal-clear turquoise water right off Key Largo. You can hop on a glass-bottom boat tour, rent clear kayaks through mangrove tunnels, or snorkel right off Cannon Beach.<br/>Tip: If US-1's 18-Mile Stretch backs up during holiday week, take scenic Card Sound Road (small toll) into northern Key Largo. Or hit Pennekamp first thing Wed morning if we sleep in Key Largo!<br/>Website: https://pennekamppark.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=John+Pennekamp+Coral+Reef+State+Park+Key+Largo+FL]]></description>
+        <description><![CDATA[<b>Tue Dec 29 · Late Afternoon (or Wed Morning)</b> · Park & Florida Keys<br/>Address: 102601 Overseas Hwy, Key Largo, FL 33037<br/>America's first undersea state park, protecting miles of living coral reefs and crystal-clear turquoise water right off Key Largo. You can hop on a glass-bottom boat tour, rent clear kayaks through mangrove tunnels, or snorkel right off Cannon Beach.<br/>Tip: If US-1's 18-Mile Stretch backs up during holiday week, take scenic Card Sound Road (small toll) into northern Key Largo. Or hit Pennekamp first thing Wed morning!<br/>Website: https://pennekamppark.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=John+Pennekamp+Coral+Reef+State+Park+Key+Largo+FL]]></description>
         <styleUrl>#pin-day2</styleUrl>
         <Point>
           <coordinates>-80.405,25.12,0</coordinates>
@@ -180,18 +266,27 @@
         </Point>
       </Placemark>
       <Placemark>
-        <name>Day 2 · Miami Discovery + Micro Center → Key Largo Sunset</name>
-        <description><![CDATA[~82 mi (Wynwood → Versailles → Micro Center → Key Largo) · ~1h 55m total drive time]]></description>
-        <styleUrl>#line-route-day2</styleUrl>
+        <name>Day 2A · Scenic A1A Coastal Cruise (FLL → Hollywood → Haulover → Wynwood, Skipping South Beach)</name>
+        <description><![CDATA[~30 mi · ~1 hr scenic oceanfront drive]]></description>
+        <styleUrl>#line-route-day2-a1a</styleUrl>
         <LineString>
           <tessellate>1</tessellate>
-          <coordinates>-80.2001,25.8037,0 -80.1994,25.801,0 -80.2528,25.765,0 -80.3223,25.7723,0 -80.355,25.635,0 -80.445,25.475,0 -80.445,25.355,0 -80.415,25.235,0 -80.405,25.12,0 -80.4283,25.1118,0 -80.444,25.092,0 -80.4723,25.0666,0</coordinates>
+          <coordinates>-80.1418,26.1188,0 -80.1106,26.0847,0 -80.1294,26.0463,0 -80.119,26.0112,0 -80.1394,25.9188,0 -80.1285,25.8932,0 -80.165,25.888,0 -80.2001,25.8037,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>Day 2B · Wynwood → Micro Center → Old Cutler / Coral Castle → Key Largo</name>
+        <description><![CDATA[~78 mi · ~1h 45m]]></description>
+        <styleUrl>#line-route-day2-south</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>-80.2001,25.8037,0 -80.2528,25.765,0 -80.3223,25.7723,0 -80.2644,25.7119,0 -80.4444,25.5005,0 -80.415,25.235,0 -80.405,25.12,0 -80.4283,25.1118,0 -80.444,25.092,0</coordinates>
         </LineString>
       </Placemark>
     </Folder>
     <Folder>
-      <name>Day 3 · Wed, Dec 30 — Key Largo → Everglades (US-41) → Naples</name>
-      <description><![CDATA[Head north up Krome Ave (skipping Miami traffic!) past Robert Is Here milkshakes directly onto Tamiami Trail (US-41) through the Everglades & Big Cypress, arriving in Naples in time for Gulf sunset.<br/><br/>Turn-by-turn route: https://www.google.com/maps/dir/99336+Overseas+Hwy,+Key+Largo,+FL+33037/19200+SW+344th+St,+Homestead,+FL+33034/22700+SW+8th+St,+Miami,+FL+33194/36000+SW+8th+St,+Miami,+FL+33194/52105+Tamiami+Trail+E,+Ochopee,+FL+34141/38090+Tamiami+Trail+E,+Ochopee,+FL+34141/1301+Gulf+Shore+Blvd+N,+Naples,+FL+34102/1200+5th+Ave+S,+Naples,+FL+34102]]></description>
+      <name>Day 3 · Wed, Dec 30 — Key Largo → Everglades Parks (US-41) → Naples</name>
+      <description><![CDATA[Head north up Krome Ave (skipping Miami traffic!) past Robert Is Here milkshakes onto Tamiami Trail (US-41) through Everglades NP, Big Cypress Oasis, Fakahatchee's ancient cypress boardwalk, and Ochopee—arriving in Naples for Gulf sunset.<br/><br/>Turn-by-turn route: https://www.google.com/maps/dir/99336+Overseas+Hwy,+Key+Largo,+FL+33037/19200+SW+344th+St,+Homestead,+FL+33034/22700+SW+8th+St,+Miami,+FL+33194/36000+SW+8th+St,+Miami,+FL+33194/52105+Tamiami+Trail+E,+Ochopee,+FL+34141/38090+Tamiami+Trail+E,+Ochopee,+FL+34141/27020+Tamiami+Trail+E,+Naples,+FL+34114/1301+Gulf+Shore+Blvd+N,+Naples,+FL+34102]]></description>
       <Placemark>
         <name>Robert Is Here Fruit Stand (Homestead · Krome Ave)</name>
         <description><![CDATA[<b>Wed Dec 30 · 9:30 AM</b> · Food & Culture<br/>Address: 19200 SW 344th St, Homestead, FL 33034<br/>A famous family-run tropical fruit stand that started in 1959 as a 6-year-old's roadside cucumber stand. Today it's legendary for ridiculously good fresh-fruit milkshakes (key lime, mango, guanabana, dragonfruit), exotic fruits you've never heard of, and an animal farm out back.<br/>Tip: Sits right off Krome Ave (FL-997), which takes us straight north from Key Largo onto US-41 Tamiami Trail while completely dodging Miami highway traffic!<br/>Website: https://www.robertishere.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Robert+Is+Here+19200+SW+344th+St+Homestead+FL]]></description>
@@ -201,8 +296,8 @@
         </Point>
       </Placemark>
       <Placemark>
-        <name>Coopertown Airboats (Everglades · US-41)</name>
-        <description><![CDATA[<b>Wed Dec 30 · 10:30 AM</b> · Everglades<br/>Address: 22700 SW 8th St, Miami, FL 33194<br/>The original Everglades airboat operator, running since 1945 right off Tamiami Trail. You climb aboard a loud, V8-powered flat-bottom boat with a massive airplane propeller on the back and skim at high speed across the open sawgrass marshes spotting wild gators and turtles.<br/>Tip: Right where Krome Ave hits US-41! To keep Day 3 chill, pick EITHER an airboat ride here OR biking/tram at Shark Valley—doing one plus Big Cypress makes Naples sunset effortless.<br/>Website: https://coopertownairboats.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Coopertown+Airboats+Miami+FL]]></description>
+        <name>Coopertown Airboats (Everglades · GTA 6 &apos;Grassrivers&apos;)</name>
+        <description><![CDATA[<b>Wed Dec 30 · 10:30 AM</b> · Everglades · GTA 6<br/>Address: 22700 SW 8th St, Miami, FL 33194<br/>The original Everglades airboat operator (since 1945) right in the real-life swamp region that inspired GTA 6's 'Grassrivers.' Climb aboard a loud, V8-powered flat-bottom boat with a massive airplane propeller on the back and skim at high speed across the open sawgrass spotting wild alligators.<br/>Tip: Right where Krome Ave hits US-41! To keep Day 3 chill, pick EITHER an airboat ride here OR biking/tram at Shark Valley—doing one plus Big Cypress & Fakahatchee makes Naples sunset effortless.<br/>Website: https://coopertownairboats.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Coopertown+Airboats+Miami+FL]]></description>
         <styleUrl>#pin-day3</styleUrl>
         <Point>
           <coordinates>-80.5613,25.7608,0</coordinates>
@@ -210,7 +305,7 @@
       </Placemark>
       <Placemark>
         <name>Shark Valley — Everglades National Park</name>
-        <description><![CDATA[<b>Wed Dec 30 · 11:45 AM</b> · Everglades<br/>Address: 36000 SW 8th St, Miami, FL 33194<br/>One of the coolest entrances to Everglades National Park, featuring a flat 15-mile paved loop where wild alligators literally sunbathe feet from the path. You can rent bikes or take the open-air tram out to a 65-foot concrete observation tower with 360-degree views over the endless River of Grass.<br/>Tip: Holiday week tip: the small parking lot fills up late morning. If the queue is long, Big Cypress Oasis 30 mins west gives us free, zero-wait close-up gators!<br/>Website: https://www.sharkvalleytramtours.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Shark+Valley+Visitor+Center+Everglades+FL]]></description>
+        <description><![CDATA[<b>Wed Dec 30 · 11:45 AM</b> · Park & Everglades<br/>Address: 36000 SW 8th St, Miami, FL 33194<br/>One of the coolest entrances to Everglades National Park, featuring a flat 15-mile paved loop where wild alligators literally sunbathe feet from the path. You can rent bikes or take the open-air tram out to a 65-foot concrete observation tower with 360-degree views over the endless River of Grass.<br/>Tip: Holiday week tip: the small parking lot fills up late morning. If the queue is long, Big Cypress Oasis & Fakahatchee boardwalk west down US-41 are free and zero-wait!<br/>Website: https://www.sharkvalleytramtours.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Shark+Valley+Visitor+Center+Everglades+FL]]></description>
         <styleUrl>#pin-day3</styleUrl>
         <Point>
           <coordinates>-80.7654,25.7569,0</coordinates>
@@ -218,7 +313,7 @@
       </Placemark>
       <Placemark>
         <name>Big Cypress Oasis Visitor Center</name>
-        <description><![CDATA[<b>Wed Dec 30 · 2:15 PM</b> · Everglades<br/>Address: 52105 Tamiami Trail E, Ochopee, FL 34141<br/>A totally free, effortless 15-minute road-trip stop right in the heart of Big Cypress National Preserve. Step out of the car onto a raised wooden boardwalk overlooking a clear canal that's almost always packed with massive basking alligators, gar, and wading birds.<br/>Tip: Zero admission fee, clean restrooms, and practically guaranteed close-up gator sightings steps from the parking lot.<br/>Website: https://www.nps.gov/bicy/index.htm<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Big+Cypress+Oasis+Visitor+Center+Ochopee+FL]]></description>
+        <description><![CDATA[<b>Wed Dec 30 · 2:00 PM</b> · Park & Everglades<br/>Address: 52105 Tamiami Trail E, Ochopee, FL 34141<br/>A totally free, effortless 15-minute road-trip stop right in the heart of Big Cypress National Preserve. Step out of the car onto a raised wooden boardwalk overlooking a clear canal that's almost always packed with massive basking alligators, gar, and wading birds.<br/>Tip: Zero admission fee, clean restrooms, and practically guaranteed close-up gator sightings steps from the parking lot.<br/>Website: https://www.nps.gov/bicy/index.htm<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Big+Cypress+Oasis+Visitor+Center+Ochopee+FL]]></description>
         <styleUrl>#pin-day3</styleUrl>
         <Point>
           <coordinates>-81.0335,25.8574,0</coordinates>
@@ -226,7 +321,7 @@
       </Placemark>
       <Placemark>
         <name>Clyde Butcher Big Cypress Gallery</name>
-        <description><![CDATA[<b>Wed Dec 30 · 2:40 PM</b> · Art & Nature<br/>Address: 52388 Tamiami Trail E, Ochopee, FL 34141<br/>Hidden right on Tamiami Trail is the gallery of Clyde Butcher—known as the 'Ansel Adams of the Everglades.' He wades chest-deep into the swamp with giant vintage view cameras to shoot jaw-dropping, wall-sized black-and-white prints of wild Florida.<br/>Tip: Literally 2 minutes past the Oasis Visitor Center right on US-41—easy 15-minute visual stop.<br/>Website: https://clydebutcher.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Clyde+Butcher+Big+Cypress+Gallery+Ochopee+FL]]></description>
+        <description><![CDATA[<b>Wed Dec 30 · 2:25 PM</b> · Museum & Art<br/>Address: 52388 Tamiami Trail E, Ochopee, FL 34141<br/>Hidden right on Tamiami Trail is the gallery of Clyde Butcher—known as the 'Ansel Adams of the Everglades.' He wades chest-deep into the swamp with giant vintage view cameras to shoot jaw-dropping, wall-sized black-and-white prints of wild Florida.<br/>Tip: Literally 2 minutes past the Oasis Visitor Center right on US-41—easy 15-minute visual stop.<br/>Website: https://clydebutcher.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Clyde+Butcher+Big+Cypress+Gallery+Ochopee+FL]]></description>
         <styleUrl>#pin-day3</styleUrl>
         <Point>
           <coordinates>-81.0475,25.8584,0</coordinates>
@@ -234,15 +329,23 @@
       </Placemark>
       <Placemark>
         <name>Ochopee Post Office (Smallest in the USA)</name>
-        <description><![CDATA[<b>Wed Dec 30 · 3:15 PM</b> · Roadside Stop<br/>Address: 38090 Tamiami Trail E, Ochopee, FL 34141<br/>Literally the smallest working U.S. Post Office in America—a tiny 7-by-8-foot white shed originally built to store tomato farm irrigation pipes. It still handles real mail for the surrounding swamp and makes for a hilarious 5-minute road-trip photo op.<br/>Tip: Just ~1 hour left to Naples from here!<br/>Website: https://www.nps.gov/bicy/index.htm<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Ochopee+Post+Office+FL]]></description>
+        <description><![CDATA[<b>Wed Dec 30 · 3:00 PM</b> · Roadside Stop<br/>Address: 38090 Tamiami Trail E, Ochopee, FL 34141<br/>Literally the smallest working U.S. Post Office in America—a tiny 7-by-8-foot white shed originally built to store tomato farm irrigation pipes. It still handles real mail for the surrounding swamp and makes for a hilarious 5-minute road-trip photo op.<br/>Tip: Right before Fakahatchee Strand Boardwalk!<br/>Website: https://www.nps.gov/bicy/index.htm<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Ochopee+Post+Office+FL]]></description>
         <styleUrl>#pin-day3</styleUrl>
         <Point>
           <coordinates>-81.3033,25.9014,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
+        <name>Big Cypress Bend Boardwalk (Fakahatchee Strand)</name>
+        <description><![CDATA[<b>Wed Dec 30 · 3:20 PM</b> · Park & Everglades<br/>Address: 27020 Tamiami Trail E, Naples, FL 34114<br/>Right on US-41 between Ochopee and Naples with zero detour, this gorgeous 2,000-foot elevated wooden boardwalk winds deep into an ancient, cathedral-like bald cypress swamp. It's famous as the 'Amazon of North America'—home to giant old-growth cypress trees, rare wild orchids, owls, gators, and Florida panthers.<br/>Tip: Open 8 AM–sunset, easy 30-minute flat stroll, way quieter than Shark Valley, and only ~45 mins from Downtown Naples!<br/>Website: https://www.floridastateparks.org/parks-and-trails/fakahatchee-strand-preserve-state-park<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Big+Cypress+Bend+Boardwalk+Fakahatchee+Strand+FL]]></description>
+        <styleUrl>#pin-day3</styleUrl>
+        <Point>
+          <coordinates>-81.3619,25.9506,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
         <name>Lowdermilk Park Beach (Gulf Sunset)</name>
-        <description><![CDATA[<b>Wed Dec 30 · 5:15 PM (Sunset ~5:40 PM)</b> · Sunset & Coast<br/>Address: 1301 Gulf Shore Blvd N, Naples, FL 34102<br/>One of Naples' best public beaches with wide sugar-white sand, calm turquoise Gulf water, and an unobstructed view facing straight west. Watching the sun sink directly into the Gulf of Mexico here is the perfect way to wrap up our cross-state drive.<br/>Tip: Heads-up: Naples Pier is closed for full reconstruction until July 2027, so Lowdermilk Park (or the beach end of 5th Ave S) is our top Gulf sunset spot!<br/>Website: https://www.naplesgov.com/parksrec/page/lowdermilk-park<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Lowdermilk+Park+Naples+FL]]></description>
+        <description><![CDATA[<b>Wed Dec 30 · 5:15 PM (Sunset ~5:40 PM)</b> · Park & Sunset<br/>Address: 1301 Gulf Shore Blvd N, Naples, FL 34102<br/>One of Naples' best public beachfront parks with wide sugar-white sand, calm turquoise Gulf water, and an unobstructed view facing straight west. Watching the sun sink directly into the Gulf of Mexico here is the perfect way to wrap up our cross-state drive.<br/>Tip: Heads-up: Naples Pier is closed for full reconstruction until July 2027, so Lowdermilk Park (or the beach end of 5th Ave S) is our top Gulf sunset spot!<br/>Website: https://www.naplesgov.com/parksrec/page/lowdermilk-park<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Lowdermilk+Park+Naples+FL]]></description>
         <styleUrl>#pin-day3</styleUrl>
         <Point>
           <coordinates>-81.811,26.1629,0</coordinates>
@@ -257,21 +360,21 @@
         </Point>
       </Placemark>
       <Placemark>
-        <name>Day 3 · Key Largo → Krome Ave → Tamiami Trail (US-41) → Naples</name>
-        <description><![CDATA[~176 mi · ~3h 30m straight · 5–6 hrs with Everglades stops]]></description>
+        <name>Day 3 · Key Largo → Krome Ave → Everglades &amp; Fakahatchee (US-41) → Naples</name>
+        <description><![CDATA[~176 mi · ~3h 30m straight · 5–6 hrs with park stops]]></description>
         <styleUrl>#line-route-day3-from-kl</styleUrl>
         <LineString>
           <tessellate>1</tessellate>
-          <coordinates>-80.444,25.092,0 -80.415,25.235,0 -80.458,25.385,0 -80.5019,25.4475,0 -80.482,25.585,0 -80.482,25.761,0 -80.5613,25.7608,0 -80.7654,25.7569,0 -80.875,25.762,0 -81.0335,25.8574,0 -81.0475,25.8584,0 -81.185,25.882,0 -81.3033,25.9014,0 -81.455,25.959,0 -81.648,26.058,0 -81.7903,26.1375,0 -81.811,26.1629,0</coordinates>
+          <coordinates>-80.444,25.092,0 -80.5019,25.4475,0 -80.5613,25.7608,0 -80.7654,25.7569,0 -81.0335,25.8574,0 -81.3033,25.9014,0 -81.3619,25.9506,0 -81.811,26.1629,0</coordinates>
         </LineString>
       </Placemark>
       <Placemark>
-        <name>Day 3 (If Sleeping in Miami) · Coconut Grove → Tamiami Trail (US-41) → Naples</name>
-        <description><![CDATA[~126 mi · ~2h 30m straight · 4–5 hrs with stops]]></description>
+        <name>Day 3 (If Sleeping in Miami) · Coconut Grove → Everglades &amp; Fakahatchee (US-41) → Naples</name>
+        <description><![CDATA[~126 mi · ~2h 30m straight · 4–5 hrs with park stops]]></description>
         <styleUrl>#line-route-day3-from-mia</styleUrl>
         <LineString>
           <tessellate>1</tessellate>
-          <coordinates>-80.2415,25.729,0 -80.388,25.7615,0 -80.5613,25.7608,0 -80.7654,25.7569,0 -80.875,25.762,0 -81.0335,25.8574,0 -81.0475,25.8584,0 -81.185,25.882,0 -81.3033,25.9014,0 -81.455,25.959,0 -81.648,26.058,0 -81.7903,26.1375,0 -81.811,26.1629,0</coordinates>
+          <coordinates>-80.2415,25.729,0 -80.5613,25.7608,0 -80.7654,25.7569,0 -81.0335,25.8574,0 -81.3619,25.9506,0 -81.811,26.1629,0</coordinates>
         </LineString>
       </Placemark>
     </Folder>
@@ -280,7 +383,7 @@
       <description><![CDATA[Easy Naples morning coffee on 5th Ave South, then a 10-minute drive to the main event: your 12:00 PM reservation at Revs Institute. Budget 2.5–3 hours for 120+ museum-grade historic race cars & Porsches.<br/><br/>Turn-by-turn route: https://www.google.com/maps/dir/455+12th+St+S,+Naples,+FL+34102/2500+S+Horseshoe+Dr,+Naples,+FL+34104]]></description>
       <Placemark>
         <name>Revs Institute (12:00 PM Reservation)</name>
-        <description><![CDATA[<b>Thu Dec 31 · 12:00 PM (Arrive 11:45 AM)</b> · Anchor Event<br/>Address: 2500 S Horseshoe Dr, Naples, FL 34104<br/>The centerpiece of the entire trip—widely considered one of the greatest automotive museums on Earth. Housing the legendary Miles Collier Collection of 120+ historically significant race cars, Grand Prix legends, and one of the finest Porsche collections anywhere, almost every car is displayed up close with zero velvet ropes.<br/>Tip: Only ~8–10 mins from Downtown Naples hotels with free on-site parking. Plan 2.5–3 hours (12:00–3:00 PM) for all four galleries (Automobility, Vitesse, Revs, Porsche).<br/>Website: https://revsinstitute.org/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Revs+Institute+2500+S+Horseshoe+Dr+Naples+FL]]></description>
+        <description><![CDATA[<b>Thu Dec 31 · 12:00 PM (Arrive 11:45 AM)</b> · Anchor Museum<br/>Address: 2500 S Horseshoe Dr, Naples, FL 34104<br/>The centerpiece of the entire trip—widely considered one of the greatest automotive museums on Earth. Housing the legendary Miles Collier Collection of 120+ historically significant race cars, Grand Prix legends, and one of the finest Porsche collections anywhere, almost every car is displayed up close with zero velvet ropes.<br/>Tip: Only ~8–10 mins from Downtown Naples hotels with free on-site parking. Plan 2.5–3 hours (12:00–3:00 PM) for all four galleries (Automobility, Vitesse, Revs, Porsche).<br/>Website: https://revsinstitute.org/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Revs+Institute+2500+S+Horseshoe+Dr+Naples+FL]]></description>
         <styleUrl>#pin-anchor</styleUrl>
         <Point>
           <coordinates>-81.7766,26.1619,0</coordinates>

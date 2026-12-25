@@ -161,7 +161,8 @@
     .pill.optional { background: #f3e8ff; color: #6d28d9; }
     .pill.car { background: #ffedd5; color: #c2410c; }
     .pill.tech { background: #dbeafe; color: #1d4ed8; }
-    .pill.everglades { background: #d1fae5; color: #047857; }
+    .pill.everglades, .pill.park { background: #d1fae5; color: #047857; }
+    .pill.gta6 { background: linear-gradient(135deg, #fce7f3, #ede9fe); color: #9d174d; border: 1px solid #f9a8d4; }
     .pill.keys { background: #cffafe; color: #0e7490; }
     .pill.hotel { background: #e0e7ff; color: #3730a3; }
     .pill.custom { background: #cffafe; color: #0e7490; }
@@ -917,6 +918,12 @@
           if (state.activeTab === "picks") {
             return state.votes[stop.id] === "must" || stop.isCustom || (state.notes[stop.id] && state.notes[stop.id].length > 0);
           }
+          if (state.activeTab === "gta6") {
+            return Array.isArray(stop.tags) && stop.tags.includes("gta6");
+          }
+          if (state.activeTab === "parks") {
+            return Array.isArray(stop.tags) && (stop.tags.includes("park") || stop.tags.includes("museum"));
+          }
           if (state.activeTab !== "all" && stop.day !== state.activeTab) return false;
           if (stop.day === "day3" && stop.routeTag) {
             if (state.day3Mode === "from-miami" && stop.routeTag === "from-key-largo") return false;
@@ -927,7 +934,7 @@
 
       function getVisibleRoutes() {
         return data.routes.filter((r) => {
-          if (state.activeTab === "hotels" || state.activeTab === "picks") return false;
+          if (["hotels", "picks", "gta6", "parks"].includes(state.activeTab)) return false;
           if (state.activeTab !== "all" && r.day !== state.activeTab) return false;
           if (r.day === "day3" && r.routeTag) {
             return r.routeTag === state.day3Mode;
@@ -984,7 +991,27 @@
             if (status === "OK" && result) {
               directionsCache.set(route.id, result);
               renderResult(result);
-            } else {
+            } else if (state.activeTab === "gta6") {
+            html += `
+              <div class="day-banner" style="border-left-color:#db2777">
+                <div class="day-banner-top">
+                  <h2>🎮 Real-Life GTA 6 (Leonida &amp; Vice City) Spots</h2>
+                  <span class="drive-chip">Along Our Route</span>
+                </div>
+                <p>Real-world Miami, Key Largo (Key Lento), and Everglades (Grassrivers) landmarks from the GTA 6 trailers—including <strong>The Caribbean Club</strong> (inspiration for <em>The Rusty Anchor</em> in Key Largo)!</p>
+              </div>
+            `;
+          } else if (state.activeTab === "parks") {
+            html += `
+              <div class="day-banner" style="border-left-color:#059669">
+                <div class="day-banner-top">
+                  <h2>🌿 Parks, Scenic Drives &amp; Museums</h2>
+                  <span class="drive-chip">A1A → Keys → US-41</span>
+                </div>
+                <p>Coastal state parks along A1A &amp; Hollywood, a 68-ft mangrove tower, Old Cutler canopy drive, Coral Castle Museum, Fakahatchee's ancient cypress boardwalk, and Revs Institute.</p>
+              </div>
+            `;
+          } else {
               directionsCache.set(route.id, null);
               drawFallbackPolyline(route);
             }
@@ -1169,9 +1196,10 @@
       function categoryPillClass(cat) {
         const lower = cat.toLowerCase();
         if (lower.includes("added by")) return "custom";
+        if (lower.includes("gta")) return "gta6";
         if (lower.includes("tech") || lower.includes("pc")) return "tech";
         if (lower.includes("car")) return "car";
-        if (lower.includes("everglades")) return "everglades";
+        if (lower.includes("everglades") || lower.includes("park")) return "park";
         if (lower.includes("keys")) return "keys";
         if (lower.includes("anchor")) return "anchor";
         return "";
@@ -1216,6 +1244,8 @@
         const items = [
           { id: "all", label: "Full Trip", color: null },
           { id: "picks", label: "🔥 Top Picks", color: "#ea580c" },
+          { id: "gta6", label: "🎮 GTA 6", color: "#db2777" },
+          { id: "parks", label: "🌿 Parks & Museums", color: "#059669" },
           ...data.days.map((d) => ({ id: d.id, label: `${d.label} · ${d.shortDate}`, color: d.color })),
           { id: "hotels", label: "Hotels", color: "#4f46e5" },
         ];
@@ -1256,6 +1286,7 @@
                 <div class="stop-meta">
                   <span>${escapeHtml(stop.time)}</span>
                   <span class="pill ${categoryPillClass(stop.category)}">${escapeHtml(stop.category)}</span>
+                  ${stop.gta6Ref ? `<span class="pill gta6">🎮 GTA 6: ${escapeHtml(stop.gta6Ref)}</span>` : ""}
                   ${stop.priority === "optional" ? `<span class="pill optional">Optional</span>` : ""}
                 </div>
               </div>
@@ -1409,6 +1440,26 @@
                 <a class="btn btn-primary" href="${routeUrl}" target="_blank" rel="noopener" style="width:100%;justify-content:center;">
                   🧭 Open ${activeDay.label} Turn-by-Turn in Google Maps ↗
                 </a>
+              </div>
+            `;
+          } else if (state.activeTab === "gta6") {
+            html += `
+              <div class="day-banner" style="border-left-color:#db2777">
+                <div class="day-banner-top">
+                  <h2>🎮 Real-Life GTA 6 (Leonida &amp; Vice City) Spots</h2>
+                  <span class="drive-chip">Along Our Route</span>
+                </div>
+                <p>Real-world Miami, Key Largo (Key Lento), and Everglades (Grassrivers) landmarks from the GTA 6 trailers—including <strong>The Caribbean Club</strong> (inspiration for <em>The Rusty Anchor</em> in Key Largo)!</p>
+              </div>
+            `;
+          } else if (state.activeTab === "parks") {
+            html += `
+              <div class="day-banner" style="border-left-color:#059669">
+                <div class="day-banner-top">
+                  <h2>🌿 Parks, Scenic Drives &amp; Museums</h2>
+                  <span class="drive-chip">A1A → Keys → US-41</span>
+                </div>
+                <p>Coastal state parks along A1A &amp; Hollywood, a 68-ft mangrove tower, Old Cutler canopy drive, Coral Castle Museum, Fakahatchee's ancient cypress boardwalk, and Revs Institute.</p>
               </div>
             `;
           } else {
