@@ -5,7 +5,7 @@
       subtitle: "Justin & Ryan · FLL → Scenic A1A → Miami → Key Largo → Everglades (US-41) → Naples",
       dates: "Mon Dec 28 – Thu Dec 31, 2026",
       anchorNote:
-        "Arriving FLL Mon Dec 28 at 8:00 PM · Anchor Event: Revs Institute (Naples) Thu Dec 31 at 12:00 PM",
+        "Arriving FLL Mon Dec 28 at 8:00 PM · Must-Go Stops: Micro Center Miami (Christmas gift!) & Revs Institute (Thu Dec 31 @ 12:00 PM)",
       sunsetNote: "Late-December sunset is ~5:40 PM in both Key Largo (Florida Bay) and Naples (Gulf of Mexico).",
     },
 
@@ -309,18 +309,18 @@
       },
       {
         id: "micro-center",
-        name: "Micro Center Miami (PC & Tech Paradise)",
+        name: "Micro Center Miami (Must-Go · Christmas Gift Stop!)",
         day: "day2",
-        category: "Tech & PC Gear",
-        priority: "recommended",
+        category: "🎁 Must-Go · Tech & PC",
+        priority: "anchor",
         time: "Tue Dec 29 · 1:15 PM (Open 10 AM – 9 PM)",
         lat: 25.77231,
         lng: -80.32227,
         address: "7795 W Flagler St, Ste M31, Miami, FL 33144",
         website: "https://www.microcenter.com/locations/0068/miami-fl",
         summary:
-          "Basically Disneyland for PC builders and tech nerds—one of the few Micro Center stores in the country. Expect massive aisles of GPUs, custom mechanical keyboards you can test out, 3D printers, sim-racing rigs, DIY electronics, and legendary in-store-only CPU/motherboard bundle deals.",
-        tips: "Only 10 mins west of Versailles and right by SR-826 / Florida Turnpike for a clean shot south toward Old Cutler, Coral Castle & Key Largo.",
+          "Official MUST-GO stop on the trip to pick up a Christmas gift! Basically Disneyland for PC builders and tech fans—wall-to-wall GPUs, custom mechanical keyboards you can test out, 3D printers, sim-racing rigs, DIY electronics, and legendary in-store-only deals.",
+        tips: "Locked-in stop! Open Mon–Sat 10 AM–9 PM, only 10 mins west of Versailles, and right by SR-826 / Florida Turnpike for the scenic run south to Key Largo.",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Micro+Center+7795+W+Flagler+St+Miami+FL+33144",
       },
       {

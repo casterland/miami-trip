@@ -2,7 +2,7 @@
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
     <name>South Florida &amp; Keys Road Trip (Mon Dec 28 – Thu Dec 31, 2026)</name>
-    <description><![CDATA[Justin & Ryan · FLL → Scenic A1A → Miami → Key Largo → Everglades (US-41) → Naples<br/>Arriving FLL Mon Dec 28 at 8:00 PM · Anchor Event: Revs Institute (Naples) Thu Dec 31 at 12:00 PM]]></description>
+    <description><![CDATA[Justin & Ryan · FLL → Scenic A1A → Miami → Key Largo → Everglades (US-41) → Naples<br/>Arriving FLL Mon Dec 28 at 8:00 PM · Must-Go Stops: Micro Center Miami (Christmas gift!) & Revs Institute (Thu Dec 31 @ 12:00 PM)]]></description>
     <Style id="pin-day1">
       <IconStyle>
         <scale>1.1</scale>
@@ -203,9 +203,9 @@
         </Point>
       </Placemark>
       <Placemark>
-        <name>Micro Center Miami (PC &amp; Tech Paradise)</name>
-        <description><![CDATA[<b>Tue Dec 29 · 1:15 PM (Open 10 AM – 9 PM)</b> · Tech & PC Gear<br/>Address: 7795 W Flagler St, Ste M31, Miami, FL 33144<br/>Basically Disneyland for PC builders and tech nerds—one of the few Micro Center stores in the country. Expect massive aisles of GPUs, custom mechanical keyboards you can test out, 3D printers, sim-racing rigs, DIY electronics, and legendary in-store-only CPU/motherboard bundle deals.<br/>Tip: Only 10 mins west of Versailles and right by SR-826 / Florida Turnpike for a clean shot south toward Old Cutler, Coral Castle & Key Largo.<br/>Website: https://www.microcenter.com/locations/0068/miami-fl<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Micro+Center+7795+W+Flagler+St+Miami+FL+33144]]></description>
-        <styleUrl>#pin-day2</styleUrl>
+        <name>Micro Center Miami (Must-Go · Christmas Gift Stop!)</name>
+        <description><![CDATA[<b>Tue Dec 29 · 1:15 PM (Open 10 AM – 9 PM)</b> · 🎁 Must-Go · Tech & PC<br/>Address: 7795 W Flagler St, Ste M31, Miami, FL 33144<br/>Official MUST-GO stop on the trip to pick up a Christmas gift! Basically Disneyland for PC builders and tech fans—wall-to-wall GPUs, custom mechanical keyboards you can test out, 3D printers, sim-racing rigs, DIY electronics, and legendary in-store-only deals.<br/>Tip: Locked-in stop! Open Mon–Sat 10 AM–9 PM, only 10 mins west of Versailles, and right by SR-826 / Florida Turnpike for the scenic run south to Key Largo.<br/>Website: https://www.microcenter.com/locations/0068/miami-fl<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Micro+Center+7795+W+Flagler+St+Miami+FL+33144]]></description>
+        <styleUrl>#pin-anchor</styleUrl>
         <Point>
           <coordinates>-80.32227,25.77231,0</coordinates>
         </Point>
