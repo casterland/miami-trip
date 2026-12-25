@@ -561,6 +561,10 @@
           </div>
         </div>
         <div class="field">
+          <label for="new-stop-url">Website Link (optional)</label>
+          <input id="new-stop-url" type="url" placeholder="https://..." />
+        </div>
+        <div class="field">
           <label for="new-stop-note">Comment / Why it sounds fun (optional)</label>
           <textarea id="new-stop-note" rows="2" placeholder="e.g. Saw this on YouTube, looks awesome for lunch!"></textarea>
         </div>
@@ -785,6 +789,7 @@
         setDropMode(false);
         document.getElementById("add-stop-coords").textContent = `Dropped pin at ${lat}, ${lng}`;
         document.getElementById("new-stop-name").value = "";
+        document.getElementById("new-stop-url").value = "";
         document.getElementById("new-stop-note").value = "";
         document.getElementById("new-stop-author").value = state.lastAuthor || "Ryan";
         if (["day1", "day2", "day3", "day4"].includes(state.activeTab)) {
@@ -805,6 +810,7 @@
         if (!name || !state.pendingLatLng) return;
         const day = document.getElementById("new-stop-day").value;
         const author = document.getElementById("new-stop-author").value;
+        const website = document.getElementById("new-stop-url").value.trim();
         const note = document.getElementById("new-stop-note").value.trim();
         state.lastAuthor = author;
 
@@ -813,6 +819,7 @@
           name,
           day,
           author,
+          website,
           note,
           lat: state.pendingLatLng.lat,
           lng: state.pendingLatLng.lng,
@@ -895,6 +902,7 @@
             lat: c.lat,
             lng: c.lng,
             address: `${c.lat}, ${c.lng}`,
+            website: c.website || "",
             summary: c.note || `Added by ${c.author} on the map.`,
             tips: "",
             mapsUrl: mapsSearchUrl(c.lat, c.lng),
@@ -1003,8 +1011,9 @@
             <div style="font-size:14px;font-weight:700;color:#0f172a;margin:2px 0 5px;">${escapeHtml(stop.name)}</div>
             <div style="font-size:12px;color:#475569;line-height:1.45;margin-bottom:6px;">${escapeHtml(stop.summary)}</div>
             ${renderInfoNotes(stop.id)}
-            <div style="display:flex;gap:12px;font-size:12px;font-weight:700;">
-              <a href="${stop.mapsUrl}" target="_blank" rel="noopener" style="color:#0284c7;text-decoration:none;">Open in Google Maps ↗</a>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;font-weight:700;">
+              ${stop.website ? `<a href="${stop.website}" target="_blank" rel="noopener" style="color:#0f172a;text-decoration:none;">🌐 Website ↗</a>` : ""}
+              <a href="${stop.mapsUrl}" target="_blank" rel="noopener" style="color:#0284c7;text-decoration:none;">Google Maps ↗</a>
               <a href="${streetViewUrl(stop.lat, stop.lng)}" target="_blank" rel="noopener" style="color:#475569;text-decoration:none;">Street View ↗</a>
             </div>
           </div>
@@ -1019,8 +1028,9 @@
             <div style="font-size:14px;font-weight:700;color:#0f172a;margin:2px 0 5px;">${escapeHtml(hotel.name)}</div>
             <div style="font-size:12px;color:#475569;line-height:1.45;margin-bottom:6px;">${escapeHtml(hotel.summary)}</div>
             ${renderInfoNotes(hotel.id)}
-            <div style="display:flex;gap:12px;font-size:12px;font-weight:700;">
-              <a href="${hotel.mapsUrl}" target="_blank" rel="noopener" style="color:#0284c7;text-decoration:none;">Open in Google Maps ↗</a>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;font-weight:700;">
+              ${hotel.website ? `<a href="${hotel.website}" target="_blank" rel="noopener" style="color:#0f172a;text-decoration:none;">🌐 Website ↗</a>` : ""}
+              <a href="${hotel.mapsUrl}" target="_blank" rel="noopener" style="color:#0284c7;text-decoration:none;">Google Maps ↗</a>
               <a href="${streetViewUrl(hotel.lat, hotel.lng)}" target="_blank" rel="noopener" style="color:#475569;text-decoration:none;">Street View ↗</a>
             </div>
           </div>
@@ -1258,10 +1268,11 @@
             ${renderVoteRow(stop.id)}
             ${renderNotesBlock(stop.id)}
             <div class="stop-actions">
-              <button class="maps-link" data-open-note="${stop.id}" type="button" style="color:#0891b2;">💬 Add comment</button>
+              <button class="maps-link" data-open-note="${stop.id}" type="button" style="color:#0891b2;">💬 Comment</button>
               <span class="stop-links">
+                ${stop.website ? `<a class="maps-link" href="${stop.website}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:#0f172a;">🌐 Website ↗</a>` : ""}
                 <a class="maps-link" href="${streetViewUrl(stop.lat, stop.lng)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:#64748b;">Street View</a>
-                <a class="maps-link" href="${stop.mapsUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Google Maps ↗</a>
+                <a class="maps-link" href="${stop.mapsUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Maps ↗</a>
               </span>
             </div>
           </article>
@@ -1326,8 +1337,11 @@
                     ${renderVoteRow(h.id)}
                     ${renderNotesBlock(h.id)}
                     <div class="stop-actions">
-                      <button class="maps-link" data-open-note="${h.id}" type="button" style="color:#0891b2;">💬 Add comment</button>
-                      <a class="maps-link" href="${h.mapsUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Google Maps ↗</a>
+                      <button class="maps-link" data-open-note="${h.id}" type="button" style="color:#0891b2;">💬 Comment</button>
+                      <span class="stop-links">
+                        ${h.website ? `<a class="maps-link" href="${h.website}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:#0f172a;">🌐 Website ↗</a>` : ""}
+                        <a class="maps-link" href="${h.mapsUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Maps ↗</a>
+                      </span>
                     </div>
                   </article>`;
               })

@@ -80,6 +80,7 @@ function renderPlacemark(stop) {
     "",
     stop.summary,
     stop.tips ? `Tip: ${stop.tips}` : "",
+    stop.website ? `Website: ${stop.website}` : "",
     stop.mapsUrl ? `Google Maps: ${stop.mapsUrl}` : "",
   ].filter((l) => l !== "");
 
@@ -114,6 +115,7 @@ function renderHotel(hotel) {
     `Address: ${hotel.address}`,
     "",
     hotel.summary,
+    hotel.website ? `Website: ${hotel.website}` : "",
     `Google Maps: ${hotel.mapsUrl}`,
   ];
   return `      <Placemark>

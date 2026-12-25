@@ -134,8 +134,10 @@
         lat: 26.0725,
         lng: -80.1528,
         address: "100 Terminal Dr, Fort Lauderdale, FL 33315",
-        summary: "Touchdown & rental car pickup.",
-        tips: "Expect ~45 min from landing to rolling out of the rental garage. Check Sixt or Turo at FLL if you want a fun road-trip car for the Keys & Everglades!",
+        website: "https://www.broward.org/Airport",
+        summary:
+          "Our South Florida launchpad! We touch down at 8:00 PM, grab our bags, and head straight to the Rental Car Center (connected right at the airport) to pick up our road-trip wheels for the next three days.",
+        tips: "Expect ~45 min from landing to rolling out of the rental garage. Check Sixt or Turo at FLL if we want a fun road-trip car for the Keys & Everglades!",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=26.0725,-80.1528",
       },
       {
@@ -148,8 +150,10 @@
         lat: 26.1190,
         lng: -80.1380,
         address: "E Las Olas Blvd, Fort Lauderdale, FL 33301",
-        summary: "Lively palm-lined strip 12 minutes from FLL with late-night patios and canals.",
-        tips: "Great arrival bite if staying Night 1 in FLL: Louie Bossi's (open late, awesome Italian/pizza) or Rocco's Tacos right on Las Olas.",
+        website: "https://www.lasolasboulevard.com/",
+        summary:
+          "Fort Lauderdale's signature palm-lined strip—just 12 minutes from FLL—packed with open-air patios, late-night restaurants, gelato spots, and yachts gliding along the Intracoastal canals. It's an easy, lively place to stretch our legs and grab a late arrival dinner on Night 1.",
+        tips: "Great late arrival bite if staying in FLL: Louie Bossi's (wood-fired pizza/Italian, open late) or Rocco's Tacos right on the boulevard.",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Las+Olas+Boulevard+Fort+Lauderdale+FL",
       },
       {
@@ -162,8 +166,10 @@
         lat: 25.9145,
         lng: -80.1571,
         address: "14800 Biscayne Blvd, North Miami Beach, FL 33181",
-        summary: "Exotic showroom stocked with Lamborghinis, Paganis, and rare hypercars.",
-        tips: "Right along Biscayne Blvd between FLL and Miami — a fast 20-minute car-lover warm-up if starting in FLL.",
+        website: "https://www.prestigeimports.com/",
+        summary:
+          "One of the most famous exotic car dealerships in the country, sitting right on Biscayne Boulevard between Fort Lauderdale and Miami. Even a quick 20-minute walkthrough puts you face-to-face with rare Lamborghinis, Paganis, Bugattis, and wild custom hypercars you almost never see in person.",
+        tips: "Super easy warm-up stop if we start Tuesday morning in Fort Lauderdale before heading into Wynwood.",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Prestige+Imports+14800+Biscayne+Blvd+North+Miami+Beach+FL",
       },
       {
@@ -176,8 +182,10 @@
         lat: 25.8010,
         lng: -80.1994,
         address: "2516 NW 2nd Ave, Miami, FL 33127",
-        summary: "World-famous outdoor street-art district with murals, indie shops, and coffee.",
-        tips: "Park once in a Wynwood garage and walk to both Wynwood Walls and Walt Grace Vintage (3 mins apart).",
+        website: "https://thewynwoodwalls.com/",
+        summary:
+          "Miami's colorful outdoor street-art neighborhood where entire warehouse blocks are covered in giant murals by world-famous graffiti artists. Surrounding the gated Wynwood Walls museum are walkable blocks of indie sneaker shops, local cafes, and cool photo backdrops.",
+        tips: "Park once in a Wynwood garage and walk to both Wynwood Walls and Walt Grace Vintage (they're just 3 minutes apart).",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Wynwood+Walls+Miami+FL",
       },
       {
@@ -190,8 +198,10 @@
         lat: 25.8037,
         lng: -80.2001,
         address: "300 NW 26th St, Miami, FL 33127",
-        summary: "Unmissable Wynwood gallery pairing collector Porsches & Ferraris with vintage guitars and an espresso bar.",
-        tips: "Closed Mondays, OPEN Tuesdays 11 AM – 7 PM — lines up right with Dec 29! Arrive right at 11 AM so you stay on schedule for Key Largo.",
+        website: "https://waltgracevintage.com/",
+        summary:
+          "A genuinely one-of-a-kind Wynwood gallery that blends three awesome worlds under one roof: museum-grade classic Porsches and Ferraris, walls of rare vintage electric guitars, and a killer specialty espresso bar. You can sip a coffee while checking out multi-million-dollar analog supercars up close.",
+        tips: "Closed Mondays, OPEN Tuesdays 11 AM – 7 PM — lines up right with Dec 29! Arrive right at 11 AM so we stay on schedule for Micro Center & Key Largo.",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Walt+Grace+Vintage+300+NW+26th+St+Miami+FL",
       },
       {
@@ -204,7 +214,9 @@
         lat: 25.7650,
         lng: -80.2528,
         address: "3555 SW 8th St, Miami, FL 33135",
-        summary: "Miami's iconic Cuban landmark on Calle Ocho — Cubanos, medianoches, croquetas, and cafecitos.",
+        website: "https://www.versaillesrestaurant.com/",
+        summary:
+          "Opened in 1971 on Calle Ocho, Versailles is the unofficial town square of Cuban Miami. It's famous for crispy pressed Cuban sandwiches, medianoches, hot ham croquetas, guava pastelitos, and rocket-fuel Cuban coffee served straight from the walk-up window (ventanita).",
         tips: "Hit the bakery counter & walk-up ventanita for a quick, authentic lunch — Micro Center is just 10 mins straight west from here!",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Versailles+Restaurant+3555+SW+8th+St+Miami+FL",
       },
@@ -218,8 +230,10 @@
         lat: 25.77231,
         lng: -80.32227,
         address: "7795 W Flagler St, Ste M31, Miami, FL 33144",
-        summary: "The legendary PC builder & tech superstore — wall-to-wall GPUs, custom keyboards, 3D printers, sim-racing rigs, and in-store-only deals.",
-        tips: "Only 10 mins west of Versailles and right by SR-826 / Florida Turnpike for a clean shot straight south to Key Largo (or west to US-41!). Open Mon–Sat 10 AM–9 PM.",
+        website: "https://www.microcenter.com/locations/0068/miami-fl",
+        summary:
+          "Basically Disneyland for PC builders and tech nerds—one of the few Micro Center stores in the country. Expect massive aisles of GPUs, custom mechanical keyboards you can test out, 3D printers, sim-racing rigs, DIY electronics, and legendary in-store-only CPU/motherboard bundle deals.",
+        tips: "Only 10 mins west of Versailles and right by SR-826 / Florida Turnpike for a clean shot straight south to Key Largo. Open Mon–Sat 10 AM–9 PM.",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Micro+Center+7795+W+Flagler+St+Miami+FL+33144",
       },
       {
@@ -228,12 +242,14 @@
         day: "day2",
         category: "Scenic Drive",
         priority: "optional",
-        time: "Tue Dec 29 · 1:45 PM (Quick Skyline Detour)",
+        time: "Tue Dec 29 · Optional Midday Detour",
         lat: 25.6736,
         lng: -80.1594,
         address: "1200 Crandon Blvd, Key Biscayne, FL 33149",
-        summary: "Best Miami skyline drive over Biscayne Bay to the 1825 Cape Florida Lighthouse.",
-        tips: "Great 30-min scenic loop if you have extra midday time; skip if you'd rather maximize daylight in Key Largo!",
+        website: "https://www.floridastateparks.org/parks-and-trails/bill-baggs-cape-florida-state-park",
+        summary:
+          "Hands down the best scenic drive in Miami: crossing the sweeping Rickenbacker Causeway over Biscayne Bay with panoramic downtown skyline views all the way to the tip of Key Biscayne, home to an 1825 oceanfront lighthouse and quiet, palm-lined beach.",
+        tips: "Great 30-min scenic loop if we have extra midday time; skip if we'd rather spend longer at Micro Center and get to Key Largo with more daylight.",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Bill+Baggs+Cape+Florida+State+Park+Key+Biscayne+FL",
       },
       {
@@ -242,12 +258,14 @@
         day: "day2",
         category: "Florida Keys",
         priority: "recommended",
-        time: "Tue Dec 29 · 3:30 PM (or Wed Morning)",
+        time: "Tue Dec 29 · 3:45 PM (or Wed Morning)",
         lat: 25.1200,
         lng: -80.4050,
         address: "102601 Overseas Hwy, Key Largo, FL 33037",
-        summary: "America's first undersea state park — turquoise water, glass-bottom boat tours, kayak rentals, and Cannon Beach.",
-        tips: "Tip for holiday week: take scenic Card Sound Road (small toll) off US-1 if the 18-Mile Stretch backs up, or enjoy Pennekamp first thing Wed morning if you sleep in Key Largo!",
+        website: "https://pennekamppark.com/",
+        summary:
+          "America's first undersea state park, protecting miles of living coral reefs and crystal-clear turquoise water right off Key Largo. You can hop on a glass-bottom boat tour, rent clear kayaks through mangrove tunnels, or snorkel right off Cannon Beach.",
+        tips: "If US-1's 18-Mile Stretch backs up during holiday week, take scenic Card Sound Road (small toll) into northern Key Largo. Or hit Pennekamp first thing Wed morning if we sleep in Key Largo!",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=John+Pennekamp+Coral+Reef+State+Park+Key+Largo+FL",
       },
       {
@@ -260,8 +278,10 @@
         lat: 25.1118,
         lng: -80.4283,
         address: "103900 Overseas Hwy, Key Largo, FL 33037",
-        summary: "Classic open-air waterfront dock looking straight west across Blackwater Sound for an unforgettable Keys sunset.",
-        tips: "Grab a table on the water by 5:00–5:15 PM (sunset is ~5:40 PM) for fresh mahi, conch fritters, and pure Keys atmosphere.",
+        website: "https://sundownerskeylargo.com/",
+        summary:
+          "A classic open-air Florida Keys waterfront restaurant and dock looking straight west across Blackwater Sound. It's the ultimate spot to watch the sun melt right into Florida Bay while eating fresh mahi-mahi, conch fritters, and soaking up island vibes.",
+        tips: "Grab a waterfront table by 5:00–5:15 PM (late-Dec sunset is ~5:40 PM).",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Sundowners+103900+Overseas+Hwy+Key+Largo+FL",
       },
       {
@@ -274,8 +294,10 @@
         lat: 25.0920,
         lng: -80.4440,
         address: "99336 Overseas Hwy, Key Largo, FL 33037",
-        summary: "Legendary Key Largo roadside joint plastered floor-to-ceiling in vintage license plates with arguably the best Key Lime Pie in the Keys.",
-        tips: "Closed Sundays, open Tue & Wed! Awesome quirky car-vibe stop for dinner Tue or hearty breakfast before heading to the Everglades Wed.",
+        website: "https://www.mrsmacskitchen.com/",
+        summary:
+          "A legendary Key Largo roadside diner since 1976 with walls and ceilings plastered in thousands of vintage license plates from every state. Famous for hearty comfort food, fresh Keys seafood, and what locals swear is the best homemade Key Lime Pie on the Overseas Highway.",
+        tips: "Closed Sundays, open Tue & Wed! Awesome quirky car-vibe stop for dinner Tue or breakfast Wed before heading north to the Everglades.",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Mrs+Macs+Kitchen+99336+Overseas+Hwy+Key+Largo+FL",
       },
       {
@@ -289,8 +311,10 @@
         lat: 25.4475,
         lng: -80.5019,
         address: "19200 SW 344th St, Homestead, FL 33034",
-        summary: "Iconic family fruit stand since 1959 right on the Key Largo → Everglades backroad — famous for key lime, mango & passionfruit milkshakes.",
-        tips: "Sits right off Krome Ave (FL-997), which takes you straight north from Key Largo onto US-41 Tamiami Trail while completely dodging Miami highway traffic!",
+        website: "https://www.robertishere.com/",
+        summary:
+          "A famous family-run tropical fruit stand that started in 1959 as a 6-year-old's roadside cucumber stand. Today it's legendary for ridiculously good fresh-fruit milkshakes (key lime, mango, guanabana, dragonfruit), exotic fruits you've never heard of, and an animal farm out back.",
+        tips: "Sits right off Krome Ave (FL-997), which takes us straight north from Key Largo onto US-41 Tamiami Trail while completely dodging Miami highway traffic!",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Robert+Is+Here+19200+SW+344th+St+Homestead+FL",
       },
       {
@@ -303,8 +327,10 @@
         lat: 25.7608,
         lng: -80.5613,
         address: "22700 SW 8th St, Miami, FL 33194",
-        summary: "Original Everglades airboat tours since 1945 — high-speed propeller boat skimming across the River of Grass.",
-        tips: "Right where Krome Ave hits US-41! To keep Day 3 relaxed (since Key Largo → Naples is ~3.5h driving), pick EITHER an airboat ride here OR biking/tram at Shark Valley — doing one plus Big Cypress keeps sunset timing effortless.",
+        website: "https://coopertownairboats.com/",
+        summary:
+          "The original Everglades airboat operator, running since 1945 right off Tamiami Trail. You climb aboard a loud, V8-powered flat-bottom boat with a massive airplane propeller on the back and skim at high speed across the open sawgrass marshes spotting wild gators and turtles.",
+        tips: "Right where Krome Ave hits US-41! To keep Day 3 chill, pick EITHER an airboat ride here OR biking/tram at Shark Valley—doing one plus Big Cypress makes Naples sunset effortless.",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Coopertown+Airboats+Miami+FL",
       },
       {
@@ -317,8 +343,10 @@
         lat: 25.7569,
         lng: -80.7654,
         address: "36000 SW 8th St, Miami, FL 33194",
-        summary: "Famous 15-mile paved loop lined with wild alligators & wading birds, plus a 65-ft observation tower.",
-        tips: "Holiday week tip: the small lot fills up late morning. If the queue is long, Big Cypress Oasis 30 mins west gives you free, zero-wait close-up gators!",
+        website: "https://www.sharkvalleytramtours.com/",
+        summary:
+          "One of the coolest entrances to Everglades National Park, featuring a flat 15-mile paved loop where wild alligators literally sunbathe feet from the path. You can rent bikes or take the open-air tram out to a 65-foot concrete observation tower with 360-degree views over the endless River of Grass.",
+        tips: "Holiday week tip: the small parking lot fills up late morning. If the queue is long, Big Cypress Oasis 30 mins west gives us free, zero-wait close-up gators!",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Shark+Valley+Visitor+Center+Everglades+FL",
       },
       {
@@ -331,8 +359,10 @@
         lat: 25.8574,
         lng: -81.0335,
         address: "52105 Tamiami Trail E, Ochopee, FL 34141",
-        summary: "Free, effortless 15-minute pit stop with a boardwalk overlooking a canal loaded with huge basking alligators & gar.",
-        tips: "Zero admission fee, clean restrooms, and practically guaranteed close-up gator sightings steps from the car.",
+        website: "https://www.nps.gov/bicy/index.htm",
+        summary:
+          "A totally free, effortless 15-minute road-trip stop right in the heart of Big Cypress National Preserve. Step out of the car onto a raised wooden boardwalk overlooking a clear canal that's almost always packed with massive basking alligators, gar, and wading birds.",
+        tips: "Zero admission fee, clean restrooms, and practically guaranteed close-up gator sightings steps from the parking lot.",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Big+Cypress+Oasis+Visitor+Center+Ochopee+FL",
       },
       {
@@ -345,8 +375,10 @@
         lat: 25.8584,
         lng: -81.0475,
         address: "52388 Tamiami Trail E, Ochopee, FL 34141",
-        summary: "Gallery of the 'Ansel Adams of the Everglades' — massive black-and-white swamp photography.",
-        tips: "Literally 2 minutes past the Oasis Visitor Center right on US-41.",
+        website: "https://clydebutcher.com/",
+        summary:
+          "Hidden right on Tamiami Trail is the gallery of Clyde Butcher—known as the 'Ansel Adams of the Everglades.' He wades chest-deep into the swamp with giant vintage view cameras to shoot jaw-dropping, wall-sized black-and-white prints of wild Florida.",
+        tips: "Literally 2 minutes past the Oasis Visitor Center right on US-41—easy 15-minute visual stop.",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Clyde+Butcher+Big+Cypress+Gallery+Ochopee+FL",
       },
       {
@@ -359,8 +391,10 @@
         lat: 25.9014,
         lng: -81.3033,
         address: "38090 Tamiami Trail E, Ochopee, FL 34141",
-        summary: "A tiny 7x8 ft converted irrigation shed that still operates as a real US Post Office on Tamiami Trail.",
-        tips: "Fun 5-minute father-son road-trip photo op! Just ~1 hr left to Naples from here.",
+        website: "https://www.nps.gov/bicy/index.htm",
+        summary:
+          "Literally the smallest working U.S. Post Office in America—a tiny 7-by-8-foot white shed originally built to store tomato farm irrigation pipes. It still handles real mail for the surrounding swamp and makes for a hilarious 5-minute road-trip photo op.",
+        tips: "Just ~1 hour left to Naples from here!",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Ochopee+Post+Office+FL",
       },
       {
@@ -373,8 +407,10 @@
         lat: 26.1629,
         lng: -81.8110,
         address: "1301 Gulf Shore Blvd N, Naples, FL 34102",
-        summary: "Wide white-sand Gulf beach for watching the sun drop directly into the water.",
-        tips: "Naples Pier is closed for reconstruction until July 2027, so Lowdermilk Park (or the beach end of 5th Ave S) is your top Gulf sunset spot!",
+        website: "https://www.naplesgov.com/parksrec/page/lowdermilk-park",
+        summary:
+          "One of Naples' best public beaches with wide sugar-white sand, calm turquoise Gulf water, and an unobstructed view facing straight west. Watching the sun sink directly into the Gulf of Mexico here is the perfect way to wrap up our cross-state drive.",
+        tips: "Heads-up: Naples Pier is closed for full reconstruction until July 2027, so Lowdermilk Park (or the beach end of 5th Ave S) is our top Gulf sunset spot!",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Lowdermilk+Park+Naples+FL",
       },
       {
@@ -387,8 +423,10 @@
         lat: 26.1375,
         lng: -81.7903,
         address: "1200 5th Ave S, Naples, FL 34102",
-        summary: "Walkable Naples dining strip (exotic car parade every evening!) plus Tin City's laid-back waterfront docks.",
-        tips: "Book Dec 30 dinner ASAP for holiday week! Casual waterfront: Pinchers at Tin City. Classic 5th Ave: Osteria Tulia, Sails, or Del Mar.",
+        website: "https://tincityofnaples.com/",
+        summary:
+          "Two classic Naples hangouts right next to each other: Tin City is a laid-back historic waterfront dock of seafood restaurants and shops on Naples Bay, while 5th Avenue South is Naples' lively main dining strip—famous for an almost nonstop evening parade of Ferraris, Porsches, and McLarens.",
+        tips: "Book Dec 30 dinner soon for holiday week! Casual waterfront: Pinchers at Tin City. Classic 5th Ave: Osteria Tulia, Sails, or Del Mar.",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Tin+City+1200+5th+Ave+S+Naples+FL",
       },
       {
@@ -401,7 +439,9 @@
         lat: 26.1619,
         lng: -81.7766,
         address: "2500 S Horseshoe Dr, Naples, FL 34104",
-        summary: "The centerpiece of the trip: the Miles Collier Collection — 120+ museum-grade historic race cars & iconic Porsches displayed up-close with no velvet ropes.",
+        website: "https://revsinstitute.org/",
+        summary:
+          "The centerpiece of the entire trip—widely considered one of the greatest automotive museums on Earth. Housing the legendary Miles Collier Collection of 120+ historically significant race cars, Grand Prix legends, and one of the finest Porsche collections anywhere, almost every car is displayed up close with zero velvet ropes.",
         tips: "Only ~8–10 mins from Downtown Naples hotels with free on-site parking. Plan 2.5–3 hours (12:00–3:00 PM) for all four galleries (Automobility, Vitesse, Revs, Porsche).",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Revs+Institute+2500+S+Horseshoe+Dr+Naples+FL",
       },
@@ -417,7 +457,9 @@
         lat: 26.11881,
         lng: -80.14184,
         address: "100 E Las Olas Blvd, Fort Lauderdale, FL 33301",
-        summary: "Modern high-rise with rooftop pool, 12 mins from FLL and steps from Las Olas Blvd dining.",
+        website: "https://www.hyatt.com/hyatt-centric/fllct-hyatt-centric-las-olas-fort-lauderdale",
+        summary:
+          "Sleek, modern high-rise just 12 minutes from FLL with a rooftop pool deck, skyline views, and direct walkability to Las Olas Boulevard's restaurants and canals.",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Hyatt+Centric+Las+Olas+Fort+Lauderdale+FL",
       },
       {
@@ -429,7 +471,9 @@
         lat: 26.11833,
         lng: -80.13639,
         address: "620 E Las Olas Blvd, Fort Lauderdale, FL 33301",
-        summary: "Only hotel directly ON Las Olas Boulevard — classic Old Florida courtyard vibe and great walkability.",
+        website: "https://www.riversidehotel.com/",
+        summary:
+          "The only hotel sitting directly on Las Olas Boulevard—classic Old Florida courtyard charm, waterfront riverwalk access out back, and steps from late-night dining.",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Riverside+Hotel+620+E+Las+Olas+Blvd+Fort+Lauderdale+FL",
       },
       {
@@ -441,7 +485,9 @@
         lat: 25.72903,
         lng: -80.24149,
         address: "3000 Florida Ave, Coconut Grove, FL 33133",
-        summary: "Lush, artistic Coconut Grove oasis with rooftop pool — calmer than Brickell and 20 mins closer to BOTH Key Largo & US-41!",
+        website: "https://www.mayfairhousemiami.com/",
+        summary:
+          "A lush, artistic Coconut Grove oasis with private balconies, courtyard gardens, and a rooftop pool—way calmer than downtown and 20 minutes closer to both Key Largo and US-41.",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Mayfair+House+Hotel+Coconut+Grove+Miami+FL",
       },
       {
@@ -453,7 +499,9 @@
         lat: 25.76565,
         lng: -80.19233,
         address: "788 Brickell Plaza, Miami, FL 33131",
-        summary: "Sleek tower above Brickell City Centre with dramatic skyline views and super central Miami access.",
+        website: "https://www.easthotels.com/en/miami/",
+        summary:
+          "Modern high-rise tower sitting directly above Brickell City Centre with dramatic Miami skyline views, a sprawling pool deck, and easy access to Wynwood and Little Havana.",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=EAST+Miami+788+Brickell+Plaza+Miami+FL",
       },
       {
@@ -465,7 +513,9 @@
         lat: 25.0666,
         lng: -80.4723,
         address: "97000 Overseas Hwy, Key Largo, FL 33037",
-        summary: "Laid-back 13-acre Florida Bay resort with private sunset beach, tiki bar, kayaks, and great father-son hangout energy.",
+        website: "https://www.bakerscay.com/",
+        summary:
+          "Laid-back 13-acre tropical resort directly on Florida Bay with a private sunset beach, waterfront tiki bar, complimentary kayaks/paddleboards, and great father-son hangout energy.",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Bakers+Cay+Resort+Key+Largo+FL",
       },
       {
@@ -477,7 +527,9 @@
         lat: 25.0735,
         lng: -80.4651,
         address: "97450 Overseas Hwy, Key Largo, FL 33037",
-        summary: "Flagship waterfront resort on Florida Bay with private sunset pier, watersports, and Sol by the Sea dining.",
+        website: "https://www.playalargoresort.com/",
+        summary:
+          "Key Largo's flagship waterfront resort on Florida Bay featuring a private sunset pier, watersports rentals, zero-entry pool, and waterfront dining at Sol by the Sea.",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Playa+Largo+Resort+Key+Largo+FL",
       },
       {
@@ -489,7 +541,9 @@
         lat: 25.0842,
         lng: -80.4485,
         address: "99751 Overseas Hwy, Key Largo, FL 33037",
-        summary: "Right on the deepwater marina at MM 99.7 — 2 minutes from Mrs. Mac's Kitchen and easy jump back onto US-1 Wednesday morning.",
+        website: "https://www.marriott.com/en-us/hotels/mthcy-courtyard-key-largo/overview/",
+        summary:
+          "Overlooking a deepwater marina at Mile Marker 99.7—just 2 minutes from Mrs. Mac's Kitchen and an effortless jump back onto US-1 Wednesday morning.",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Courtyard+Key+Largo+99751+Overseas+Hwy+FL",
       },
       {
@@ -501,7 +555,9 @@
         lat: 26.14178,
         lng: -81.78720,
         address: "1345 5th Ave S, Naples, FL 34102",
-        summary: "Directly on Naples Bay beside Tin City, apartment-style suites, free breakfast, and only 7 minutes from Revs Institute.",
+        website: "https://www.hyatt.com/hyatt-house/napxn-hyatt-house-naples-5th-avenue",
+        summary:
+          "Directly on Naples Bay right beside Tin City with apartment-style suites, complimentary hot breakfast, waterfront pool, and only a 7-minute drive to Revs Institute.",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Hyatt+House+Naples+5th+Avenue+FL",
       },
       {
@@ -513,7 +569,9 @@
         lat: 26.14326,
         lng: -81.79121,
         address: "455 12th St S, Naples, FL 34102",
-        summary: "Crisp modern Marriott property with rooftop pool & Limón lounge, 2 blocks from 5th Ave & Tin City, 8 minutes to Revs.",
+        website: "https://www.marriott.com/en-us/hotels/apfac-ac-hotel-naples-5th-avenue/overview/",
+        summary:
+          "Crisp, European-modern Marriott hotel two blocks from both 5th Avenue South and Tin City, featuring a sleek rooftop pool and Limón lounge—just 8 minutes from Revs.",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=AC+Hotel+Naples+5th+Avenue+FL",
       },
       {
@@ -525,7 +583,9 @@
         lat: 26.14200,
         lng: -81.79480,
         address: "699 5th Ave S, Naples, FL 34102",
-        summary: "Iconic luxury boutique right in the heart of 5th Avenue South — steps to restaurants & exotic-car watching, 10 mins to Revs.",
+        website: "https://www.innonfifth.com/",
+        summary:
+          "Iconic luxury boutique hotel sitting right in the heart of 5th Avenue South—walk straight out the front doors to top restaurants and exotic-car watching, 10 minutes from Revs.",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Inn+on+Fifth+699+5th+Ave+S+Naples+FL",
       },
     ],
