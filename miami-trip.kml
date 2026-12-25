@@ -38,13 +38,6 @@
       </IconStyle>
       <LabelStyle><scale>0.85</scale></LabelStyle>
     </Style>
-    <Style id="pin-hotel">
-      <IconStyle>
-        <scale>1.1</scale>
-        <Icon><href>http://maps.google.com/mapfiles/kml/paddle/purple-square.png</href></Icon>
-      </IconStyle>
-      <LabelStyle><scale>0.85</scale></LabelStyle>
-    </Style>
     <Style id="line-route-day1">
       <LineStyle>
         <color>eec78402</color>
@@ -83,7 +76,7 @@
     </Style>
     <Folder>
       <name>Day 1 · Mon, Dec 28 — Touchdown in Fort Lauderdale</name>
-      <description><![CDATA[Land at FLL at 8:00 PM, grab the rental car (~8:45 PM), and crash 12 mins away on Las Olas Blvd so you're perfectly positioned to start Tuesday morning cruising south down scenic A1A.<br/><br/>Turn-by-turn route: https://www.google.com/maps/dir/Fort+Lauderdale-Hollywood+International+Airport,+FL/100+E+Las+Olas+Blvd,+Fort+Lauderdale,+FL+33301]]></description>
+      <description><![CDATA[Land at FLL at 8:00 PM, grab the rental car (~8:45 PM), and head 12 mins to Las Olas Blvd for a late arrival dinner so we're positioned to start Tuesday morning cruising south down scenic A1A.<br/><br/>Turn-by-turn route: https://www.google.com/maps/dir/Fort+Lauderdale-Hollywood+International+Airport,+FL/100+E+Las+Olas+Blvd,+Fort+Lauderdale,+FL+33301]]></description>
       <Placemark>
         <name>Fort Lauderdale-Hollywood Int&apos;l Airport (FLL)</name>
         <description><![CDATA[<b>Mon Dec 28 · 8:00 PM</b> · Logistics<br/>Address: 100 Terminal Dr, Fort Lauderdale, FL 33315<br/>Our South Florida launchpad! We touch down at 8:00 PM, grab our bags, and head straight to the Rental Car Center (connected right at the airport) to pick up our road-trip wheels for the next three days.<br/>Tip: Expect ~45 min from landing to rolling out of the rental garage. Check Sixt or Turo at FLL if we want a fun coastal-cruising car!<br/>Website: https://www.broward.org/Airport<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=26.0725,-80.1528]]></description>
@@ -383,7 +376,7 @@
       <description><![CDATA[Easy Naples morning coffee on 5th Ave South, then a 10-minute drive to the main event: your 12:00 PM reservation at Revs Institute. Budget 2.5–3 hours for 120+ museum-grade historic race cars & Porsches.<br/><br/>Turn-by-turn route: https://www.google.com/maps/dir/455+12th+St+S,+Naples,+FL+34102/2500+S+Horseshoe+Dr,+Naples,+FL+34104]]></description>
       <Placemark>
         <name>Revs Institute (12:00 PM Reservation)</name>
-        <description><![CDATA[<b>Thu Dec 31 · 12:00 PM (Arrive 11:45 AM)</b> · Anchor Museum<br/>Address: 2500 S Horseshoe Dr, Naples, FL 34104<br/>The centerpiece of the entire trip—widely considered one of the greatest automotive museums on Earth. Housing the legendary Miles Collier Collection of 120+ historically significant race cars, Grand Prix legends, and one of the finest Porsche collections anywhere, almost every car is displayed up close with zero velvet ropes.<br/>Tip: Only ~8–10 mins from Downtown Naples hotels with free on-site parking. Plan 2.5–3 hours (12:00–3:00 PM) for all four galleries (Automobility, Vitesse, Revs, Porsche).<br/>Website: https://revsinstitute.org/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Revs+Institute+2500+S+Horseshoe+Dr+Naples+FL]]></description>
+        <description><![CDATA[<b>Thu Dec 31 · 12:00 PM (Arrive 11:45 AM)</b> · Anchor Museum<br/>Address: 2500 S Horseshoe Dr, Naples, FL 34104<br/>The centerpiece of the entire trip—widely considered one of the greatest automotive museums on Earth. Housing the legendary Miles Collier Collection of 120+ historically significant race cars, Grand Prix legends, and one of the finest Porsche collections anywhere, almost every car is displayed up close with zero velvet ropes.<br/>Tip: Only ~8–10 mins from Downtown Naples with free on-site parking. Plan 2.5–3 hours (12:00–3:00 PM) for all four galleries (Automobility, Vitesse, Revs, Porsche).<br/>Website: https://revsinstitute.org/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Revs+Institute+2500+S+Horseshoe+Dr+Naples+FL]]></description>
         <styleUrl>#pin-anchor</styleUrl>
         <Point>
           <coordinates>-81.7766,26.1619,0</coordinates>
@@ -397,90 +390,6 @@
           <tessellate>1</tessellate>
           <coordinates>-81.7912,26.1433,0 -81.778,26.142,0 -81.7766,26.1619,0</coordinates>
         </LineString>
-      </Placemark>
-    </Folder>
-    <Folder>
-      <name>Hotel Shortlist (FLL · Miami · Key Largo · Naples)</name>
-      <description><![CDATA[Curated hotel picks for your South Florida + Key Largo + Naples loop.]]></description>
-      <Placemark>
-        <name>Hyatt Centric Las Olas (Fort Lauderdale)</name>
-        <description><![CDATA[<b>Fort Lauderdale</b> · Upscale Modern<br/>Suggested: Night 1 (Mon Dec 28)<br/>Address: 100 E Las Olas Blvd, Fort Lauderdale, FL 33301<br/><br/>Sleek, modern high-rise just 12 minutes from FLL with a rooftop pool deck, skyline views, and direct walkability to Las Olas Boulevard's restaurants and canals.<br/>Website: https://www.hyatt.com/hyatt-centric/fllct-hyatt-centric-las-olas-fort-lauderdale<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Hyatt+Centric+Las+Olas+Fort+Lauderdale+FL]]></description>
-        <styleUrl>#pin-hotel</styleUrl>
-        <Point>
-          <coordinates>-80.14184,26.11881,0</coordinates>
-        </Point>
-      </Placemark>
-      <Placemark>
-        <name>The Riverside Hotel (Fort Lauderdale)</name>
-        <description><![CDATA[<b>Fort Lauderdale</b> · Classic Boutique<br/>Suggested: Night 1 (Mon Dec 28)<br/>Address: 620 E Las Olas Blvd, Fort Lauderdale, FL 33301<br/><br/>The only hotel sitting directly on Las Olas Boulevard—classic Old Florida courtyard charm, waterfront riverwalk access out back, and steps from late-night dining.<br/>Website: https://www.riversidehotel.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Riverside+Hotel+620+E+Las+Olas+Blvd+Fort+Lauderdale+FL]]></description>
-        <styleUrl>#pin-hotel</styleUrl>
-        <Point>
-          <coordinates>-80.13639,26.11833,0</coordinates>
-        </Point>
-      </Placemark>
-      <Placemark>
-        <name>Mayfair House Hotel &amp; Garden (Miami (Coconut Grove))</name>
-        <description><![CDATA[<b>Miami (Coconut Grove)</b> · Boutique Luxury<br/>Suggested: Nights 1–2 (Dec 28–29) · or Night 1<br/>Address: 3000 Florida Ave, Coconut Grove, FL 33133<br/><br/>A lush, artistic Coconut Grove oasis with private balconies, courtyard gardens, and a rooftop pool—way calmer than downtown and 20 minutes closer to both Key Largo and US-41.<br/>Website: https://www.mayfairhousemiami.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Mayfair+House+Hotel+Coconut+Grove+Miami+FL]]></description>
-        <styleUrl>#pin-hotel</styleUrl>
-        <Point>
-          <coordinates>-80.24149,25.72903,0</coordinates>
-        </Point>
-      </Placemark>
-      <Placemark>
-        <name>EAST Miami (Brickell) (Miami)</name>
-        <description><![CDATA[<b>Miami</b> · Upscale Urban<br/>Suggested: Night 1 (Dec 28) · or Nights 1–2<br/>Address: 788 Brickell Plaza, Miami, FL 33131<br/><br/>Modern high-rise tower sitting directly above Brickell City Centre with dramatic Miami skyline views, a sprawling pool deck, and easy access to Wynwood and Little Havana.<br/>Website: https://www.easthotels.com/en/miami/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=EAST+Miami+788+Brickell+Plaza+Miami+FL]]></description>
-        <styleUrl>#pin-hotel</styleUrl>
-        <Point>
-          <coordinates>-80.19233,25.76565,0</coordinates>
-        </Point>
-      </Placemark>
-      <Placemark>
-        <name>Baker&apos;s Cay Resort Key Largo (Key Largo)</name>
-        <description><![CDATA[<b>Key Largo</b> · Hilton Curio · Bayside Resort<br/>Suggested: Night 2 (Tue Dec 29)<br/>Address: 97000 Overseas Hwy, Key Largo, FL 33037<br/><br/>Laid-back 13-acre tropical resort directly on Florida Bay with a private sunset beach, waterfront tiki bar, complimentary kayaks/paddleboards, and great father-son hangout energy.<br/>Website: https://www.bakerscay.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Bakers+Cay+Resort+Key+Largo+FL]]></description>
-        <styleUrl>#pin-hotel</styleUrl>
-        <Point>
-          <coordinates>-80.4723,25.0666,0</coordinates>
-        </Point>
-      </Placemark>
-      <Placemark>
-        <name>Playa Largo Resort &amp; Spa (Key Largo)</name>
-        <description><![CDATA[<b>Key Largo</b> · Marriott Autograph · Luxury<br/>Suggested: Night 2 (Tue Dec 29)<br/>Address: 97450 Overseas Hwy, Key Largo, FL 33037<br/><br/>Key Largo's flagship waterfront resort on Florida Bay featuring a private sunset pier, watersports rentals, zero-entry pool, and waterfront dining at Sol by the Sea.<br/>Website: https://www.playalargoresort.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Playa+Largo+Resort+Key+Largo+FL]]></description>
-        <styleUrl>#pin-hotel</styleUrl>
-        <Point>
-          <coordinates>-80.4651,25.0735,0</coordinates>
-        </Point>
-      </Placemark>
-      <Placemark>
-        <name>Courtyard by Marriott Key Largo (Key Largo)</name>
-        <description><![CDATA[<b>Key Largo</b> · Marina-Front · Smart Value<br/>Suggested: Night 2 (Tue Dec 29)<br/>Address: 99751 Overseas Hwy, Key Largo, FL 33037<br/><br/>Overlooking a deepwater marina at Mile Marker 99.7—just 2 minutes from Mrs. Mac's Kitchen and an effortless jump back onto US-1 Wednesday morning.<br/>Website: https://www.marriott.com/en-us/hotels/mthcy-courtyard-key-largo/overview/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Courtyard+Key+Largo+99751+Overseas+Hwy+FL]]></description>
-        <styleUrl>#pin-hotel</styleUrl>
-        <Point>
-          <coordinates>-80.4485,25.0842,0</coordinates>
-        </Point>
-      </Placemark>
-      <Placemark>
-        <name>Hyatt House Naples / 5th Ave (Naples)</name>
-        <description><![CDATA[<b>Naples</b> · Spacious & Smart Value<br/>Suggested: Night 3 (Wed Dec 30)<br/>Address: 1345 5th Ave S, Naples, FL 34102<br/><br/>Directly on Naples Bay right beside Tin City with apartment-style suites, complimentary hot breakfast, waterfront pool, and only a 7-minute drive to Revs Institute.<br/>Website: https://www.hyatt.com/hyatt-house/napxn-hyatt-house-naples-5th-avenue<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Hyatt+House+Naples+5th+Avenue+FL]]></description>
-        <styleUrl>#pin-hotel</styleUrl>
-        <Point>
-          <coordinates>-81.7872,26.14178,0</coordinates>
-        </Point>
-      </Placemark>
-      <Placemark>
-        <name>AC Hotel Naples 5th Avenue (Naples)</name>
-        <description><![CDATA[<b>Naples</b> · Contemporary Chic<br/>Suggested: Night 3 (Wed Dec 30)<br/>Address: 455 12th St S, Naples, FL 34102<br/><br/>Crisp, European-modern Marriott hotel two blocks from both 5th Avenue South and Tin City, featuring a sleek rooftop pool and Limón lounge—just 8 minutes from Revs.<br/>Website: https://www.marriott.com/en-us/hotels/apfac-ac-hotel-naples-5th-avenue/overview/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=AC+Hotel+Naples+5th+Avenue+FL]]></description>
-        <styleUrl>#pin-hotel</styleUrl>
-        <Point>
-          <coordinates>-81.79121,26.14326,0</coordinates>
-        </Point>
-      </Placemark>
-      <Placemark>
-        <name>Inn on Fifth (Naples)</name>
-        <description><![CDATA[<b>Naples</b> · Luxury Splurge<br/>Suggested: Night 3 (Wed Dec 30)<br/>Address: 699 5th Ave S, Naples, FL 34102<br/><br/>Iconic luxury boutique hotel sitting right in the heart of 5th Avenue South—walk straight out the front doors to top restaurants and exotic-car watching, 10 minutes from Revs.<br/>Website: https://www.innonfifth.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Inn+on+Fifth+699+5th+Ave+S+Naples+FL]]></description>
-        <styleUrl>#pin-hotel</styleUrl>
-        <Point>
-          <coordinates>-81.7948,26.142,0</coordinates>
-        </Point>
       </Placemark>
     </Folder>
   </Document>

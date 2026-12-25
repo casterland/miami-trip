@@ -36,7 +36,6 @@ const styles = [
   { id: "pin-day3", color: "#059669", icon: "http://maps.google.com/mapfiles/kml/paddle/grn-circle.png" },
   { id: "pin-day4", color: "#dc2626", icon: "http://maps.google.com/mapfiles/kml/paddle/red-stars.png" },
   { id: "pin-anchor", color: "#dc2626", icon: "http://maps.google.com/mapfiles/kml/paddle/red-stars.png" },
-  { id: "pin-hotel", color: "#4f46e5", icon: "http://maps.google.com/mapfiles/kml/paddle/purple-square.png" },
 ];
 
 const routeStyles = TRIP_DATA.routes.map((r) => ({
@@ -108,26 +107,6 @@ function renderRoute(route) {
       </Placemark>`;
 }
 
-function renderHotel(hotel) {
-  const descLines = [
-    `<b>${hotel.city}</b> · ${hotel.tier}`,
-    `Suggested: ${hotel.nightHint}`,
-    `Address: ${hotel.address}`,
-    "",
-    hotel.summary,
-    hotel.website ? `Website: ${hotel.website}` : "",
-    `Google Maps: ${hotel.mapsUrl}`,
-  ];
-  return `      <Placemark>
-        <name>${escapeXml(`${hotel.name} (${hotel.city})`)}</name>
-        <description><![CDATA[${descLines.join("<br/>")}]]></description>
-        <styleUrl>#pin-hotel</styleUrl>
-        <Point>
-          <coordinates>${hotel.lng},${hotel.lat},0</coordinates>
-        </Point>
-      </Placemark>`;
-}
-
 const dayFolders = TRIP_DATA.days
   .map((day) => {
     const dayStops = TRIP_DATA.stops.filter((s) => s.day === day.id);
@@ -141,12 +120,6 @@ ${dayRoutes.map(renderRoute).join("\n")}
   })
   .join("\n");
 
-const hotelFolder = `    <Folder>
-      <name>Hotel Shortlist (FLL · Miami · Key Largo · Naples)</name>
-      <description><![CDATA[Curated hotel picks for your South Florida + Key Largo + Naples loop.]]></description>
-${TRIP_DATA.hotels.map(renderHotel).join("\n")}
-    </Folder>`;
-
 const kml = `<?xml version="1.0" encoding="UTF-8"?>
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
@@ -154,11 +127,10 @@ const kml = `<?xml version="1.0" encoding="UTF-8"?>
     <description><![CDATA[${TRIP_DATA.meta.subtitle}<br/>${TRIP_DATA.meta.anchorNote}]]></description>
 ${renderStyles()}
 ${dayFolders}
-${hotelFolder}
   </Document>
 </kml>
 `;
 
 const outPath = path.join(__dirname, "miami-trip.kml");
 fs.writeFileSync(outPath, kml, "utf8");
-console.log(`Wrote ${outPath} (${TRIP_DATA.stops.length} stops, ${TRIP_DATA.hotels.length} hotels, ${TRIP_DATA.routes.length} routes).`);
+console.log(`Wrote ${outPath} (${TRIP_DATA.stops.length} stops, ${TRIP_DATA.routes.length} routes).`);

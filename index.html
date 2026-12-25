@@ -21,29 +21,26 @@
       --day2: #ea580c;
       --day3: #059669;
       --day4: #dc2626;
-      --hotel: #4f46e5;
       --custom: #0891b2;
-      --star: #f59e0b;
+      --visited: #16a34a;
       --radius: 14px;
       --shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; height: 100dvh; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--ink); background: var(--bg); overscroll-behavior: none; }
+    html, body {
+      height: 100%; height: 100dvh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink); background: var(--bg); overscroll-behavior: none;
+    }
 
     .app { display: flex; flex-direction: column; height: 100%; height: 100dvh; }
 
     header {
-      background: #0b1220;
-      color: #f8fafc;
-      padding: 11px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      flex-wrap: wrap;
-      z-index: 1000;
+      background: #0b1220; color: #f8fafc; padding: 11px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      flex-wrap: wrap; z-index: 1000;
     }
 
     .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
@@ -85,19 +82,72 @@
     .btn-light:hover { background: #ffffff; }
     .btn-light.active-toggle { background: #0f172a; color: #fff; border-color: #0f172a; }
 
-    .workspace { display: grid; grid-template-columns: 440px 1fr; flex: 1; min-height: 0; }
+    /* Mobile-first pane switcher */
+    .mobile-bar {
+      display: none; background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 8px 12px; gap: 6px; flex-shrink: 0; z-index: 900;
+    }
+    .mobile-bar .m-btn {
+      flex: 1; appearance: none; border: 1px solid var(--border); background: var(--surface-alt);
+      color: var(--ink-muted); border-radius: 10px; padding: 9px 10px; font-size: 13px;
+      font-weight: 700; cursor: pointer; display: inline-flex; align-items: center;
+      justify-content: center; gap: 6px; font-family: inherit; transition: all 0.14s ease;
+    }
+    .mobile-bar .m-btn.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+
+    .workspace { display: grid; grid-template-columns: 445px 1fr; flex: 1; min-height: 0; }
 
     .sidebar {
       background: var(--surface); border-right: 1px solid var(--border);
       display: flex; flex-direction: column; min-height: 0; z-index: 500;
     }
 
+    /* Search Bar at top of sidebar */
+    .search-bar {
+      padding: 10px 12px 6px;
+      background: var(--surface);
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+    .search-input-wrap input {
+      width: 100%;
+      padding: 9px 32px 9px 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--ink);
+      outline: none;
+      transition: all 0.15s ease;
+    }
+    .search-input-wrap input:focus {
+      background: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+    .search-icon {
+      position: absolute; left: 10px; font-size: 13px; color: var(--ink-soft); pointer-events: none;
+    }
+    .search-clear {
+      position: absolute; right: 7px; border: none; background: transparent;
+      color: var(--ink-soft); font-size: 16px; cursor: pointer; display: none; padding: 2px 5px;
+    }
+    .search-clear.show { display: block; }
+
     .tabs {
-      display: flex; gap: 5px; padding: 10px 12px;
+      display: flex; gap: 5px; padding: 6px 12px 10px;
       border-bottom: 1px solid var(--border); overflow-x: auto;
       background: var(--surface); flex-shrink: 0;
     }
-
     .tab {
       appearance: none; border: 1px solid var(--border); background: var(--surface);
       color: var(--ink-muted); padding: 6px 10px; border-radius: 999px;
@@ -110,8 +160,26 @@
     .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
 
     .sidebar-body {
-      flex: 1; overflow-y: auto; padding: 14px;
-      display: flex; flex-direction: column; gap: 12px;
+      flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      padding: 13px; display: flex; flex-direction: column; gap: 11px;
+    }
+
+    .search-quick-box {
+      background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 12px;
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; color: #0c4a6e;
+    }
+    .search-quick-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+
+    .welcome-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc; border-radius: var(--radius); padding: 13px 14px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+    }
+    .welcome-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 14px; margin-bottom: 3px; }
+    .welcome-card p { font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+    .welcome-dismiss {
+      background: rgba(255,255,255,0.12); border: none; color: #e2e8f0;
+      width: 24px; height: 24px; border-radius: 6px; cursor: pointer; font-size: 14px; flex-shrink: 0;
     }
 
     .day-banner {
@@ -127,14 +195,6 @@
     }
     .day-banner p { font-size: 13px; line-height: 1.48; color: var(--ink-muted); margin-bottom: 10px; }
 
-    .route-switcher { display: flex; gap: 6px; background: #e2e8f0; padding: 4px; border-radius: 10px; margin-bottom: 10px; }
-    .route-opt {
-      flex: 1; border: none; background: transparent; padding: 6px 8px; border-radius: 7px;
-      font-size: 11.5px; font-weight: 600; color: var(--ink-muted); cursor: pointer;
-      transition: all 0.14s ease; font-family: inherit;
-    }
-    .route-opt.active { background: #fff; color: var(--ink); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); }
-
     .stop-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
       padding: 13px; transition: border-color 0.15s ease, box-shadow 0.15s ease; cursor: pointer;
@@ -143,6 +203,8 @@
     .stop-card.selected { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.18); }
     .stop-card.anchor-card { background: linear-gradient(180deg, #fff5f5 0%, #ffffff 60%); border-color: #fecaca; }
     .stop-card.custom-card { background: linear-gradient(180deg, #ecfeff 0%, #ffffff 55%); border-color: #a5f3fc; }
+    .stop-card.visited-card { border-color: #86efac; background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 45%); }
+    .stop-card.skipped-card { opacity: 0.56; }
 
     .stop-head { display: flex; align-items: flex-start; gap: 10px; }
     .pin-num {
@@ -151,7 +213,7 @@
     }
     .stop-title-wrap { flex: 1; min-width: 0; }
     .stop-title { font-size: 14px; font-weight: 700; line-height: 1.3; color: var(--ink); }
-    .stop-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; font-size: 11.5px; color: var(--ink-soft); }
+    .stop-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 4px; font-size: 11.5px; color: var(--ink-soft); }
 
     .pill {
       display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px;
@@ -161,85 +223,25 @@
     .pill.optional { background: #f3e8ff; color: #6d28d9; }
     .pill.car { background: #ffedd5; color: #c2410c; }
     .pill.tech { background: #dbeafe; color: #1d4ed8; }
-    .pill.everglades, .pill.park { background: #d1fae5; color: #047857; }
+    .pill.park { background: #d1fae5; color: #047857; }
     .pill.gta6 { background: linear-gradient(135deg, #fce7f3, #ede9fe); color: #9d174d; border: 1px solid #f9a8d4; }
     .pill.keys { background: #cffafe; color: #0e7490; }
-    .pill.hotel { background: #e0e7ff; color: #3730a3; }
     .pill.custom { background: #cffafe; color: #0e7490; }
-
-    .stop-card.skipped-card { opacity: 0.56; }
-
-    /* Ryan-friendly 3-way reaction row */
-    .vote-row {
-      display: flex;
-      gap: 6px;
-      margin-top: 9px;
-      flex-wrap: wrap;
-    }
-    .vote-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--ink-muted);
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-family: inherit;
-      transition: all 0.14s ease;
-    }
-    .vote-btn:hover { border-color: #94a3b8; color: var(--ink); }
-    .vote-btn.v-must.active { background: #ffedd5; border-color: #ea580c; color: #9a3412; }
-    .vote-btn.v-good.active { background: #e0f2fe; border-color: #0284c7; color: #075985; }
-    .vote-btn.v-skip.active { background: #e2e8f0; border-color: #64748b; color: #334155; }
-
-    .welcome-card {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #f8fafc;
-      border-radius: var(--radius);
-      padding: 13px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-    .welcome-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 14px; margin-bottom: 3px; }
-    .welcome-card p { font-size: 12px; color: #cbd5e1; line-height: 1.45; }
-    .welcome-dismiss {
-      background: rgba(255,255,255,0.12); border: none; color: #e2e8f0;
-      width: 24px; height: 24px; border-radius: 6px; cursor: pointer; font-size: 14px; flex-shrink: 0;
-    }
-
-    .dad-tools {
-      margin-top: 8px;
-      padding: 10px 12px;
-      border-top: 1px dashed var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 11.5px;
-      color: var(--ink-soft);
-    }
+    .pill.visited { background: #dcfce7; color: #15803d; }
 
     .card-right-btns { display: flex; gap: 5px; flex-shrink: 0; }
-
-    .star-btn, .icon-btn {
+    .icon-btn {
       appearance: none; background: transparent; border: 1px solid var(--border);
-      width: 30px; height: 30px; border-radius: 8px; cursor: pointer;
-      font-size: 14px; line-height: 1; color: #94a3b8;
+      width: 28px; height: 28px; border-radius: 8px; cursor: pointer;
+      font-size: 13px; line-height: 1; color: #94a3b8;
       display: grid; place-items: center; flex-shrink: 0; transition: all 0.14s ease;
     }
-    .star-btn:hover { border-color: var(--star); color: var(--star); }
-    .star-btn.starred { background: #fef3c7; border-color: #f59e0b; color: #d97706; }
     .icon-btn:hover { border-color: #ef4444; color: #ef4444; background: #fef2f2; }
+    .check-btn { color: #64748b; font-weight: 700; }
+    .check-btn:hover { border-color: var(--visited); color: var(--visited); background: #f0fdf4; }
+    .check-btn.checked { background: #dcfce7; border-color: #16a34a; color: #15803d; }
 
     .stop-summary { font-size: 12.8px; line-height: 1.48; color: var(--ink-muted); margin-top: 8px; }
-
     .stop-tip {
       margin-top: 8px; padding: 8px 10px; border-radius: 9px;
       background: #f8fafc; border: 1px dashed #cbd5e1;
@@ -247,85 +249,62 @@
     }
     .stop-tip strong { color: var(--ink); }
 
-    /* Comments section inside cards */
-    .notes-wrap {
-      margin-top: 9px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    .vote-row { display: flex; gap: 6px; margin-top: 9px; flex-wrap: wrap; align-items: center; }
+    .vote-btn {
+      appearance: none; border: 1px solid var(--border); background: var(--surface-alt);
+      color: var(--ink-muted); border-radius: 999px; padding: 5px 9px; font-size: 11.5px;
+      font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+      font-family: inherit; transition: all 0.14s ease;
     }
+    .vote-btn:hover { border-color: #94a3b8; color: var(--ink); }
+    .vote-btn.v-must.active { background: #ffedd5; border-color: #ea580c; color: #9a3412; }
+    .vote-btn.v-good.active { background: #e0f2fe; border-color: #0284c7; color: #075985; }
+    .vote-btn.v-skip.active { background: #e2e8f0; border-color: #64748b; color: #334155; }
+
+    .notes-wrap { margin-top: 9px; display: flex; flex-direction: column; gap: 6px; }
     .note-item {
-      background: #f0f9ff;
-      border: 1px solid #bae6fd;
-      border-radius: 9px;
-      padding: 7px 9px;
-      font-size: 12px;
-      color: #0c4a6e;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
+      background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 9px;
+      padding: 7px 9px; font-size: 12px; color: #0c4a6e;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
     }
     .note-item strong { color: #0369a1; }
-    .note-del {
-      border: none; background: transparent; color: #64748b; cursor: pointer;
-      font-size: 13px; line-height: 1; padding: 0 2px;
-    }
+    .note-del { border: none; background: transparent; color: #64748b; cursor: pointer; font-size: 13px; padding: 0 2px; }
     .note-del:hover { color: #dc2626; }
 
     .note-form {
-      margin-top: 8px;
-      padding: 9px;
-      border-radius: 10px;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
+      margin-top: 8px; padding: 9px; border-radius: 10px;
+      background: #f8fafc; border: 1px solid #cbd5e1;
+      display: flex; flex-direction: column; gap: 7px;
     }
     .note-form-row { display: flex; gap: 6px; }
     .note-form input, .note-form select, .modal-form input, .modal-form select, .modal-form textarea {
-      font-family: inherit;
-      font-size: 12.5px;
-      padding: 7px 9px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      background: #fff;
-      color: var(--ink);
+      font-family: inherit; font-size: 12.5px; padding: 7px 9px;
+      border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: var(--ink);
     }
     .note-form input { flex: 1; min-width: 0; }
     .note-form select { width: 92px; }
 
     .stop-actions {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-top: 10px; padding-top: 8px; border-top: 1px solid #f1f5f9;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      margin-top: 10px; padding-top: 9px; border-top: 1px solid #f1f5f9;
     }
-    .stop-address { font-size: 11px; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .stop-links { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .stop-links { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .maps-link {
       font-size: 12px; font-weight: 600; color: #0284c7; text-decoration: none; white-space: nowrap;
       background: none; border: none; cursor: pointer; padding: 0; font-family: inherit;
     }
     .maps-link:hover { text-decoration: underline; }
 
-    .strategy-card {
-      border: 2px solid var(--border); border-radius: var(--radius);
-      padding: 13px; background: var(--surface); cursor: pointer; transition: all 0.15s ease;
-    }
-    .strategy-card:hover { border-color: #94a3b8; }
-    .strategy-card.chosen { border-color: #4f46e5; background: #fafaff; }
-    .strategy-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
-    .strategy-title { font-size: 14px; font-weight: 700; }
-    .strategy-nights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0; }
-    .night-box { background: var(--surface-alt); border-radius: 8px; padding: 6px 8px; font-size: 11px; }
-    .night-box strong { display: block; color: var(--ink); font-size: 11px; }
-    .night-box span { color: var(--ink-muted); }
-    .pros-list { list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ink-muted); margin-top: 6px; }
-
     .section-heading {
-      font-family: 'Space Grotesk', sans-serif; font-size: 13px;
+      font-family: 'Space Grotesk', sans-serif; font-size: 12.5px;
       text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft);
       margin-top: 6px; display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .dad-tools {
+      margin-top: 8px; padding: 10px 4px; border-top: 1px dashed var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 11.5px; color: var(--ink-soft);
     }
 
     .map-wrap { position: relative; min-height: 360px; height: 100%; background: #e2e8f0; }
@@ -337,28 +316,25 @@
     }
 
     .drop-banner {
-      position: absolute;
-      top: 58px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 650;
-      background: #0f172a;
-      color: #fff;
-      padding: 10px 14px;
-      border-radius: 12px;
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.35);
-      display: none;
-      align-items: center;
-      gap: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      border: 2px solid #f59e0b;
-      max-width: calc(100% - 24px);
+      position: absolute; top: 58px; left: 50%; transform: translateX(-50%);
+      z-index: 650; background: #0f172a; color: #fff; padding: 10px 14px;
+      border-radius: 12px; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.35);
+      display: none; align-items: center; gap: 12px; font-size: 13px; font-weight: 600;
+      border: 2px solid #f59e0b; max-width: calc(100% - 24px);
     }
     .drop-banner.show { display: flex; }
 
+    .nav-preview-banner {
+      position: absolute; bottom: 64px; left: 50%; transform: translateX(-50%);
+      z-index: 650; background: #0f172a; color: #fff; padding: 10px 14px;
+      border-radius: 12px; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.35);
+      display: none; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 600;
+      border: 1.5px solid #38bdf8; max-width: calc(100% - 24px); flex-wrap: wrap;
+    }
+    .nav-preview-banner.show { display: flex; }
+
     .map-legend {
-      position: absolute; bottom: 24px; left: 12px; z-index: 600;
+      position: absolute; bottom: 20px; left: 12px; z-index: 600;
       background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px);
       border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px;
       box-shadow: var(--shadow); display: flex; flex-wrap: wrap; gap: 10px;
@@ -380,7 +356,6 @@
       display: none; place-items: center; padding: 18px; z-index: 2000;
     }
     .modal-backdrop.open { display: grid; }
-
     .modal {
       background: #fff; border-radius: 16px; max-width: 480px; width: 100%;
       padding: 20px; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
@@ -388,7 +363,6 @@
     .modal h3 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; margin-bottom: 6px; }
     .modal p, .modal li { font-size: 13px; line-height: 1.5; color: var(--ink-muted); }
     .modal ol { margin: 12px 0 16px 20px; display: flex; flex-direction: column; gap: 6px; }
-
     .modal-form { display: flex; flex-direction: column; gap: 11px; margin-top: 12px; }
     .field label { display: block; font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
     .field input, .field select, .field textarea { width: 100%; }
@@ -402,61 +376,13 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    .picks-summary {
-      background: #fffbeb; border: 1px solid #fde68a; border-radius: 11px;
-      padding: 10px 12px; font-size: 12px; color: #92400e;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    }
-
-    /* Mobile-first pane switcher bar (shown in mobile layout mode) */
-    .mobile-bar {
-      display: none;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 8px 12px;
-      gap: 6px;
-      flex-shrink: 0;
-      z-index: 900;
-    }
-
-    .mobile-bar .m-btn {
-      flex: 1;
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--ink-muted);
-      border-radius: 10px;
-      padding: 9px 10px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-family: inherit;
-      transition: all 0.14s ease;
-    }
-
-    .mobile-bar .m-btn.active {
-      background: #0f172a;
-      color: #ffffff;
-      border-color: #0f172a;
-    }
-
     /* Mobile layout mode (default on phones, toggleable anywhere) */
     .app.layout-mobile .mobile-bar { display: flex; }
     .app.layout-mobile .workspace { display: flex; flex-direction: column; }
     .app.layout-mobile .sidebar,
-    .app.layout-mobile .map-wrap {
-      width: 100%;
-      flex: 1;
-      min-height: 0;
-      border-right: none;
-    }
+    .app.layout-mobile .map-wrap { width: 100%; flex: 1; min-height: 0; border-right: none; }
     .app.layout-mobile.pane-map .sidebar { display: none; }
     .app.layout-mobile.pane-list .map-wrap { display: none; }
-    .app.layout-mobile .strategy-nights { grid-template-columns: 1fr; }
     .app.layout-mobile .anchor-pill { display: none; }
     .app.layout-mobile .map-legend { bottom: 14px; font-size: 10.5px; padding: 6px 9px; gap: 7px; }
 
@@ -469,7 +395,6 @@
       .workspace { grid-template-columns: 1fr; grid-template-rows: 46vh 1fr; }
       .map-wrap { order: -1; min-height: 260px; }
       .sidebar { border-right: none; border-top: 1px solid var(--border); }
-      .strategy-nights { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -480,15 +405,15 @@
         <div class="brand-badge">FL</div>
         <div>
           <h1 id="trip-title">South Florida &amp; Keys Road Trip</h1>
-          <div class="brand-sub" id="trip-subtitle">Justin &amp; Ryan · Live Google Maps · Dec 28–31, 2026</div>
+          <div class="brand-sub" id="trip-subtitle">Justin &amp; Ryan · A1A → Miami → Key Largo → US-41 → Naples</div>
         </div>
       </div>
 
       <div class="header-actions">
         <span class="anchor-pill">★ Revs Institute · Dec 31 @ 12 PM</span>
-        <button class="btn btn-dark" id="btn-layout-mode" type="button" title="Switch between Mobile and Desktop Split view">📱 Mobile View</button>
+        <button class="btn btn-dark" id="btn-layout-mode" type="button">📱 Mobile View</button>
         <button class="btn btn-add" id="btn-add-stop" type="button">📍 + Add a Stop</button>
-        <button class="btn btn-primary" id="btn-share" type="button">📤 Send to Dad</button>
+        <button class="btn btn-primary" id="btn-share" type="button">🔗 Share Updates</button>
       </div>
     </header>
 
@@ -499,6 +424,13 @@
 
     <div class="workspace">
       <aside class="sidebar">
+        <div class="search-bar">
+          <div class="search-input-wrap">
+            <span class="search-icon">🔍</span>
+            <input id="search-input" type="search" placeholder="Search stops, parks, GTA 6, or any place..." autocomplete="off" />
+            <button class="search-clear" id="btn-clear-search" type="button" title="Clear search">×</button>
+          </div>
+        </div>
         <nav class="tabs" id="day-tabs" aria-label="Trip sections"></nav>
         <div class="sidebar-body" id="sidebar-body"></div>
       </aside>
@@ -506,8 +438,13 @@
       <main class="map-wrap">
         <div id="map"></div>
         <div class="drop-banner" id="drop-banner">
-          <span>📍 Tap anywhere on the map to drop your new stop pin</span>
+          <span id="drop-banner-text">📍 Tap anywhere on the map to drop your new stop pin</span>
           <button class="btn btn-light" id="btn-cancel-drop" type="button" style="padding:4px 10px;font-size:12px;">Cancel</button>
+        </div>
+        <div class="nav-preview-banner" id="nav-preview-banner">
+          <span id="nav-preview-text">Custom route preview</span>
+          <a class="btn btn-primary" id="nav-preview-gmaps" href="#" target="_blank" rel="noopener" style="padding:4px 10px;font-size:12px;">🧭 Open in Google Maps ↗</a>
+          <button class="btn btn-light" id="btn-clear-preview" type="button" style="padding:4px 9px;font-size:12px;">✕ Close</button>
         </div>
         <div class="map-error-banner" id="map-error">
           <h3 style="font-family:'Space Grotesk',sans-serif;">Google Maps Key Restriction</h3>
@@ -518,12 +455,13 @@
           <a class="btn btn-primary" href="https://casterland.github.io/miami-trip/" target="_blank" rel="noopener">Open Live Hosted Site ↗</a>
         </div>
         <div class="map-floating">
+          <button class="btn btn-light" id="btn-my-loc" type="button" title="Show my current GPS location on the map">📍 My Location</button>
           <button class="btn btn-light" id="btn-toggle-traffic" type="button">🚦 Traffic: Off</button>
           <button class="btn btn-light" id="btn-fit-map" type="button">⌖ Fit Route</button>
         </div>
         <div class="map-legend">
           <span class="legend-item"><span class="legend-line" style="background: var(--day1)"></span>Day 1</span>
-          <span class="legend-item"><span class="legend-line" style="background: var(--day2)"></span>Day 2 Keys</span>
+          <span class="legend-item"><span class="legend-line" style="background: var(--day2)"></span>Day 2 A1A &amp; Keys</span>
           <span class="legend-item"><span class="legend-line" style="background: var(--day3)"></span>Day 3 US-41</span>
           <span class="legend-item"><span class="legend-line" style="background: var(--day4)"></span>Day 4 Revs</span>
           <span class="legend-item"><span class="dot" style="background: var(--custom)"></span>Added Stops</span>
@@ -535,7 +473,7 @@
   <!-- Add a Stop Modal -->
   <div class="modal-backdrop" id="add-stop-modal" role="dialog" aria-modal="true" aria-labelledby="add-stop-title">
     <div class="modal">
-      <h3 id="add-stop-title">Add a Stop</h3>
+      <h3 id="add-stop-title">Add a Point of Interest</h3>
       <p id="add-stop-coords" style="font-size:12px;">Dropped pin coordinates</p>
       <form class="modal-form" id="add-stop-form">
         <div class="field">
@@ -546,27 +484,37 @@
           <div class="field">
             <label for="new-stop-day">Which Day?</label>
             <select id="new-stop-day">
-              <option value="day2">Day 2 · Tue Dec 29 (Miami / Keys)</option>
+              <option value="day2">Day 2 · Tue Dec 29 (A1A / Miami / Keys)</option>
               <option value="day3">Day 3 · Wed Dec 30 (Everglades / Naples)</option>
               <option value="day4">Day 4 · Thu Dec 31 (Naples / Revs)</option>
               <option value="day1">Day 1 · Mon Dec 28 (Arrival FLL)</option>
             </select>
           </div>
           <div class="field">
-            <label for="new-stop-author">Added By</label>
-            <select id="new-stop-author">
-              <option value="Ryan">Ryan</option>
-              <option value="Justin">Justin</option>
+            <label for="new-stop-author">Your Name (optional)</label>
+            <input id="new-stop-author" type="text" placeholder="e.g. Ryan, Justin..." />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="new-stop-cat">Vibe / Category</label>
+            <select id="new-stop-cat">
+              <option value="Fun Stop">Fun Stop</option>
+              <option value="Car Culture">Car Culture</option>
+              <option value="GTA 6 Landmark">GTA 6 Spot</option>
+              <option value="Park & Nature">Park &amp; Nature</option>
+              <option value="Food & Culture">Food &amp; Drinks</option>
+              <option value="Tech & PC Gear">Tech &amp; PC Gear</option>
             </select>
+          </div>
+          <div class="field">
+            <label for="new-stop-url">Website Link (optional)</label>
+            <input id="new-stop-url" type="url" placeholder="https://..." />
           </div>
         </div>
         <div class="field">
-          <label for="new-stop-url">Website Link (optional)</label>
-          <input id="new-stop-url" type="url" placeholder="https://..." />
-        </div>
-        <div class="field">
           <label for="new-stop-note">Comment / Why it sounds fun (optional)</label>
-          <textarea id="new-stop-note" rows="2" placeholder="e.g. Saw this on YouTube, looks awesome for lunch!"></textarea>
+          <textarea id="new-stop-note" rows="2" placeholder="e.g. Saw this on YouTube, looks awesome!"></textarea>
         </div>
         <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
           <button class="btn btn-light" id="btn-cancel-add-modal" type="button">Cancel</button>
@@ -576,15 +524,38 @@
     </div>
   </div>
 
+  <!-- Navigate From a Spot Modal -->
+  <div class="modal-backdrop" id="nav-from-modal" role="dialog" aria-modal="true" aria-labelledby="nav-from-title">
+    <div class="modal">
+      <h3 id="nav-from-title">Navigate From Spot</h3>
+      <p id="nav-from-origin" style="font-size:12.5px;font-weight:600;color:#0284c7;"></p>
+      <form class="modal-form" id="nav-from-form">
+        <div class="field">
+          <label for="nav-dest-select">Pick another stop on our trip:</label>
+          <select id="nav-dest-select"></select>
+        </div>
+        <div class="field">
+          <label for="nav-dest-custom">Or type ANY destination / address / place:</label>
+          <input id="nav-dest-custom" type="text" placeholder="e.g. nearest Buc-ee's, Key Largo tacos, FLL airport..." />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:4px;">
+          <button class="btn btn-light" id="btn-cancel-nav-modal" type="button">Cancel</button>
+          <button class="btn btn-dark" id="btn-preview-on-map" type="button" style="background:#0f172a;color:#fff;">🗺️ Preview on Map</button>
+          <button class="btn btn-primary" type="submit">🧭 Open Google Maps ↗</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Google My Maps Export Guide Modal -->
   <div class="modal-backdrop" id="kml-modal" role="dialog" aria-modal="true" aria-labelledby="kml-modal-title">
     <div class="modal">
       <h3 id="kml-modal-title">Import into Google My Maps</h3>
-      <p>Your <strong>miami-trip.kml</strong> file just downloaded—including all planned stops, hotel picks, and any custom stops you &amp; Ryan added!</p>
+      <p>Your <strong>miami-trip.kml</strong> file just downloaded—including all planned stops, routes, and any custom points of interest added on the map!</p>
       <ol>
         <li>Open <a href="https://www.google.com/maps/d/u/0/" target="_blank" rel="noopener"><strong>mymaps.google.com</strong></a> and click <strong>Create a New Map</strong>.</li>
         <li>Click <strong>Import</strong> in the left layer panel and drag in <code>miami-trip.kml</code>.</li>
-        <li>Click <strong>Share</strong> → invite Ryan so it overlays inside the Google Maps app (<em>You → Maps</em>).</li>
+        <li>Click <strong>Share</strong> to invite collaborators so it overlays inside the Google Maps app (<em>You → Maps</em>).</li>
       </ol>
       <div style="display:flex; justify-content:flex-end; gap:8px;">
         <a class="btn btn-light" href="https://www.google.com/maps/d/u/0/" target="_blank" rel="noopener">Open Google My Maps ↗</a>
@@ -597,7 +568,6 @@
 
   <script src="./trip-data.js"></script>
   <script>
-    // Domain-restricted Google Maps JavaScript API key (restrict to https://casterland.github.io/* in Google Cloud Console)
     const GOOGLE_MAPS_API_KEY = "AIzaSyB9j-s9uaY1jsu4JOdGv4r2XMAJh1fDdgU";
 
     window.gm_authFailure = function () {
@@ -607,7 +577,7 @@
 
     window.initTripApp = function () {
       const data = window.TRIP_DATA;
-      const STORAGE_KEY = "miami_trip_state_v3";
+      const STORAGE_KEY = "miami_trip_state_v4";
       const dayColorMap = Object.fromEntries(data.days.map((d) => [d.id, d.color]));
 
       function escapeHtml(str = "") {
@@ -621,19 +591,20 @@
       function loadState() {
         const defaults = {
           activeTab: "all",
-          day3Mode: "from-key-largo",
-          strategy: "loop-fll-kl-naples",
-          showHotels: true,
+          searchQuery: "",
           showTraffic: false,
-          votes: { "revs-institute": "must", "micro-center": "must", "walt-grace": "must" }, // { [id]: "must" | "good" | "skip" }
-          customStops: [], // { id, name, day, author, note, lat, lng }
-          notes: {},       // { [stopOrHotelId]: [{ id, author, text }] }
+          votes: { "revs-institute": "must", "micro-center": "must", "walt-grace": "must", "caribbean-club-gta6": "must" },
+          visited: [],
+          customStops: [], // { id, name, day, author, category, website, note, lat, lng }
+          notes: {},       // { [stopId]: [{ id, author, text }] }
           welcomeDismissed: false,
           selectedId: null,
           openNoteFor: null,
           dropMode: false,
+          prefillDropName: "",
           pendingLatLng: null,
-          lastAuthor: "Ryan",
+          navOriginStop: null,
+          lastAuthor: "",
           layoutMode: window.innerWidth <= 900 ? "mobile" : "split",
           mobilePane: "map",
         };
@@ -645,19 +616,14 @@
           if (location.hash.startsWith("#state=")) {
             const parsed = JSON.parse(decodeURIComponent(location.hash.slice(7)));
             if (parsed.votes && typeof parsed.votes === "object") defaults.votes = parsed.votes;
-            if (Array.isArray(parsed.starred) && !parsed.votes) {
-              parsed.starred.forEach((id) => { defaults.votes[id] = "must"; });
-            }
-            if (parsed.strategy) defaults.strategy = parsed.strategy;
-            if (parsed.day3Mode) defaults.day3Mode = parsed.day3Mode;
+            if (Array.isArray(parsed.visited)) defaults.visited = parsed.visited;
             if (Array.isArray(parsed.customStops)) defaults.customStops = parsed.customStops;
             if (parsed.notes && typeof parsed.notes === "object") defaults.notes = parsed.notes;
           }
         } catch {}
-        defaults.showHotels = false;
-        if (defaults.activeTab === "hotels") defaults.activeTab = "all";
         defaults.dropMode = false;
         defaults.openNoteFor = null;
+        defaults.searchQuery = "";
         return defaults;
       }
 
@@ -668,11 +634,9 @@
           localStorage.setItem(
             STORAGE_KEY,
             JSON.stringify({
-              day3Mode: state.day3Mode,
-              strategy: state.strategy,
-              showHotels: state.showHotels,
               showTraffic: state.showTraffic,
               votes: state.votes,
+              visited: state.visited,
               customStops: state.customStops,
               notes: state.notes,
               welcomeDismissed: state.welcomeDismissed,
@@ -689,7 +653,7 @@
         const total = mustCount + state.customStops.length + noteCount;
         const shareBtn = document.getElementById("btn-share");
         if (shareBtn) {
-          shareBtn.textContent = total > 0 ? `📤 Send to Dad (${total})` : "📤 Send to Dad";
+          shareBtn.textContent = total > 0 ? `🔗 Share Updates (${total})` : "🔗 Share Updates";
         }
       }
 
@@ -723,6 +687,9 @@
       let activeMarkers = [];
       let activePolylines = [];
       let activeDirectionRenderers = [];
+      let previewRenderer = null;
+      let previewPolyline = null;
+      let userLocationMarker = null;
       const markerById = new Map();
 
       // Mobile-first Layout & Pane Toggle
@@ -756,44 +723,102 @@
         });
       });
 
+      // Live Search bar
+      const searchInput = document.getElementById("search-input");
+      const clearSearchBtn = document.getElementById("btn-clear-search");
+
+      searchInput.addEventListener("input", () => {
+        state.searchQuery = searchInput.value.trim();
+        clearSearchBtn.classList.toggle("show", Boolean(state.searchQuery));
+        renderSidebar();
+        renderMap(Boolean(state.searchQuery));
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        state.searchQuery = "";
+        clearSearchBtn.classList.remove("show");
+        renderSidebar();
+        renderMap(true);
+      });
+
+      // My Live GPS Location button
+      const myLocBtn = document.getElementById("btn-my-loc");
+      myLocBtn.addEventListener("click", () => {
+        if (!navigator.geolocation) {
+          showToast("GPS location isn't supported in this browser.");
+          return;
+        }
+        myLocBtn.textContent = "📍 Locating...";
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const coords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+            if (userLocationMarker) userLocationMarker.setMap(null);
+            userLocationMarker = new google.maps.Marker({
+              position: coords,
+              map,
+              title: "Your Current Location",
+              zIndex: 1200,
+              icon: {
+                path: google.maps.SymbolPath.CIRCLE,
+                scale: 9,
+                fillColor: "#2563eb",
+                fillOpacity: 1,
+                strokeColor: "#ffffff",
+                strokeWeight: 3,
+              },
+            });
+            map.panTo(coords);
+            map.setZoom(12);
+            myLocBtn.textContent = "📍 My Location";
+            myLocBtn.classList.add("active-toggle");
+            showToast("Showing your live GPS location!");
+          },
+          () => {
+            myLocBtn.textContent = "📍 My Location";
+            showToast("Couldn't access GPS — allow location permission to use this.");
+          },
+          { enableHighAccuracy: true, timeout: 9000 }
+        );
+      });
+
       // Drop-a-Pin Mode
       const addStopBtn = document.getElementById("btn-add-stop");
       const dropBanner = document.getElementById("drop-banner");
+      const dropBannerText = document.getElementById("drop-banner-text");
       const addModal = document.getElementById("add-stop-modal");
 
-      function setDropMode(enabled) {
+      function setDropMode(enabled, prefillName = "") {
         state.dropMode = enabled;
+        state.prefillDropName = enabled ? prefillName : "";
         if (enabled && state.layoutMode === "mobile" && state.mobilePane !== "map") {
           state.mobilePane = "map";
           applyLayout(true);
         }
         addStopBtn.classList.toggle("active-drop", enabled);
         addStopBtn.textContent = enabled ? "✕ Cancel Drop" : "📍 + Add a Stop";
+        dropBannerText.textContent = prefillName
+          ? `📍 Tap the map where "${prefillName}" is located`
+          : "📍 Tap anywhere on the map to drop your new stop pin";
         dropBanner.classList.toggle("show", enabled);
         map.setOptions({ draggableCursor: enabled ? "crosshair" : null });
       }
 
       addStopBtn.addEventListener("click", () => setDropMode(!state.dropMode));
       document.getElementById("btn-cancel-drop").addEventListener("click", () => setDropMode(false));
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-          if (state.dropMode) setDropMode(false);
-          addModal.classList.remove("open");
-          document.getElementById("kml-modal").classList.remove("open");
-        }
-      });
 
       map.addListener("click", (ev) => {
         if (!state.dropMode) return;
         const lat = Number(ev.latLng.lat().toFixed(5));
         const lng = Number(ev.latLng.lng().toFixed(5));
+        const prefill = state.prefillDropName;
         state.pendingLatLng = { lat, lng };
         setDropMode(false);
         document.getElementById("add-stop-coords").textContent = `Dropped pin at ${lat}, ${lng}`;
-        document.getElementById("new-stop-name").value = "";
+        document.getElementById("new-stop-name").value = prefill || "";
         document.getElementById("new-stop-url").value = "";
         document.getElementById("new-stop-note").value = "";
-        document.getElementById("new-stop-author").value = state.lastAuthor || "Ryan";
+        document.getElementById("new-stop-author").value = state.lastAuthor || "";
         if (["day1", "day2", "day3", "day4"].includes(state.activeTab)) {
           document.getElementById("new-stop-day").value = state.activeTab;
         }
@@ -811,16 +836,19 @@
         const name = document.getElementById("new-stop-name").value.trim();
         if (!name || !state.pendingLatLng) return;
         const day = document.getElementById("new-stop-day").value;
-        const author = document.getElementById("new-stop-author").value;
+        const authorRaw = document.getElementById("new-stop-author").value.trim();
+        const author = authorRaw || "Note";
+        const category = document.getElementById("new-stop-cat").value;
         const website = document.getElementById("new-stop-url").value.trim();
         const note = document.getElementById("new-stop-note").value.trim();
-        state.lastAuthor = author;
+        if (authorRaw) state.lastAuthor = authorRaw;
 
         const newStop = {
           id: "custom-" + Date.now().toString(36),
           name,
           day,
           author,
+          category,
           website,
           note,
           lat: state.pendingLatLng.lat,
@@ -830,12 +858,133 @@
         state.selectedId = newStop.id;
         saveState();
         addModal.classList.remove("open");
-        if (state.activeTab === "hotels") state.activeTab = "all";
         renderTabs();
         renderSidebar();
         renderMap(false);
         focusPin(newStop.id, newStop.lat, newStop.lng);
-        showToast(`Added "${name}"! Tap Share to send your updates.`);
+        showToast(`Added "${name}"! Use Share Updates to send your changes.`);
+      });
+
+      // Navigate From a Spot Modal + Preview
+      const navModal = document.getElementById("nav-from-modal");
+      const navPreviewBanner = document.getElementById("nav-preview-banner");
+      const navPreviewText = document.getElementById("nav-preview-text");
+      const navPreviewGmaps = document.getElementById("nav-preview-gmaps");
+
+      function clearPreviewRoute() {
+        if (previewRenderer) { previewRenderer.setMap(null); previewRenderer = null; }
+        if (previewPolyline) { previewPolyline.setMap(null); previewPolyline = null; }
+        navPreviewBanner.classList.remove("show");
+      }
+
+      document.getElementById("btn-clear-preview").addEventListener("click", clearPreviewRoute);
+
+      function openNavFromModal(stop) {
+        state.navOriginStop = stop;
+        document.getElementById("nav-from-origin").textContent = `Starting from: ${stop.name}`;
+        const select = document.getElementById("nav-dest-select");
+        const all = getAllStops().filter((s) => s.id !== stop.id);
+        select.innerHTML = all
+          .map((s) => `<option value="${s.id}">${escapeHtml(s.name)} (${s.day.toUpperCase()})</option>`)
+          .join("");
+        document.getElementById("nav-dest-custom").value = "";
+        navModal.classList.add("open");
+      }
+
+      function buildDirectionsUrl(originStop, destStop, customDestText) {
+        const originParam = `${originStop.lat},${originStop.lng}`;
+        const destParam = customDestText ? encodeURIComponent(customDestText) : `${destStop.lat},${destStop.lng}`;
+        return `https://www.google.com/maps/dir/?api=1&origin=${originParam}&destination=${destParam}&travelmode=driving`;
+      }
+
+      function getSelectedNavDestination() {
+        const customText = document.getElementById("nav-dest-custom").value.trim();
+        if (customText) return { customText, destStop: null };
+        const id = document.getElementById("nav-dest-select").value;
+        const destStop = getAllStops().find((s) => s.id === id);
+        return { customText: "", destStop };
+      }
+
+      document.getElementById("btn-cancel-nav-modal").addEventListener("click", () => navModal.classList.remove("open"));
+      navModal.addEventListener("click", (e) => {
+        if (e.target === navModal) navModal.classList.remove("open");
+      });
+
+      document.getElementById("nav-from-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!state.navOriginStop) return;
+        const { customText, destStop } = getSelectedNavDestination();
+        if (!customText && !destStop) return;
+        const url = buildDirectionsUrl(state.navOriginStop, destStop, customText);
+        navModal.classList.remove("open");
+        window.open(url, "_blank", "noopener");
+      });
+
+      document.getElementById("btn-preview-on-map").addEventListener("click", () => {
+        if (!state.navOriginStop) return;
+        const { customText, destStop } = getSelectedNavDestination();
+        if (!customText && !destStop) return;
+        const origin = { lat: state.navOriginStop.lat, lng: state.navOriginStop.lng };
+        const destination = customText || { lat: destStop.lat, lng: destStop.lng };
+        const destLabel = customText || destStop.name;
+        const gmapsUrl = buildDirectionsUrl(state.navOriginStop, destStop, customText);
+
+        navModal.classList.remove("open");
+        if (state.layoutMode === "mobile" && state.mobilePane !== "map") {
+          state.mobilePane = "map";
+          applyLayout(true);
+        }
+        clearPreviewRoute();
+
+        directionsService.route(
+          { origin, destination, travelMode: google.maps.TravelMode.DRIVING },
+          (result, status) => {
+            if (status === "OK" && result) {
+              previewRenderer = new google.maps.DirectionsRenderer({
+                map,
+                directions: result,
+                polylineOptions: { strokeColor: "#2563eb", strokeWeight: 6, strokeOpacity: 0.95 },
+              });
+              const leg = result.routes[0]?.legs[0];
+              const info = leg ? `${leg.distance.text} · ${leg.duration.text}` : "";
+              navPreviewText.textContent = `🚗 ${state.navOriginStop.name} → ${destLabel}${info ? ` (${info})` : ""}`;
+              navPreviewGmaps.href = gmapsUrl;
+              navPreviewBanner.classList.add("show");
+            } else {
+              if (destStop) {
+                previewPolyline = new google.maps.Polyline({
+                  path: [origin, { lat: destStop.lat, lng: destStop.lng }],
+                  geodesic: true,
+                  strokeColor: "#2563eb",
+                  strokeWeight: 5,
+                  map,
+                });
+                const b = new google.maps.LatLngBounds();
+                b.extend(origin);
+                b.extend({ lat: destStop.lat, lng: destStop.lng });
+                map.fitBounds(b, { top: 80, right: 50, bottom: 110, left: 50 });
+              }
+              navPreviewText.textContent = `🚗 ${state.navOriginStop.name} → ${destLabel}`;
+              navPreviewGmaps.href = gmapsUrl;
+              navPreviewBanner.classList.add("show");
+            }
+          }
+        );
+      });
+
+      // Expose modal trigger for Google Maps InfoWindow buttons
+      window.__openNavFromById = function (id) {
+        const stop = getAllStops().find((s) => s.id === id);
+        if (stop) openNavFromModal(stop);
+      };
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (state.dropMode) setDropMode(false);
+          addModal.classList.remove("open");
+          navModal.classList.remove("open");
+          document.getElementById("kml-modal").classList.remove("open");
+        }
       });
 
       function clearMapOverlays() {
@@ -868,21 +1017,12 @@
         };
       }
 
-      function makeHotelIcon() {
-        const svg = `
-          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28">
-            <rect x="2" y="2" width="24" height="24" rx="7" fill="#4f46e5" stroke="#ffffff" stroke-width="2.2"/>
-            <text x="14" y="18.5" text-anchor="middle" fill="#ffffff" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">H</text>
-          </svg>`;
-        return {
-          url: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg.trim()),
-          scaledSize: new google.maps.Size(28, 28),
-          anchor: new google.maps.Point(14, 14),
-        };
-      }
-
       function streetViewUrl(lat, lng) {
         return `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat},${lng}`;
+      }
+
+      function navToUrl(lat, lng) {
+        return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=driving`;
       }
 
       function mapsSearchUrl(lat, lng) {
@@ -892,11 +1032,16 @@
       function getAllStops() {
         const customMapped = state.customStops.map((c) => {
           const dayObj = data.days.find((d) => d.id === c.day);
+          const tags = [];
+          const catLower = (c.category || "").toLowerCase();
+          if (catLower.includes("gta")) tags.push("gta6");
+          if (catLower.includes("park")) tags.push("park");
           return {
             id: c.id,
             name: c.name,
             day: c.day,
-            category: `Added by ${c.author}`,
+            category: c.category ? `${c.category} · ${c.author}` : `Added by ${c.author}`,
+            tags,
             priority: "custom",
             isCustom: true,
             author: c.author,
@@ -914,8 +1059,12 @@
       }
 
       function getVisibleStops() {
+        const q = state.searchQuery.toLowerCase();
         return getAllStops().filter((stop) => {
-          if (state.activeTab === "hotels") return false;
+          if (q) {
+            const hay = `${stop.name} ${stop.category} ${stop.summary} ${stop.address} ${stop.gta6Ref || ""}`.toLowerCase();
+            return hay.includes(q);
+          }
           if (state.activeTab === "picks") {
             return state.votes[stop.id] === "must" || stop.isCustom || (state.notes[stop.id] && state.notes[stop.id].length > 0);
           }
@@ -926,36 +1075,27 @@
             return Array.isArray(stop.tags) && (stop.tags.includes("park") || stop.tags.includes("museum"));
           }
           if (state.activeTab !== "all" && stop.day !== state.activeTab) return false;
-          if (stop.day === "day3" && stop.routeTag) {
-            if (state.day3Mode === "from-miami" && stop.routeTag === "from-key-largo") return false;
-          }
           return true;
         });
       }
 
       function getVisibleRoutes() {
+        if (state.searchQuery) return [];
         return data.routes.filter((r) => {
-          if (["hotels", "picks", "gta6", "parks"].includes(state.activeTab)) return false;
+          if (["picks", "gta6", "parks"].includes(state.activeTab)) return false;
+          if (r.routeTag === "from-miami") return false;
           if (state.activeTab !== "all" && r.day !== state.activeTab) return false;
-          if (r.day === "day3" && r.routeTag) {
-            return r.routeTag === state.day3Mode;
-          }
           return true;
         });
       }
 
       function drawFallbackPolyline(route) {
         const path = route.coordinates.map(([lat, lng]) => ({ lat, lng }));
-        const opts = {
-          path, geodesic: true, strokeColor: route.color,
-          strokeOpacity: route.dashed ? 0 : 0.9, strokeWeight: route.dashed ? 3.5 : 5, map,
-        };
-        if (route.dashed) {
-          opts.icons = [
-            { icon: { path: "M 0,-1 0,1", strokeOpacity: 0.9, scale: 3.5, strokeColor: route.color }, offset: "0", repeat: "14px" },
-          ];
-        }
-        activePolylines.push(new google.maps.Polyline(opts));
+        activePolylines.push(
+          new google.maps.Polyline({
+            path, geodesic: true, strokeColor: route.color, strokeOpacity: 0.9, strokeWeight: 5, map,
+          })
+        );
       }
 
       function drawGoogleDrivingRoute(route) {
@@ -1014,32 +1154,18 @@
       function openStopInfo(stop, marker) {
         const color = stop.isCustom ? "#0891b2" : stop.priority === "anchor" ? "#dc2626" : dayColorMap[stop.day] || "#0284c7";
         infoWindow.setContent(`
-          <div style="max-width:265px;font-family:Inter,-apple-system,sans-serif;padding:2px 2px 4px;">
+          <div style="max-width:270px;font-family:Inter,-apple-system,sans-serif;padding:2px 2px 4px;">
             <div style="font-size:11px;font-weight:700;color:${color};text-transform:uppercase;">${escapeHtml(stop.time)}</div>
             <div style="font-size:14px;font-weight:700;color:#0f172a;margin:2px 0 5px;">${escapeHtml(stop.name)}</div>
-            <div style="font-size:12px;color:#475569;line-height:1.45;margin-bottom:6px;">${escapeHtml(stop.summary)}</div>
+            <div style="font-size:12px;color:#475569;line-height:1.45;margin-bottom:7px;">${escapeHtml(stop.summary)}</div>
             ${renderInfoNotes(stop.id)}
-            <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;font-weight:700;">
-              ${stop.website ? `<a href="${stop.website}" target="_blank" rel="noopener" style="color:#0f172a;text-decoration:none;">🌐 Website ↗</a>` : ""}
-              <a href="${stop.mapsUrl}" target="_blank" rel="noopener" style="color:#0284c7;text-decoration:none;">Google Maps ↗</a>
-              <a href="${streetViewUrl(stop.lat, stop.lng)}" target="_blank" rel="noopener" style="color:#475569;text-decoration:none;">Street View ↗</a>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:7px;">
+              <a href="${navToUrl(stop.lat, stop.lng)}" target="_blank" rel="noopener" style="background:#0284c7;color:#fff;padding:5px 9px;border-radius:7px;font-size:11.5px;font-weight:700;text-decoration:none;">🧭 Go Here ↗</a>
+              <button type="button" onclick="window.__openNavFromById('${stop.id}')" style="background:#0f172a;color:#fff;border:none;padding:5px 9px;border-radius:7px;font-size:11.5px;font-weight:700;cursor:pointer;">🚗 From Here…</button>
             </div>
-          </div>
-        `);
-        infoWindow.open({ map, anchor: marker });
-      }
-
-      function openHotelInfo(hotel, marker) {
-        infoWindow.setContent(`
-          <div style="max-width:255px;font-family:Inter,-apple-system,sans-serif;padding:2px 2px 4px;">
-            <div style="font-size:11px;font-weight:700;color:#4f46e5;text-transform:uppercase;">${escapeHtml(hotel.city)} · ${escapeHtml(hotel.tier)}</div>
-            <div style="font-size:14px;font-weight:700;color:#0f172a;margin:2px 0 5px;">${escapeHtml(hotel.name)}</div>
-            <div style="font-size:12px;color:#475569;line-height:1.45;margin-bottom:6px;">${escapeHtml(hotel.summary)}</div>
-            ${renderInfoNotes(hotel.id)}
-            <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;font-weight:700;">
-              ${hotel.website ? `<a href="${hotel.website}" target="_blank" rel="noopener" style="color:#0f172a;text-decoration:none;">🌐 Website ↗</a>` : ""}
-              <a href="${hotel.mapsUrl}" target="_blank" rel="noopener" style="color:#0284c7;text-decoration:none;">Google Maps ↗</a>
-              <a href="${streetViewUrl(hotel.lat, hotel.lng)}" target="_blank" rel="noopener" style="color:#475569;text-decoration:none;">Street View ↗</a>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;font-weight:700;">
+              ${stop.website ? `<a href="${stop.website}" target="_blank" rel="noopener" style="color:#0f172a;text-decoration:none;">🌐 Website ↗</a>` : ""}
+              <a href="${streetViewUrl(stop.lat, stop.lng)}" target="_blank" rel="noopener" style="color:#475569;text-decoration:none;">Street View ↗</a>
             </div>
           </div>
         `);
@@ -1061,10 +1187,11 @@
 
         const stops = getVisibleStops();
         stops.forEach((stop, idx) => {
+          const isVisited = state.visited.includes(stop.id);
           const isAnchor = stop.priority === "anchor";
           const isCustom = Boolean(stop.isCustom);
-          const color = isCustom ? "#0891b2" : isAnchor ? "#dc2626" : dayColorMap[stop.day] || "#0284c7";
-          const label = isCustom ? "+" : isAnchor ? "★" : String(idx + 1);
+          const color = isVisited ? "#16a34a" : isCustom ? "#0891b2" : isAnchor ? "#dc2626" : dayColorMap[stop.day] || "#0284c7";
+          const label = isVisited ? "✓" : isCustom ? "+" : isAnchor ? "★" : String(idx + 1);
           const marker = new google.maps.Marker({
             position: { lat: stop.lat, lng: stop.lng },
             map,
@@ -1079,35 +1206,10 @@
             openStopInfo(stop, marker);
           });
           activeMarkers.push(marker);
-          markerById.set(stop.id, { marker, type: "stop", item: stop });
+          markerById.set(stop.id, { marker, item: stop });
           bounds.extend({ lat: stop.lat, lng: stop.lng });
           hasPoints = true;
         });
-
-        // Hotels disabled by user preference
-        if (false && state.showHotels) {
-          data.hotels.forEach((hotel) => {
-            const marker = new google.maps.Marker({
-              position: { lat: hotel.lat, lng: hotel.lng },
-              map,
-              title: `${hotel.name} (${hotel.city})`,
-              icon: makeHotelIcon(),
-              zIndex: 350,
-            });
-            marker.addListener("click", () => {
-              if (state.dropMode) return;
-              state.selectedId = hotel.id;
-              highlightCard(hotel.id);
-              openHotelInfo(hotel, marker);
-            });
-            activeMarkers.push(marker);
-            markerById.set(hotel.id, { marker, type: "hotel", item: hotel });
-            if (state.activeTab === "hotels") {
-              bounds.extend({ lat: hotel.lat, lng: hotel.lng });
-              hasPoints = true;
-            }
-          });
-        }
 
         if (fit && hasPoints) {
           map.fitBounds(bounds, { top: 64, right: 40, bottom: 72, left: 40 });
@@ -1132,10 +1234,7 @@
         map.panTo({ lat, lng });
         if (map.getZoom() < 12) map.setZoom(13);
         const entry = markerById.get(id);
-        if (entry) {
-          if (entry.type === "stop") openStopInfo(entry.item, entry.marker);
-          else openHotelInfo(entry.item, entry.marker);
-        }
+        if (entry) openStopInfo(entry.item, entry.marker);
       }
 
       function setVote(id, vote, ev) {
@@ -1144,6 +1243,16 @@
         else state.votes[id] = vote;
         saveState();
         renderSidebar();
+      }
+
+      function toggleVisited(id, ev) {
+        ev.stopPropagation();
+        const idx = state.visited.indexOf(id);
+        if (idx >= 0) state.visited.splice(idx, 1);
+        else state.visited.push(id);
+        saveState();
+        renderSidebar();
+        renderMap(false);
       }
 
       function renderVoteRow(id) {
@@ -1160,10 +1269,11 @@
         ev.stopPropagation();
         state.customStops = state.customStops.filter((c) => c.id !== id);
         delete state.notes[id];
+        state.visited = state.visited.filter((v) => v !== id);
         saveState();
         renderSidebar();
         renderMap(false);
-        showToast("Removed custom stop.");
+        showToast("Removed added stop.");
       }
 
       function deleteNote(targetId, noteId, ev) {
@@ -1205,15 +1315,12 @@
         const formHtml = isFormOpen
           ? `<form class="note-form" data-note-form="${targetId}" onclick="event.stopPropagation()">
               <div class="note-form-row">
-                <select name="author">
-                  <option value="Ryan" ${state.lastAuthor === "Ryan" ? "selected" : ""}>Ryan</option>
-                  <option value="Justin" ${state.lastAuthor === "Justin" ? "selected" : ""}>Justin</option>
-                </select>
-                <input name="text" type="text" placeholder="Add a comment (e.g. Looks awesome!)" required />
+                <input name="author" type="text" value="${escapeHtml(state.lastAuthor || "")}" placeholder="Name (optional)" style="max-width:118px;flex:0 0 118px;" />
+                <input name="text" type="text" placeholder="Write a comment or idea..." required />
               </div>
               <div style="display:flex;justify-content:flex-end;gap:6px;">
                 <button class="btn btn-light" data-close-note type="button" style="padding:4px 9px;font-size:11.5px;box-shadow:none;">Cancel</button>
-                <button class="btn btn-primary" type="submit" style="padding:4px 10px;font-size:11.5px;">Save Note</button>
+                <button class="btn btn-primary" type="submit" style="padding:4px 10px;font-size:11.5px;">Post Comment</button>
               </div>
             </form>`
           : "";
@@ -1233,7 +1340,7 @@
         tabsEl.innerHTML = items
           .map(
             (t) => `
-            <button class="tab ${state.activeTab === t.id ? "active" : ""}" data-tab="${t.id}" type="button">
+            <button class="tab ${state.activeTab === t.id && !state.searchQuery ? "active" : ""}" data-tab="${t.id}" type="button">
               ${t.color ? `<span class="dot" style="background:${t.color}"></span>` : ""}
               ${t.label}
             </button>`
@@ -1243,6 +1350,11 @@
         tabsEl.querySelectorAll(".tab").forEach((btn) => {
           btn.addEventListener("click", () => {
             state.activeTab = btn.dataset.tab;
+            if (state.searchQuery) {
+              state.searchQuery = "";
+              searchInput.value = "";
+              clearSearchBtn.classList.remove("show");
+            }
             renderTabs();
             renderSidebar();
             renderMap(true);
@@ -1252,26 +1364,29 @@
 
       function renderStopCard(stop, number) {
         const vote = state.votes[stop.id] || "";
-        const color = stop.isCustom ? "#0891b2" : stop.priority === "anchor" ? "#dc2626" : dayColorMap[stop.day];
+        const isVisited = state.visited.includes(stop.id);
+        const color = isVisited ? "#16a34a" : stop.isCustom ? "#0891b2" : stop.priority === "anchor" ? "#dc2626" : dayColorMap[stop.day];
         const cardClass = [
-          stop.isCustom ? "custom-card" : stop.priority === "anchor" ? "anchor-card" : "",
+          isVisited ? "visited-card" : stop.isCustom ? "custom-card" : stop.priority === "anchor" ? "anchor-card" : "",
           vote === "skip" ? "skipped-card" : "",
           state.selectedId === stop.id ? "selected" : "",
         ].join(" ");
         return `
           <article class="stop-card ${cardClass}" data-id="${stop.id}" data-lat="${stop.lat}" data-lng="${stop.lng}">
             <div class="stop-head">
-              <div class="pin-num" style="background:${color}">${stop.isCustom ? "+" : stop.priority === "anchor" ? "★" : number}</div>
+              <div class="pin-num" style="background:${color}">${isVisited ? "✓" : stop.isCustom ? "+" : stop.priority === "anchor" ? "★" : number}</div>
               <div class="stop-title-wrap">
                 <div class="stop-title">${escapeHtml(stop.name)}</div>
                 <div class="stop-meta">
                   <span>${escapeHtml(stop.time)}</span>
                   <span class="pill ${categoryPillClass(stop.category)}">${escapeHtml(stop.category)}</span>
                   ${stop.gta6Ref ? `<span class="pill gta6">🎮 GTA 6: ${escapeHtml(stop.gta6Ref)}</span>` : ""}
+                  ${isVisited ? `<span class="pill visited">✓ Visited</span>` : ""}
                   ${stop.priority === "optional" ? `<span class="pill optional">Optional</span>` : ""}
                 </div>
               </div>
               <div class="card-right-btns">
+                <button class="icon-btn check-btn ${isVisited ? "checked" : ""}" data-visited="${stop.id}" title="${isVisited ? "Visited!" : "Mark as visited"}" type="button">✓</button>
                 ${stop.isCustom ? `<button class="icon-btn" data-del-stop="${stop.id}" title="Remove added stop" type="button">🗑</button>` : ""}
               </div>
             </div>
@@ -1280,11 +1395,14 @@
             ${renderVoteRow(stop.id)}
             ${renderNotesBlock(stop.id)}
             <div class="stop-actions">
-              <button class="maps-link" data-open-note="${stop.id}" type="button" style="color:#0891b2;">💬 Comment</button>
               <span class="stop-links">
-                ${stop.website ? `<a class="maps-link" href="${stop.website}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:#0f172a;">🌐 Website ↗</a>` : ""}
+                <a class="maps-link" href="${navToUrl(stop.lat, stop.lng)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🧭 Go Here ↗</a>
+                <button class="maps-link" data-nav-from="${stop.id}" type="button" style="color:#0f172a;">🚗 From Here</button>
+                <button class="maps-link" data-open-note="${stop.id}" type="button" style="color:#0891b2;">💬 Comment</button>
+              </span>
+              <span class="stop-links">
+                ${stop.website ? `<a class="maps-link" href="${stop.website}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:#334155;">🌐 Site ↗</a>` : ""}
                 <a class="maps-link" href="${streetViewUrl(stop.lat, stop.lng)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:#64748b;">Street View</a>
-                <a class="maps-link" href="${stop.mapsUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Maps ↗</a>
               </span>
             </div>
           </article>
@@ -1294,131 +1412,41 @@
       function renderSidebar() {
         const body = document.getElementById("sidebar-body");
         let html = "";
+        const stops = getVisibleStops();
 
-        if (!state.welcomeDismissed) {
+        // If searching, show quick external Google Maps navigate + Add Pin option
+        if (state.searchQuery) {
+          const qEnc = encodeURIComponent(`${state.searchQuery} South Florida`);
           html += `
-            <div class="welcome-card">
-              <div>
-                <h3>Hey Ryan — Help Plan the Trip!</h3>
-                <p>Vote <strong>🔥 / 👍 / 🤷</strong> on stops, tap <strong>💬 Add comment</strong>, or hit <strong>📍 + Add a Stop</strong> to drop your own pin on the map. Tap <strong>📤 Send to Dad</strong> when you're done!</p>
+            <div class="search-quick-box">
+              <div><strong>${stops.length}</strong> matching trip stop${stops.length === 1 ? "" : "s"} for <em>"${escapeHtml(state.searchQuery)}"</em></div>
+              <div class="search-quick-actions">
+                <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=${qEnc}&travelmode=driving" target="_blank" rel="noopener" style="padding:5px 10px;font-size:12px;">🧭 Navigate to "${escapeHtml(state.searchQuery)}" ↗</a>
+                <button class="btn btn-add" id="btn-drop-search" type="button" style="padding:5px 10px;font-size:12px;">📍 Pin on Map</button>
               </div>
-              <button class="welcome-dismiss" id="btn-dismiss-welcome" title="Dismiss" type="button">×</button>
             </div>
           `;
-        }
-
-        if (state.activeTab === "hotels") {
-          html += `
-            <div class="section-heading"><span>1. Choose Your Hotel Strategy</span></div>
-            ${data.hotelStrategies
-              .map(
-                (s) => `
-              <div class="strategy-card ${state.strategy === s.id ? "chosen" : ""}" data-strategy="${s.id}">
-                <div class="strategy-top">
-                  <div class="strategy-title">${s.title}</div>
-                  <span class="pill ${s.id === "loop-fll-kl-naples" ? "everglades" : "hotel"}">${s.badge}</span>
-                </div>
-                <div class="strategy-nights">
-                  ${s.nights.map((n) => `<div class="night-box"><strong>${n.date}</strong><span>${n.place}</span></div>`).join("")}
-                </div>
-                <ul class="pros-list">
-                  ${s.pros.map((p) => `<li>✓ ${p}</li>`).join("")}
-                  ${s.cons.map((c) => `<li style="color:#9a3412;">△ ${c}</li>`).join("")}
-                </ul>
-              </div>`
-              )
-              .join("")}
-            <div class="section-heading" style="margin-top:10px;"><span>2. Curated Hotel Shortlist</span><span>Tap to locate</span></div>
-            ${data.hotels
-              .map((h) => {
-                const vote = state.votes[h.id] || "";
-                return `
-                  <article class="stop-card ${vote === "skip" ? "skipped-card" : ""}" data-id="${h.id}" data-lat="${h.lat}" data-lng="${h.lng}">
-                    <div class="stop-head">
-                      <div class="pin-num" style="background:var(--hotel)">H</div>
-                      <div class="stop-title-wrap">
-                        <div class="stop-title">${h.name}</div>
-                        <div class="stop-meta">
-                          <span class="pill hotel">${h.city}</span>
-                          <span class="pill">${h.tier}</span>
-                          <span>${h.nightHint}</span>
-                        </div>
-                      </div>
-                    </div>
-                    <p class="stop-summary">${h.summary}</p>
-                    ${renderVoteRow(h.id)}
-                    ${renderNotesBlock(h.id)}
-                    <div class="stop-actions">
-                      <button class="maps-link" data-open-note="${h.id}" type="button" style="color:#0891b2;">💬 Comment</button>
-                      <span class="stop-links">
-                        ${h.website ? `<a class="maps-link" href="${h.website}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:#0f172a;">🌐 Website ↗</a>` : ""}
-                        <a class="maps-link" href="${h.mapsUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Maps ↗</a>
-                      </span>
-                    </div>
-                  </article>`;
-              })
-              .join("")}
-          `;
-        } else if (state.activeTab === "picks") {
-          const pickedStops = getVisibleStops();
-          const pickedHotels = [];
-          html += `
-            <div class="day-banner" style="border-left-color:#ea580c">
-              <div class="day-banner-top">
-                <h2>🔥 Top Picks, Added Stops &amp; Notes</h2>
-                <span class="drive-chip">${pickedStops.length + pickedHotels.length} saved</span>
-              </div>
-              <p>Everything marked <strong>🔥 Must Do</strong>, dropped via <strong>+ Add a Stop</strong>, or commented on shows up right here. Tap <strong>📤 Send to Dad</strong> to text this list back!</p>
-            </div>
-          `;
-          if (!pickedStops.length && !pickedHotels.length) {
-            html += `<p style="font-size:13px;color:var(--ink-soft);padding:12px;">No picks yet — tap 🔥 Must Do on stops you're excited about or drop a pin with + Add a Stop!</p>`;
-          } else {
-            pickedStops.forEach((s, idx) => { html += renderStopCard(s, idx + 1); });
-            if (pickedHotels.length) {
-              html += `<div class="section-heading"><span>🔥 Picked / Commented Hotels</span></div>`;
-              pickedHotels.forEach((h) => {
-                html += `
-                  <article class="stop-card" data-id="${h.id}" data-lat="${h.lat}" data-lng="${h.lng}">
-                    <div class="stop-head">
-                      <div class="pin-num" style="background:var(--hotel)">H</div>
-                      <div class="stop-title-wrap">
-                        <div class="stop-title">${h.name}</div>
-                        <div class="stop-meta"><span class="pill hotel">${h.city}</span><span>${h.nightHint}</span></div>
-                      </div>
-                    </div>
-                    ${renderVoteRow(h.id)}
-                    ${renderNotesBlock(h.id)}
-                  </article>`;
-              });
-            }
-          }
         } else {
-          const activeDay = data.days.find((d) => d.id === state.activeTab);
-          if (activeDay) {
-            const routeUrl =
-              activeDay.id === "day3" && state.day3Mode === "from-miami"
-                ? activeDay.altGoogleMapsUrl
-                : activeDay.googleMapsUrl;
-
+          if (!state.welcomeDismissed) {
             html += `
-              <div class="day-banner" style="border-left-color:${activeDay.color}">
-                <div class="day-banner-top">
-                  <h2>${activeDay.date} · ${activeDay.title}</h2>
-                  <span class="drive-chip">${activeDay.driveEstimate}</span>
+              <div class="welcome-card">
+                <div>
+                  <h3>Shared Road Trip Planner</h3>
+                  <p>Vote <strong>🔥 / 👍 / 🤷</strong> on stops, tap <strong>💬 Comment</strong> to leave notes, or hit <strong>📍 + Add a Stop</strong> to drop new pins. Use <strong>🧭 Go Here</strong> / <strong>🚗 From Here</strong> for live directions, and <strong>🔗 Share Updates</strong> to sync changes.</p>
                 </div>
-                <p>${activeDay.summary}</p>
-                ${
-                  activeDay.id === "day3"
-                    ? `<div class="route-switcher">
-                        <button class="route-opt ${state.day3Mode === "from-key-largo" ? "active" : ""}" data-d3="from-key-largo" type="button">Start: Key Largo (Grand Loop)</button>
-                        <button class="route-opt ${state.day3Mode === "from-miami" ? "active" : ""}" data-d3="from-miami" type="button">Start: Miami (2-Hotel Split)</button>
-                      </div>`
-                    : ""
-                }
-                <a class="btn btn-primary" href="${routeUrl}" target="_blank" rel="noopener" style="width:100%;justify-content:center;">
-                  🧭 Open ${activeDay.label} Turn-by-Turn in Google Maps ↗
-                </a>
+                <button class="welcome-dismiss" id="btn-dismiss-welcome" title="Dismiss" type="button">×</button>
+              </div>
+            `;
+          }
+
+          if (state.activeTab === "picks") {
+            html += `
+              <div class="day-banner" style="border-left-color:#ea580c">
+                <div class="day-banner-top">
+                  <h2>🔥 Top Picks, Added Stops &amp; Comments</h2>
+                  <span class="drive-chip">${stops.length} saved</span>
+                </div>
+                <p>Everything marked <strong>🔥 Must Do</strong>, dropped via <strong>+ Add a Stop</strong>, or commented on shows up here. Tap <strong>🔗 Share Updates</strong> to share this link.</p>
               </div>
             `;
           } else if (state.activeTab === "gta6") {
@@ -1426,9 +1454,9 @@
               <div class="day-banner" style="border-left-color:#db2777">
                 <div class="day-banner-top">
                   <h2>🎮 Real-Life GTA 6 (Leonida &amp; Vice City) Spots</h2>
-                  <span class="drive-chip">Along Our Route</span>
+                  <span class="drive-chip">${stops.length} spots</span>
                 </div>
-                <p>Real-world Miami, Key Largo (Key Lento), and Everglades (Grassrivers) landmarks from the GTA 6 trailers—including <strong>The Caribbean Club</strong> (inspiration for <em>The Rusty Anchor</em> in Key Largo)!</p>
+                <p>Real-world Miami, Key Largo (Key Lento), and Everglades (Grassrivers) landmarks from the GTA 6 trailers—including <strong>The Caribbean Club</strong> (<em>The Rusty Anchor</em> in Key Largo)!</p>
               </div>
             `;
           } else if (state.activeTab === "parks") {
@@ -1436,31 +1464,48 @@
               <div class="day-banner" style="border-left-color:#059669">
                 <div class="day-banner-top">
                   <h2>🌿 Parks, Scenic Drives &amp; Museums</h2>
-                  <span class="drive-chip">A1A → Keys → US-41</span>
+                  <span class="drive-chip">${stops.length} spots</span>
                 </div>
                 <p>Coastal state parks along A1A &amp; Hollywood, a 68-ft mangrove tower, Old Cutler canopy drive, Coral Castle Museum, Fakahatchee's ancient cypress boardwalk, and Revs Institute.</p>
               </div>
             `;
           } else {
-            html += `
-              <div class="day-banner" style="border-left-color:#0f172a">
-                <div class="day-banner-top">
-                  <h2>4-Day Grand Loop Blueprint</h2>
-                  <span class="drive-chip">US-41 Everglades</span>
+            const activeDay = data.days.find((d) => d.id === state.activeTab);
+            if (activeDay) {
+              html += `
+                <div class="day-banner" style="border-left-color:${activeDay.color}">
+                  <div class="day-banner-top">
+                    <h2>${activeDay.date} · ${activeDay.title}</h2>
+                    <span class="drive-chip">${activeDay.driveEstimate}</span>
+                  </div>
+                  <p>${activeDay.summary}</p>
+                  <a class="btn btn-primary" href="${activeDay.googleMapsUrl}" target="_blank" rel="noopener" style="width:100%;justify-content:center;">
+                    🧭 Open ${activeDay.label} Turn-by-Turn in Google Maps ↗
+                  </a>
                 </div>
-                <p>${data.meta.anchorNote}. Want to suggest a place? Hit <strong>📍 + Add a Stop</strong> and tap anywhere on the map!</p>
-                <div class="route-switcher">
-                  <button class="route-opt ${state.day3Mode === "from-key-largo" ? "active" : ""}" data-d3="from-key-largo" type="button">Night 2: Sleep in Key Largo</button>
-                  <button class="route-opt ${state.day3Mode === "from-miami" ? "active" : ""}" data-d3="from-miami" type="button">Night 2: Back to Miami</button>
+              `;
+            } else {
+              const totalCount = getAllStops().length;
+              const visitedCount = state.visited.length;
+              html += `
+                <div class="day-banner" style="border-left-color:#0f172a">
+                  <div class="day-banner-top">
+                    <h2>4-Day Road Trip Loop</h2>
+                    <span class="drive-chip">${visitedCount > 0 ? `✓ ${visitedCount}/${totalCount} visited` : `${totalCount} stops`}</span>
+                  </div>
+                  <p>${data.meta.anchorNote}. ${data.meta.sunsetNote}</p>
                 </div>
-              </div>
-            `;
+              `;
+            }
           }
+        }
 
-          const stops = getVisibleStops();
+        if (!stops.length && !state.searchQuery) {
+          html += `<p style="font-size:13px;color:var(--ink-soft);padding:12px;">No stops here yet — tap 🔥 Must Do on stops you like or drop a pin with 📍 + Add a Stop!</p>`;
+        } else {
           let lastDay = null;
           stops.forEach((stop, idx) => {
-            if (state.activeTab === "all" && stop.day !== lastDay) {
+            if (!state.searchQuery && state.activeTab === "all" && stop.day !== lastDay) {
               const dObj = data.days.find((d) => d.id === stop.day);
               if (dObj) {
                 html += `<div class="section-heading"><span>${dObj.label} · ${dObj.date} — ${dObj.title}</span></div>`;
@@ -1473,12 +1518,17 @@
 
         html += `
           <div class="dad-tools">
-            <span>Export for Google My Maps</span>
+            <span>Google My Maps export</span>
             <button class="maps-link" id="btn-kml-footer" type="button">🗺️ Download .KML</button>
           </div>
         `;
 
         body.innerHTML = html;
+
+        const dropSearchBtn = document.getElementById("btn-drop-search");
+        if (dropSearchBtn) {
+          dropSearchBtn.addEventListener("click", () => setDropMode(true, state.searchQuery));
+        }
 
         const dismissBtn = document.getElementById("btn-dismiss-welcome");
         if (dismissBtn) {
@@ -1490,11 +1540,8 @@
         }
 
         const kmlFooterBtn = document.getElementById("btn-kml-footer");
-        if (kmlFooterBtn) {
-          kmlFooterBtn.addEventListener("click", triggerKmlExport);
-        }
+        if (kmlFooterBtn) kmlFooterBtn.addEventListener("click", triggerKmlExport);
 
-        // Wire card events
         body.querySelectorAll(".stop-card").forEach((card) => {
           card.addEventListener("click", () => {
             focusPin(card.dataset.id, Number(card.dataset.lat), Number(card.dataset.lng));
@@ -1505,6 +1552,18 @@
           btn.addEventListener("click", (ev) => {
             const [id, vote] = btn.dataset.vote.split("|");
             setVote(id, vote, ev);
+          });
+        });
+
+        body.querySelectorAll("[data-visited]").forEach((btn) => {
+          btn.addEventListener("click", (ev) => toggleVisited(btn.dataset.visited, ev));
+        });
+
+        body.querySelectorAll("[data-nav-from]").forEach((btn) => {
+          btn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            const stop = getAllStops().find((s) => s.id === btn.dataset.navFrom);
+            if (stop) openNavFromModal(stop);
           });
         });
 
@@ -1536,16 +1595,17 @@
             ev.preventDefault();
             ev.stopPropagation();
             const targetId = form.dataset.noteForm;
-            const author = form.querySelector('select[name="author"]').value;
+            const authorRaw = form.querySelector('input[name="author"]').value.trim();
+            const author = authorRaw || "Comment";
             const text = form.querySelector('input[name="text"]').value.trim();
             if (!text) return;
-            state.lastAuthor = author;
+            if (authorRaw) state.lastAuthor = authorRaw;
             if (!state.notes[targetId]) state.notes[targetId] = [];
             state.notes[targetId].push({ id: "n" + Date.now().toString(36), author, text });
             state.openNoteFor = null;
             saveState();
             renderSidebar();
-            showToast("Note saved! Tap Share to send your updates.");
+            showToast("Comment added! Use Share Updates to share.");
           });
         });
 
@@ -1553,26 +1613,6 @@
           btn.addEventListener("click", (ev) => {
             const [targetId, noteId] = btn.dataset.delNote.split("|");
             deleteNote(targetId, noteId, ev);
-          });
-        });
-
-        body.querySelectorAll(".route-opt").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            state.day3Mode = btn.dataset.d3;
-            saveState();
-            renderSidebar();
-            renderMap(true);
-          });
-        });
-
-        body.querySelectorAll(".strategy-card").forEach((card) => {
-          card.addEventListener("click", () => {
-            state.strategy = card.dataset.strategy;
-            state.day3Mode = state.strategy === "two-grove-naples" ? "from-miami" : "from-key-largo";
-            saveState();
-            renderSidebar();
-            renderMap(false);
-            showToast("Hotel strategy & Day 3 route updated!");
           });
         });
       }
@@ -1590,7 +1630,6 @@
           day3: "http://maps.google.com/mapfiles/kml/paddle/grn-circle.png",
           day4: "http://maps.google.com/mapfiles/kml/paddle/red-stars.png",
           anchor: "http://maps.google.com/mapfiles/kml/paddle/red-stars.png",
-          hotel: "http://maps.google.com/mapfiles/kml/paddle/purple-square.png",
           custom: "http://maps.google.com/mapfiles/kml/paddle/ltblu-stars.png",
         };
         const stylesXml =
@@ -1599,10 +1638,8 @@
             .join("\n") +
           "\n" +
           data.routes
-            .map(
-              (r) =>
-                `<Style id="line-${r.id}"><LineStyle><color>${hexToKml(r.color, r.dashed ? "b8" : "ee")}</color><width>${r.dashed ? 3.5 : 5}</width></LineStyle></Style>`
-            )
+            .filter((r) => r.routeTag !== "from-miami")
+            .map((r) => `<Style id="line-${r.id}"><LineStyle><color>${hexToKml(r.color, "ee")}</color><width>5</width></LineStyle></Style>`)
             .join("\n");
 
         const foldersXml = data.days
@@ -1614,7 +1651,7 @@
                 return `
       <Placemark>
         <name>${esc(s.name)}</name>
-        <description><![CDATA[<b>${s.time}</b> · ${s.category}<br/>${s.address}<br/><br/>${s.summary}<br/>Tip: ${s.tips}${extraNotes ? `<br/><br/>Notes:<br/>${extraNotes}` : ""}<br/>Google Maps: ${s.mapsUrl}]]></description>
+        <description><![CDATA[<b>${s.time}</b> · ${s.category}<br/>${s.address}<br/><br/>${s.summary}${s.tips ? `<br/>Tip: ${s.tips}` : ""}${s.website ? `<br/>Website: ${s.website}` : ""}${extraNotes ? `<br/><br/>Notes:<br/>${extraNotes}` : ""}<br/>Google Maps: ${s.mapsUrl}]]></description>
         <styleUrl>#pin-${s.priority === "anchor" ? "anchor" : s.day}</styleUrl>
         <Point><coordinates>${s.lng},${s.lat},0</coordinates></Point>
       </Placemark>`;
@@ -1622,7 +1659,7 @@
               .join("");
 
             const dRoutes = data.routes
-              .filter((r) => r.day === d.id)
+              .filter((r) => r.day === d.id && r.routeTag !== "from-miami")
               .map(
                 (r) => `
       <Placemark>
@@ -1641,30 +1678,18 @@
           .join("\n");
 
         const customFolder = state.customStops.length
-          ? `\n    <Folder><name>Added Stops (Ryan &amp; Justin)</name>${state.customStops
+          ? `\n    <Folder><name>Added Points of Interest</name>${state.customStops
               .map(
                 (c) => `
       <Placemark>
         <name>${esc(c.name)}</name>
-        <description><![CDATA[Added by ${c.author} (${c.day})<br/>${c.note || ""}]]></description>
+        <description><![CDATA[Added by ${c.author} (${c.day})<br/>${c.note || ""}${c.website ? `<br/>Website: ${c.website}` : ""}]]></description>
         <styleUrl>#pin-custom</styleUrl>
         <Point><coordinates>${c.lng},${c.lat},0</coordinates></Point>
       </Placemark>`
               )
               .join("")}</Folder>`
           : "";
-
-        const hotelsXml = `    <Folder><name>Hotel Shortlist (FLL · Miami · Key Largo · Naples)</name>${data.hotels
-          .map(
-            (h) => `
-      <Placemark>
-        <name>${esc(`${h.name} (${h.city})`)}</name>
-        <description><![CDATA[<b>${h.city}</b> · ${h.tier}<br/>${h.nightHint}<br/>${h.address}<br/><br/>${h.summary}<br/>Google Maps: ${h.mapsUrl}]]></description>
-        <styleUrl>#pin-hotel</styleUrl>
-        <Point><coordinates>${h.lng},${h.lat},0</coordinates></Point>
-      </Placemark>`
-          )
-          .join("")}</Folder>`;
 
         return `<?xml version="1.0" encoding="UTF-8"?>
 <kml xmlns="http://www.opengis.net/kml/2.2">
@@ -1673,7 +1698,6 @@
     <description><![CDATA[${data.meta.subtitle}]]></description>
     ${stylesXml}
 ${foldersXml}${customFolder}
-${hotelsXml}
   </Document>
 </kml>`;
       }
@@ -1691,14 +1715,16 @@ ${hotelsXml}
         updateTrafficBtn();
       });
 
-      document.getElementById("btn-fit-map").addEventListener("click", () => renderMap(true));
+      document.getElementById("btn-fit-map").addEventListener("click", () => {
+        clearPreviewRoute();
+        renderMap(true);
+      });
 
       document.getElementById("btn-share").addEventListener("click", async () => {
         const payload = encodeURIComponent(
           JSON.stringify({
             votes: state.votes,
-            strategy: state.strategy,
-            day3Mode: state.day3Mode,
+            visited: state.visited,
             customStops: state.customStops,
             notes: state.notes,
           })
@@ -1706,12 +1732,11 @@ ${hotelsXml}
         const url = `${location.origin}${location.pathname}#state=${payload}`;
         history.replaceState(null, "", `#state=${payload}`);
 
-        // Use native mobile Share Sheet when available (super easy for Ryan on iPhone!)
         if (navigator.share) {
           try {
             await navigator.share({
-              title: "My Miami & Keys Trip Picks",
-              text: "Here are my picks, comments, and added stops for our Florida trip!",
+              title: "South Florida & Keys Road Trip Map",
+              text: "Updated stops, comments, and picks for the South Florida road trip:",
               url,
             });
             return;
@@ -1721,13 +1746,13 @@ ${hotelsXml}
         }
         try {
           await navigator.clipboard.writeText(url);
-          showToast("Copied link with all your votes, stops & notes — text it to Dad!");
+          showToast("Shareable link copied with all stops, comments & votes!");
         } catch {
-          showToast("Updated URL in address bar — copy & text it to Dad!");
+          showToast("Updated URL in address bar — copy & share!");
         }
       });
 
-      const modal = document.getElementById("kml-modal");
+      const kmlModal = document.getElementById("kml-modal");
       function triggerKmlExport() {
         const blob = new Blob([buildKmlString()], { type: "application/vnd.google-earth.kml+xml" });
         const a = document.createElement("a");
@@ -1735,12 +1760,12 @@ ${hotelsXml}
         a.download = "miami-trip.kml";
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-        modal.classList.add("open");
+        kmlModal.classList.add("open");
       }
 
-      document.getElementById("btn-close-modal").addEventListener("click", () => modal.classList.remove("open"));
-      modal.addEventListener("click", (e) => {
-        if (e.target === modal) modal.classList.remove("open");
+      document.getElementById("btn-close-modal").addEventListener("click", () => kmlModal.classList.remove("open"));
+      kmlModal.addEventListener("click", (e) => {
+        if (e.target === kmlModal) kmlModal.classList.remove("open");
       });
 
       updateTrafficBtn();
@@ -1751,7 +1776,6 @@ ${hotelsXml}
       renderMap(true);
     };
 
-    // Load Google Maps JavaScript API
     (function loadGoogleMaps() {
       const s = document.createElement("script");
       s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(GOOGLE_MAPS_API_KEY)}&callback=initTripApp&v=weekly`;

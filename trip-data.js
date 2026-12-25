@@ -17,7 +17,7 @@
         shortDate: "Dec 28",
         title: "Touchdown in Fort Lauderdale",
         summary:
-          "Land at FLL at 8:00 PM, grab the rental car (~8:45 PM), and crash 12 mins away on Las Olas Blvd so you're perfectly positioned to start Tuesday morning cruising south down scenic A1A.",
+          "Land at FLL at 8:00 PM, grab the rental car (~8:45 PM), and head 12 mins to Las Olas Blvd for a late arrival dinner so we're positioned to start Tuesday morning cruising south down scenic A1A.",
         color: "#0284c7",
         driveEstimate: "12–15 min to Las Olas",
         googleMapsUrl:
@@ -63,63 +63,6 @@
         driveEstimate: "~8–10 min from Downtown Naples",
         googleMapsUrl:
           "https://www.google.com/maps/dir/455+12th+St+S,+Naples,+FL+34102/2500+S+Horseshoe+Dr,+Naples,+FL+34104",
-      },
-    ],
-
-    hotelStrategies: [
-      {
-        id: "loop-fll-kl-naples",
-        badge: "Best for A1A + Keys Loop",
-        title: "3 Hotels: Fort Lauderdale → Key Largo → Naples",
-        nights: [
-          { date: "Mon Dec 28", place: "Fort Lauderdale (Las Olas)" },
-          { date: "Tue Dec 29", place: "Key Largo (Bayside / Marina)" },
-          { date: "Wed Dec 30", place: "Naples (5th Ave S / Tin City)" },
-        ],
-        pros: [
-          "12-min hop Monday night after landing at 8 PM — zero late drive",
-          "Start Tuesday morning right on scenic A1A heading south through Dania, Hollywood & Haulover",
-          "Zero backtracking: FLL → A1A → Miami → Key Largo → Krome Ave → US-41 → Naples",
-        ],
-        cons: [
-          "3 hotel check-ins in 3 nights (easy with carry-ons, heavier with big suitcases)",
-        ],
-      },
-      {
-        id: "two-grove-naples",
-        badge: "Only 2 Hotels",
-        title: "2 Hotels: Miami / Coconut Grove (2 Nights) → Naples",
-        nights: [
-          { date: "Mon Dec 28", place: "Coconut Grove (Miami)" },
-          { date: "Tue Dec 29", place: "Coconut Grove (same room)" },
-          { date: "Wed Dec 30", place: "Naples (5th Ave S / Tin City)" },
-        ],
-        pros: [
-          "Only 1 hotel switch across the whole trip",
-          "Coconut Grove sits right on Old Cutler Road — 20 mins closer to Key Largo & US-41",
-          "Do Key Largo as a Tue afternoon/sunset cruise (~1h back to Grove after dinner)",
-        ],
-        cons: [
-          "Skips the daytime A1A coastal drive from FLL → Hollywood (unless you backtrack north)",
-          "40–45 min drive Monday night after landing",
-        ],
-      },
-      {
-        id: "loop-mia-kl-naples",
-        badge: "Max Miami + Keys",
-        title: "3 Hotels: Miami → Key Largo → Naples",
-        nights: [
-          { date: "Mon Dec 28", place: "Miami (Brickell or Grove)" },
-          { date: "Tue Dec 29", place: "Key Largo (Bayside / Marina)" },
-          { date: "Wed Dec 30", place: "Naples (5th Ave S / Tin City)" },
-        ],
-        pros: [
-          "Wake up right in Miami Tuesday morning — extra time for Wynwood, Micro Center & Key Largo",
-          "Still keeps zero backtracking Wednesday morning up Krome Ave → US-41",
-        ],
-        cons: [
-          "Skips the FLL → Hollywood A1A coastal drive Tuesday morning",
-        ],
       },
     ],
 
@@ -652,151 +595,8 @@
         website: "https://revsinstitute.org/",
         summary:
           "The centerpiece of the entire trip—widely considered one of the greatest automotive museums on Earth. Housing the legendary Miles Collier Collection of 120+ historically significant race cars, Grand Prix legends, and one of the finest Porsche collections anywhere, almost every car is displayed up close with zero velvet ropes.",
-        tips: "Only ~8–10 mins from Downtown Naples hotels with free on-site parking. Plan 2.5–3 hours (12:00–3:00 PM) for all four galleries (Automobility, Vitesse, Revs, Porsche).",
+        tips: "Only ~8–10 mins from Downtown Naples with free on-site parking. Plan 2.5–3 hours (12:00–3:00 PM) for all four galleries (Automobility, Vitesse, Revs, Porsche).",
         mapsUrl: "https://www.google.com/maps/search/?api=1&query=Revs+Institute+2500+S+Horseshoe+Dr+Naples+FL",
-      },
-    ],
-
-    hotels: [
-      {
-        id: "hotel-hyatt-las-olas",
-        name: "Hyatt Centric Las Olas",
-        city: "Fort Lauderdale",
-        nightHint: "Night 1 (Mon Dec 28)",
-        tier: "Upscale Modern",
-        lat: 26.11881,
-        lng: -80.14184,
-        address: "100 E Las Olas Blvd, Fort Lauderdale, FL 33301",
-        website: "https://www.hyatt.com/hyatt-centric/fllct-hyatt-centric-las-olas-fort-lauderdale",
-        summary:
-          "Sleek, modern high-rise just 12 minutes from FLL with a rooftop pool deck, skyline views, and direct walkability to Las Olas Boulevard's restaurants and canals.",
-        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Hyatt+Centric+Las+Olas+Fort+Lauderdale+FL",
-      },
-      {
-        id: "hotel-riverside-fll",
-        name: "The Riverside Hotel",
-        city: "Fort Lauderdale",
-        nightHint: "Night 1 (Mon Dec 28)",
-        tier: "Classic Boutique",
-        lat: 26.11833,
-        lng: -80.13639,
-        address: "620 E Las Olas Blvd, Fort Lauderdale, FL 33301",
-        website: "https://www.riversidehotel.com/",
-        summary:
-          "The only hotel sitting directly on Las Olas Boulevard—classic Old Florida courtyard charm, waterfront riverwalk access out back, and steps from late-night dining.",
-        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Riverside+Hotel+620+E+Las+Olas+Blvd+Fort+Lauderdale+FL",
-      },
-      {
-        id: "hotel-mayfair-grove",
-        name: "Mayfair House Hotel & Garden",
-        city: "Miami (Coconut Grove)",
-        nightHint: "Nights 1–2 (Dec 28–29) · or Night 1",
-        tier: "Boutique Luxury",
-        lat: 25.72903,
-        lng: -80.24149,
-        address: "3000 Florida Ave, Coconut Grove, FL 33133",
-        website: "https://www.mayfairhousemiami.com/",
-        summary:
-          "A lush, artistic Coconut Grove oasis with private balconies, courtyard gardens, and a rooftop pool—way calmer than downtown and 20 minutes closer to both Key Largo and US-41.",
-        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Mayfair+House+Hotel+Coconut+Grove+Miami+FL",
-      },
-      {
-        id: "hotel-east-miami",
-        name: "EAST Miami (Brickell)",
-        city: "Miami",
-        nightHint: "Night 1 (Dec 28) · or Nights 1–2",
-        tier: "Upscale Urban",
-        lat: 25.76565,
-        lng: -80.19233,
-        address: "788 Brickell Plaza, Miami, FL 33131",
-        website: "https://www.easthotels.com/en/miami/",
-        summary:
-          "Modern high-rise tower sitting directly above Brickell City Centre with dramatic Miami skyline views, a sprawling pool deck, and easy access to Wynwood and Little Havana.",
-        mapsUrl: "https://www.google.com/maps/search/?api=1&query=EAST+Miami+788+Brickell+Plaza+Miami+FL",
-      },
-      {
-        id: "hotel-bakers-cay",
-        name: "Baker's Cay Resort Key Largo",
-        city: "Key Largo",
-        nightHint: "Night 2 (Tue Dec 29)",
-        tier: "Hilton Curio · Bayside Resort",
-        lat: 25.0666,
-        lng: -80.4723,
-        address: "97000 Overseas Hwy, Key Largo, FL 33037",
-        website: "https://www.bakerscay.com/",
-        summary:
-          "Laid-back 13-acre tropical resort directly on Florida Bay with a private sunset beach, waterfront tiki bar, complimentary kayaks/paddleboards, and great father-son hangout energy.",
-        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Bakers+Cay+Resort+Key+Largo+FL",
-      },
-      {
-        id: "hotel-playa-largo",
-        name: "Playa Largo Resort & Spa",
-        city: "Key Largo",
-        nightHint: "Night 2 (Tue Dec 29)",
-        tier: "Marriott Autograph · Luxury",
-        lat: 25.0735,
-        lng: -80.4651,
-        address: "97450 Overseas Hwy, Key Largo, FL 33037",
-        website: "https://www.playalargoresort.com/",
-        summary:
-          "Key Largo's flagship waterfront resort on Florida Bay featuring a private sunset pier, watersports rentals, zero-entry pool, and waterfront dining at Sol by the Sea.",
-        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Playa+Largo+Resort+Key+Largo+FL",
-      },
-      {
-        id: "hotel-courtyard-kl",
-        name: "Courtyard by Marriott Key Largo",
-        city: "Key Largo",
-        nightHint: "Night 2 (Tue Dec 29)",
-        tier: "Marina-Front · Smart Value",
-        lat: 25.0842,
-        lng: -80.4485,
-        address: "99751 Overseas Hwy, Key Largo, FL 33037",
-        website: "https://www.marriott.com/en-us/hotels/mthcy-courtyard-key-largo/overview/",
-        summary:
-          "Overlooking a deepwater marina at Mile Marker 99.7—just 2 minutes from Mrs. Mac's Kitchen and an effortless jump back onto US-1 Wednesday morning.",
-        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Courtyard+Key+Largo+99751+Overseas+Hwy+FL",
-      },
-      {
-        id: "hotel-hyatt-naples",
-        name: "Hyatt House Naples / 5th Ave",
-        city: "Naples",
-        nightHint: "Night 3 (Wed Dec 30)",
-        tier: "Spacious & Smart Value",
-        lat: 26.14178,
-        lng: -81.78720,
-        address: "1345 5th Ave S, Naples, FL 34102",
-        website: "https://www.hyatt.com/hyatt-house/napxn-hyatt-house-naples-5th-avenue",
-        summary:
-          "Directly on Naples Bay right beside Tin City with apartment-style suites, complimentary hot breakfast, waterfront pool, and only a 7-minute drive to Revs Institute.",
-        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Hyatt+House+Naples+5th+Avenue+FL",
-      },
-      {
-        id: "hotel-ac-naples",
-        name: "AC Hotel Naples 5th Avenue",
-        city: "Naples",
-        nightHint: "Night 3 (Wed Dec 30)",
-        tier: "Contemporary Chic",
-        lat: 26.14326,
-        lng: -81.79121,
-        address: "455 12th St S, Naples, FL 34102",
-        website: "https://www.marriott.com/en-us/hotels/apfac-ac-hotel-naples-5th-avenue/overview/",
-        summary:
-          "Crisp, European-modern Marriott hotel two blocks from both 5th Avenue South and Tin City, featuring a sleek rooftop pool and Limón lounge—just 8 minutes from Revs.",
-        mapsUrl: "https://www.google.com/maps/search/?api=1&query=AC+Hotel+Naples+5th+Avenue+FL",
-      },
-      {
-        id: "hotel-inn-on-fifth",
-        name: "Inn on Fifth",
-        city: "Naples",
-        nightHint: "Night 3 (Wed Dec 30)",
-        tier: "Luxury Splurge",
-        lat: 26.14200,
-        lng: -81.79480,
-        address: "699 5th Ave S, Naples, FL 34102",
-        website: "https://www.innonfifth.com/",
-        summary:
-          "Iconic luxury boutique hotel sitting right in the heart of 5th Avenue South—walk straight out the front doors to top restaurants and exotic-car watching, 10 minutes from Revs.",
-        mapsUrl: "https://www.google.com/maps/search/?api=1&query=Inn+on+Fifth+699+5th+Ave+S+Naples+FL",
       },
     ],
 
