@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>South Florida &amp; Keys Road Trip (Mon Dec 28 – Thu Dec 31, 2026)</name>
+    <description><![CDATA[Justin & Ryan · Fort Lauderdale → Miami → Key Largo → Everglades (US-41) → Naples<br/>Arriving FLL Mon Dec 28 at 8:00 PM · Anchor Event: Revs Institute (Naples) Thu Dec 31 at 12:00 PM]]></description>
+    <Style id="pin-day1">
+      <IconStyle>
+        <scale>1.1</scale>
+        <Icon><href>http://maps.google.com/mapfiles/kml/paddle/blu-circle.png</href></Icon>
+      </IconStyle>
+      <LabelStyle><scale>0.85</scale></LabelStyle>
+    </Style>
+    <Style id="pin-day2">
+      <IconStyle>
+        <scale>1.1</scale>
+        <Icon><href>http://maps.google.com/mapfiles/kml/paddle/orange-circle.png</href></Icon>
+      </IconStyle>
+      <LabelStyle><scale>0.85</scale></LabelStyle>
+    </Style>
+    <Style id="pin-day3">
+      <IconStyle>
+        <scale>1.1</scale>
+        <Icon><href>http://maps.google.com/mapfiles/kml/paddle/grn-circle.png</href></Icon>
+      </IconStyle>
+      <LabelStyle><scale>0.85</scale></LabelStyle>
+    </Style>
+    <Style id="pin-day4">
+      <IconStyle>
+        <scale>1.1</scale>
+        <Icon><href>http://maps.google.com/mapfiles/kml/paddle/red-stars.png</href></Icon>
+      </IconStyle>
+      <LabelStyle><scale>0.85</scale></LabelStyle>
+    </Style>
+    <Style id="pin-anchor">
+      <IconStyle>
+        <scale>1.1</scale>
+        <Icon><href>http://maps.google.com/mapfiles/kml/paddle/red-stars.png</href></Icon>
+      </IconStyle>
+      <LabelStyle><scale>0.85</scale></LabelStyle>
+    </Style>
+    <Style id="pin-hotel">
+      <IconStyle>
+        <scale>1.1</scale>
+        <Icon><href>http://maps.google.com/mapfiles/kml/paddle/purple-square.png</href></Icon>
+      </IconStyle>
+      <LabelStyle><scale>0.85</scale></LabelStyle>
+    </Style>
+    <Style id="line-route-day1">
+      <LineStyle>
+        <color>eec78402</color>
+        <width>5</width>
+      </LineStyle>
+    </Style>
+    <Style id="line-route-day2">
+      <LineStyle>
+        <color>ee0c58ea</color>
+        <width>5</width>
+      </LineStyle>
+    </Style>
+    <Style id="line-route-day3-from-kl">
+      <LineStyle>
+        <color>ee699605</color>
+        <width>5</width>
+      </LineStyle>
+    </Style>
+    <Style id="line-route-day3-from-mia">
+      <LineStyle>
+        <color>b888940d</color>
+        <width>3.5</width>
+      </LineStyle>
+    </Style>
+    <Style id="line-route-day4">
+      <LineStyle>
+        <color>ee2626dc</color>
+        <width>5</width>
+      </LineStyle>
+    </Style>
+    <Folder>
+      <name>Day 1 · Mon, Dec 28 — Touchdown in Fort Lauderdale</name>
+      <description><![CDATA[Land at FLL at 8:00 PM, grab the rental car (~8:45 PM), and either crash 12 mins away on Las Olas Blvd or push ~40 mins south to Coconut Grove/Brickell while evening traffic is light.<br/><br/>Turn-by-turn route: https://www.google.com/maps/dir/Fort+Lauderdale-Hollywood+International+Airport,+FL/100+E+Las+Olas+Blvd,+Fort+Lauderdale,+FL+33301/3000+Florida+Ave,+Miami,+FL+33133]]></description>
+      <Placemark>
+        <name>Fort Lauderdale-Hollywood Int&apos;l Airport (FLL)</name>
+        <description><![CDATA[<b>Mon Dec 28 · 8:00 PM</b> · Logistics<br/>Address: 100 Terminal Dr, Fort Lauderdale, FL 33315<br/>Touchdown & rental car pickup.<br/>Tip: Expect ~45 min from landing to rolling out of the rental garage. Check Sixt or Turo at FLL if you want a fun road-trip car for the Keys & Everglades!<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=26.0725,-80.1528]]></description>
+        <styleUrl>#pin-anchor</styleUrl>
+        <Point>
+          <coordinates>-80.1528,26.0725,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Las Olas Boulevard (Fort Lauderdale)</name>
+        <description><![CDATA[<b>Mon Dec 28 · 9:15 PM (if staying FLL)</b> · Dining & Stroll<br/>Address: E Las Olas Blvd, Fort Lauderdale, FL 33301<br/>Lively palm-lined strip 12 minutes from FLL with late-night patios and canals.<br/>Tip: Great arrival bite if staying Night 1 in FLL: Louie Bossi's (open late, awesome Italian/pizza) or Rocco's Tacos right on Las Olas.<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Las+Olas+Boulevard+Fort+Lauderdale+FL]]></description>
+        <styleUrl>#pin-day1</styleUrl>
+        <Point>
+          <coordinates>-80.138,26.119,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Day 1 · Arrival (FLL → Las Olas or Miami)</name>
+        <description><![CDATA[6 mi to Las Olas · 32 mi to Coconut Grove · 12 min to Las Olas · 40 min to Grove]]></description>
+        <styleUrl>#line-route-day1</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>-80.1528,26.0725,0 -80.1418,26.1188,0 -80.1528,26.0725,0 -80.165,25.986,0 -80.1571,25.9145,0 -80.2001,25.8037,0 -80.2415,25.729,0</coordinates>
+        </LineString>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Day 2 · Tue, Dec 29 — Miami Discovery → Key Largo Sunset</name>
+      <description><![CDATA[Morning/midday in Miami (Wynwood Walls, Walt Grace Vintage opens 11 AM Tue!, Little Havana lunch), then cruise ~1h 15m south into Key Largo for Florida Bay sunset & Key Lime Pie.<br/><br/>Turn-by-turn route: https://www.google.com/maps/dir/300+NW+26th+St,+Miami,+FL+33127/3555+SW+8th+St,+Miami,+FL+33135/102601+Overseas+Hwy,+Key+Largo,+FL+33037/103900+Overseas+Hwy,+Key+Largo,+FL+33037/99336+Overseas+Hwy,+Key+Largo,+FL+33037]]></description>
+      <Placemark>
+        <name>Prestige Imports / Lamborghini Miami</name>
+        <description><![CDATA[<b>Tue Dec 29 · 9:45 AM (en route from FLL)</b> · Car Culture<br/>Address: 14800 Biscayne Blvd, North Miami Beach, FL 33181<br/>Exotic showroom stocked with Lamborghinis, Paganis, and rare hypercars.<br/>Tip: Right along Biscayne Blvd between FLL and Miami — a fast 20-minute car-lover warm-up if starting in FLL.<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Prestige+Imports+14800+Biscayne+Blvd+North+Miami+Beach+FL]]></description>
+        <styleUrl>#pin-day2</styleUrl>
+        <Point>
+          <coordinates>-80.1571,25.9145,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Wynwood Walls &amp; Arts District</name>
+        <description><![CDATA[<b>Tue Dec 29 · 10:15 AM</b> · Explore<br/>Address: 2516 NW 2nd Ave, Miami, FL 33127<br/>World-famous outdoor street-art district with murals, indie shops, and coffee.<br/>Tip: Park once in a Wynwood garage and walk to both Wynwood Walls and Walt Grace Vintage (3 mins apart).<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Wynwood+Walls+Miami+FL]]></description>
+        <styleUrl>#pin-day2</styleUrl>
+        <Point>
+          <coordinates>-80.1994,25.801,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Walt Grace Vintage (Cars · Guitars · Cafe)</name>
+        <description><![CDATA[<b>Tue Dec 29 · 11:00 AM (Opens 11 AM)</b> · Car Culture<br/>Address: 300 NW 26th St, Miami, FL 33127<br/>Unmissable Wynwood gallery pairing collector Porsches & Ferraris with vintage guitars and an espresso bar.<br/>Tip: Closed Mondays, OPEN Tuesdays 11 AM – 7 PM — lines up right with Dec 29! Arrive right at 11 AM so you stay on schedule for Key Largo.<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Walt+Grace+Vintage+300+NW+26th+St+Miami+FL]]></description>
+        <styleUrl>#pin-day2</styleUrl>
+        <Point>
+          <coordinates>-80.2001,25.8037,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Little Havana &amp; Versailles Cuban Bakery</name>
+        <description><![CDATA[<b>Tue Dec 29 · 12:30 PM</b> · Food & Culture<br/>Address: 3555 SW 8th St, Miami, FL 33135<br/>Miami's iconic Cuban landmark on Calle Ocho — Cubanos, medianoches, croquetas, and cafecitos.<br/>Tip: Hit the bakery counter & walk-up ventanita for a quick, authentic lunch before rolling south to the Keys.<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Versailles+Restaurant+3555+SW+8th+St+Miami+FL]]></description>
+        <styleUrl>#pin-day2</styleUrl>
+        <Point>
+          <coordinates>-80.2528,25.765,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Rickenbacker Causeway &amp; Cape Florida (Optional)</name>
+        <description><![CDATA[<b>Tue Dec 29 · 1:45 PM (Quick Skyline Detour)</b> · Scenic Drive<br/>Address: 1200 Crandon Blvd, Key Biscayne, FL 33149<br/>Best Miami skyline drive over Biscayne Bay to the 1825 Cape Florida Lighthouse.<br/>Tip: Great 30-min scenic loop if you have extra midday time; skip if you'd rather maximize daylight in Key Largo!<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Bill+Baggs+Cape+Florida+State+Park+Key+Biscayne+FL]]></description>
+        <styleUrl>#pin-day2</styleUrl>
+        <Point>
+          <coordinates>-80.1594,25.6736,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>John Pennekamp Coral Reef State Park (Key Largo)</name>
+        <description><![CDATA[<b>Tue Dec 29 · 3:30 PM (or Wed Morning)</b> · Florida Keys<br/>Address: 102601 Overseas Hwy, Key Largo, FL 33037<br/>America's first undersea state park — turquoise water, glass-bottom boat tours, kayak rentals, and Cannon Beach.<br/>Tip: Tip for holiday week: take scenic Card Sound Road (small toll) off US-1 if the 18-Mile Stretch backs up, or enjoy Pennekamp first thing Wed morning if you sleep in Key Largo!<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=John+Pennekamp+Coral+Reef+State+Park+Key+Largo+FL]]></description>
+        <styleUrl>#pin-day2</styleUrl>
+        <Point>
+          <coordinates>-80.405,25.12,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Sundowners Key Largo (Florida Bay Sunset)</name>
+        <description><![CDATA[<b>Tue Dec 29 · 5:15 PM (Sunset ~5:40 PM)</b> · Sunset & Coast<br/>Address: 103900 Overseas Hwy, Key Largo, FL 33037<br/>Classic open-air waterfront dock looking straight west across Blackwater Sound for an unforgettable Keys sunset.<br/>Tip: Grab a table on the water by 5:00–5:15 PM (sunset is ~5:40 PM) for fresh mahi, conch fritters, and pure Keys atmosphere.<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Sundowners+103900+Overseas+Hwy+Key+Largo+FL]]></description>
+        <styleUrl>#pin-day2</styleUrl>
+        <Point>
+          <coordinates>-80.4283,25.1118,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Mrs. Mac&apos;s Kitchen (Key Lime Pie &amp; License Plates)</name>
+        <description><![CDATA[<b>Tue Dec 29 · Dinner or Wed Breakfast</b> · Food & Culture<br/>Address: 99336 Overseas Hwy, Key Largo, FL 33037<br/>Legendary Key Largo roadside joint plastered floor-to-ceiling in vintage license plates with arguably the best Key Lime Pie in the Keys.<br/>Tip: Closed Sundays, open Tue & Wed! Awesome quirky car-vibe stop for dinner Tue or hearty breakfast before heading to the Everglades Wed.<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Mrs+Macs+Kitchen+99336+Overseas+Hwy+Key+Largo+FL]]></description>
+        <styleUrl>#pin-day2</styleUrl>
+        <Point>
+          <coordinates>-80.444,25.092,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Day 2 · Miami Discovery → Key Largo Sunset</name>
+        <description><![CDATA[~75 mi (Wynwood → Little Havana → Key Largo) · ~1h 45m total drive time]]></description>
+        <styleUrl>#line-route-day2</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>-80.2001,25.8037,0 -80.1994,25.801,0 -80.2528,25.765,0 -80.2415,25.729,0 -80.328,25.635,0 -80.445,25.475,0 -80.445,25.355,0 -80.415,25.235,0 -80.405,25.12,0 -80.4283,25.1118,0 -80.444,25.092,0 -80.4723,25.0666,0</coordinates>
+        </LineString>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Day 3 · Wed, Dec 30 — Key Largo → Everglades (US-41) → Naples</name>
+      <description><![CDATA[Head north up Krome Ave (skipping Miami traffic!) past Robert Is Here milkshakes directly onto Tamiami Trail (US-41) through the Everglades & Big Cypress, arriving in Naples in time for Gulf sunset.<br/><br/>Turn-by-turn route: https://www.google.com/maps/dir/99336+Overseas+Hwy,+Key+Largo,+FL+33037/19200+SW+344th+St,+Homestead,+FL+33034/22700+SW+8th+St,+Miami,+FL+33194/36000+SW+8th+St,+Miami,+FL+33194/52105+Tamiami+Trail+E,+Ochopee,+FL+34141/38090+Tamiami+Trail+E,+Ochopee,+FL+34141/1301+Gulf+Shore+Blvd+N,+Naples,+FL+34102/1200+5th+Ave+S,+Naples,+FL+34102]]></description>
+      <Placemark>
+        <name>Robert Is Here Fruit Stand (Homestead · Krome Ave)</name>
+        <description><![CDATA[<b>Wed Dec 30 · 9:30 AM</b> · Food & Culture<br/>Address: 19200 SW 344th St, Homestead, FL 33034<br/>Iconic family fruit stand since 1959 right on the Key Largo → Everglades backroad — famous for key lime, mango & passionfruit milkshakes.<br/>Tip: Sits right off Krome Ave (FL-997), which takes you straight north from Key Largo onto US-41 Tamiami Trail while completely dodging Miami highway traffic!<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Robert+Is+Here+19200+SW+344th+St+Homestead+FL]]></description>
+        <styleUrl>#pin-day3</styleUrl>
+        <Point>
+          <coordinates>-80.5019,25.4475,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Coopertown Airboats (Everglades · US-41)</name>
+        <description><![CDATA[<b>Wed Dec 30 · 10:30 AM</b> · Everglades<br/>Address: 22700 SW 8th St, Miami, FL 33194<br/>Original Everglades airboat tours since 1945 — high-speed propeller boat skimming across the River of Grass.<br/>Tip: Right where Krome Ave hits US-41! To keep Day 3 relaxed (since Key Largo → Naples is ~3.5h driving), pick EITHER an airboat ride here OR biking/tram at Shark Valley — doing one plus Big Cypress keeps sunset timing effortless.<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Coopertown+Airboats+Miami+FL]]></description>
+        <styleUrl>#pin-day3</styleUrl>
+        <Point>
+          <coordinates>-80.5613,25.7608,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Shark Valley — Everglades National Park</name>
+        <description><![CDATA[<b>Wed Dec 30 · 11:45 AM</b> · Everglades<br/>Address: 36000 SW 8th St, Miami, FL 33194<br/>Famous 15-mile paved loop lined with wild alligators & wading birds, plus a 65-ft observation tower.<br/>Tip: Holiday week tip: the small lot fills up late morning. If the queue is long, Big Cypress Oasis 30 mins west gives you free, zero-wait close-up gators!<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Shark+Valley+Visitor+Center+Everglades+FL]]></description>
+        <styleUrl>#pin-day3</styleUrl>
+        <Point>
+          <coordinates>-80.7654,25.7569,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Big Cypress Oasis Visitor Center</name>
+        <description><![CDATA[<b>Wed Dec 30 · 2:15 PM</b> · Everglades<br/>Address: 52105 Tamiami Trail E, Ochopee, FL 34141<br/>Free, effortless 15-minute pit stop with a boardwalk overlooking a canal loaded with huge basking alligators & gar.<br/>Tip: Zero admission fee, clean restrooms, and practically guaranteed close-up gator sightings steps from the car.<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Big+Cypress+Oasis+Visitor+Center+Ochopee+FL]]></description>
+        <styleUrl>#pin-day3</styleUrl>
+        <Point>
+          <coordinates>-81.0335,25.8574,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Clyde Butcher Big Cypress Gallery</name>
+        <description><![CDATA[<b>Wed Dec 30 · 2:40 PM</b> · Art & Nature<br/>Address: 52388 Tamiami Trail E, Ochopee, FL 34141<br/>Gallery of the 'Ansel Adams of the Everglades' — massive black-and-white swamp photography.<br/>Tip: Literally 2 minutes past the Oasis Visitor Center right on US-41.<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Clyde+Butcher+Big+Cypress+Gallery+Ochopee+FL]]></description>
+        <styleUrl>#pin-day3</styleUrl>
+        <Point>
+          <coordinates>-81.0475,25.8584,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ochopee Post Office (Smallest in the USA)</name>
+        <description><![CDATA[<b>Wed Dec 30 · 3:15 PM</b> · Roadside Stop<br/>Address: 38090 Tamiami Trail E, Ochopee, FL 34141<br/>A tiny 7x8 ft converted irrigation shed that still operates as a real US Post Office on Tamiami Trail.<br/>Tip: Fun 5-minute father-son road-trip photo op! Just ~1 hr left to Naples from here.<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Ochopee+Post+Office+FL]]></description>
+        <styleUrl>#pin-day3</styleUrl>
+        <Point>
+          <coordinates>-81.3033,25.9014,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Lowdermilk Park Beach (Gulf Sunset)</name>
+        <description><![CDATA[<b>Wed Dec 30 · 5:15 PM (Sunset ~5:40 PM)</b> · Sunset & Coast<br/>Address: 1301 Gulf Shore Blvd N, Naples, FL 34102<br/>Wide white-sand Gulf beach for watching the sun drop directly into the water.<br/>Tip: Naples Pier is closed for reconstruction until July 2027, so Lowdermilk Park (or the beach end of 5th Ave S) is your top Gulf sunset spot!<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Lowdermilk+Park+Naples+FL]]></description>
+        <styleUrl>#pin-day3</styleUrl>
+        <Point>
+          <coordinates>-81.811,26.1629,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>5th Avenue South &amp; Tin City (Naples Dinner)</name>
+        <description><![CDATA[<b>Wed Dec 30 · 6:30 PM</b> · Dining & Stroll<br/>Address: 1200 5th Ave S, Naples, FL 34102<br/>Walkable Naples dining strip (exotic car parade every evening!) plus Tin City's laid-back waterfront docks.<br/>Tip: Book Dec 30 dinner ASAP for holiday week! Casual waterfront: Pinchers at Tin City. Classic 5th Ave: Osteria Tulia, Sails, or Del Mar.<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Tin+City+1200+5th+Ave+S+Naples+FL]]></description>
+        <styleUrl>#pin-day3</styleUrl>
+        <Point>
+          <coordinates>-81.7903,26.1375,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Day 3 · Key Largo → Krome Ave → Tamiami Trail (US-41) → Naples</name>
+        <description><![CDATA[~176 mi · ~3h 30m straight · 5–6 hrs with Everglades stops]]></description>
+        <styleUrl>#line-route-day3-from-kl</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>-80.444,25.092,0 -80.415,25.235,0 -80.458,25.385,0 -80.5019,25.4475,0 -80.482,25.585,0 -80.482,25.761,0 -80.5613,25.7608,0 -80.7654,25.7569,0 -80.875,25.762,0 -81.0335,25.8574,0 -81.0475,25.8584,0 -81.185,25.882,0 -81.3033,25.9014,0 -81.455,25.959,0 -81.648,26.058,0 -81.7903,26.1375,0 -81.811,26.1629,0</coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>Day 3 (If Sleeping in Miami) · Coconut Grove → Tamiami Trail (US-41) → Naples</name>
+        <description><![CDATA[~126 mi · ~2h 30m straight · 4–5 hrs with stops]]></description>
+        <styleUrl>#line-route-day3-from-mia</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>-80.2415,25.729,0 -80.388,25.7615,0 -80.5613,25.7608,0 -80.7654,25.7569,0 -80.875,25.762,0 -81.0335,25.8574,0 -81.0475,25.8584,0 -81.185,25.882,0 -81.3033,25.9014,0 -81.455,25.959,0 -81.648,26.058,0 -81.7903,26.1375,0 -81.811,26.1629,0</coordinates>
+        </LineString>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Day 4 · Thu, Dec 31 — Revs Institute (12:00 PM) &amp; NYE</name>
+      <description><![CDATA[Easy Naples morning coffee on 5th Ave South, then a 10-minute drive to the main event: your 12:00 PM reservation at Revs Institute. Budget 2.5–3 hours for 120+ museum-grade historic race cars & Porsches.<br/><br/>Turn-by-turn route: https://www.google.com/maps/dir/455+12th+St+S,+Naples,+FL+34102/2500+S+Horseshoe+Dr,+Naples,+FL+34104]]></description>
+      <Placemark>
+        <name>Revs Institute (12:00 PM Reservation)</name>
+        <description><![CDATA[<b>Thu Dec 31 · 12:00 PM (Arrive 11:45 AM)</b> · Anchor Event<br/>Address: 2500 S Horseshoe Dr, Naples, FL 34104<br/>The centerpiece of the trip: the Miles Collier Collection — 120+ museum-grade historic race cars & iconic Porsches displayed up-close with no velvet ropes.<br/>Tip: Only ~8–10 mins from Downtown Naples hotels with free on-site parking. Plan 2.5–3 hours (12:00–3:00 PM) for all four galleries (Automobility, Vitesse, Revs, Porsche).<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Revs+Institute+2500+S+Horseshoe+Dr+Naples+FL]]></description>
+        <styleUrl>#pin-anchor</styleUrl>
+        <Point>
+          <coordinates>-81.7766,26.1619,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Day 4 · Downtown Naples → Revs Institute (12:00 PM)</name>
+        <description><![CDATA[2.8 mi · 8–10 min]]></description>
+        <styleUrl>#line-route-day4</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>-81.7912,26.1433,0 -81.778,26.142,0 -81.7766,26.1619,0</coordinates>
+        </LineString>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Hotel Shortlist (FLL · Miami · Key Largo · Naples)</name>
+      <description><![CDATA[Curated hotel picks for your South Florida + Key Largo + Naples loop.]]></description>
+      <Placemark>
+        <name>Hyatt Centric Las Olas (Fort Lauderdale)</name>
+        <description><![CDATA[<b>Fort Lauderdale</b> · Upscale Modern<br/>Suggested: Night 1 (Mon Dec 28)<br/>Address: 100 E Las Olas Blvd, Fort Lauderdale, FL 33301<br/><br/>Modern high-rise with rooftop pool, 12 mins from FLL and steps from Las Olas Blvd dining.<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Hyatt+Centric+Las+Olas+Fort+Lauderdale+FL]]></description>
+        <styleUrl>#pin-hotel</styleUrl>
+        <Point>
+          <coordinates>-80.14184,26.11881,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>The Riverside Hotel (Fort Lauderdale)</name>
+        <description><![CDATA[<b>Fort Lauderdale</b> · Classic Boutique<br/>Suggested: Night 1 (Mon Dec 28)<br/>Address: 620 E Las Olas Blvd, Fort Lauderdale, FL 33301<br/><br/>Only hotel directly ON Las Olas Boulevard — classic Old Florida courtyard vibe and great walkability.<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Riverside+Hotel+620+E+Las+Olas+Blvd+Fort+Lauderdale+FL]]></description>
+        <styleUrl>#pin-hotel</styleUrl>
+        <Point>
+          <coordinates>-80.13639,26.11833,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Mayfair House Hotel &amp; Garden (Miami (Coconut Grove))</name>
+        <description><![CDATA[<b>Miami (Coconut Grove)</b> · Boutique Luxury<br/>Suggested: Nights 1–2 (Dec 28–29) · or Night 1<br/>Address: 3000 Florida Ave, Coconut Grove, FL 33133<br/><br/>Lush, artistic Coconut Grove oasis with rooftop pool — calmer than Brickell and 20 mins closer to BOTH Key Largo & US-41!<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Mayfair+House+Hotel+Coconut+Grove+Miami+FL]]></description>
+        <styleUrl>#pin-hotel</styleUrl>
+        <Point>
+          <coordinates>-80.24149,25.72903,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>EAST Miami (Brickell) (Miami)</name>
+        <description><![CDATA[<b>Miami</b> · Upscale Urban<br/>Suggested: Night 1 (Dec 28) · or Nights 1–2<br/>Address: 788 Brickell Plaza, Miami, FL 33131<br/><br/>Sleek tower above Brickell City Centre with dramatic skyline views and super central Miami access.<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=EAST+Miami+788+Brickell+Plaza+Miami+FL]]></description>
+        <styleUrl>#pin-hotel</styleUrl>
+        <Point>
+          <coordinates>-80.19233,25.76565,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Baker&apos;s Cay Resort Key Largo (Key Largo)</name>
+        <description><![CDATA[<b>Key Largo</b> · Hilton Curio · Bayside Resort<br/>Suggested: Night 2 (Tue Dec 29)<br/>Address: 97000 Overseas Hwy, Key Largo, FL 33037<br/><br/>Laid-back 13-acre Florida Bay resort with private sunset beach, tiki bar, kayaks, and great father-son hangout energy.<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Bakers+Cay+Resort+Key+Largo+FL]]></description>
+        <styleUrl>#pin-hotel</styleUrl>
+        <Point>
+          <coordinates>-80.4723,25.0666,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Playa Largo Resort &amp; Spa (Key Largo)</name>
+        <description><![CDATA[<b>Key Largo</b> · Marriott Autograph · Luxury<br/>Suggested: Night 2 (Tue Dec 29)<br/>Address: 97450 Overseas Hwy, Key Largo, FL 33037<br/><br/>Flagship waterfront resort on Florida Bay with private sunset pier, watersports, and Sol by the Sea dining.<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Playa+Largo+Resort+Key+Largo+FL]]></description>
+        <styleUrl>#pin-hotel</styleUrl>
+        <Point>
+          <coordinates>-80.4651,25.0735,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Courtyard by Marriott Key Largo (Key Largo)</name>
+        <description><![CDATA[<b>Key Largo</b> · Marina-Front · Smart Value<br/>Suggested: Night 2 (Tue Dec 29)<br/>Address: 99751 Overseas Hwy, Key Largo, FL 33037<br/><br/>Right on the deepwater marina at MM 99.7 — 2 minutes from Mrs. Mac's Kitchen and easy jump back onto US-1 Wednesday morning.<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Courtyard+Key+Largo+99751+Overseas+Hwy+FL]]></description>
+        <styleUrl>#pin-hotel</styleUrl>
+        <Point>
+          <coordinates>-80.4485,25.0842,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Hyatt House Naples / 5th Ave (Naples)</name>
+        <description><![CDATA[<b>Naples</b> · Spacious & Smart Value<br/>Suggested: Night 3 (Wed Dec 30)<br/>Address: 1345 5th Ave S, Naples, FL 34102<br/><br/>Directly on Naples Bay beside Tin City, apartment-style suites, free breakfast, and only 7 minutes from Revs Institute.<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Hyatt+House+Naples+5th+Avenue+FL]]></description>
+        <styleUrl>#pin-hotel</styleUrl>
+        <Point>
+          <coordinates>-81.7872,26.14178,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>AC Hotel Naples 5th Avenue (Naples)</name>
+        <description><![CDATA[<b>Naples</b> · Contemporary Chic<br/>Suggested: Night 3 (Wed Dec 30)<br/>Address: 455 12th St S, Naples, FL 34102<br/><br/>Crisp modern Marriott property with rooftop pool & Limón lounge, 2 blocks from 5th Ave & Tin City, 8 minutes to Revs.<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=AC+Hotel+Naples+5th+Avenue+FL]]></description>
+        <styleUrl>#pin-hotel</styleUrl>
+        <Point>
+          <coordinates>-81.79121,26.14326,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Inn on Fifth (Naples)</name>
+        <description><![CDATA[<b>Naples</b> · Luxury Splurge<br/>Suggested: Night 3 (Wed Dec 30)<br/>Address: 699 5th Ave S, Naples, FL 34102<br/><br/>Iconic luxury boutique right in the heart of 5th Avenue South — steps to restaurants & exotic-car watching, 10 mins to Revs.<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Inn+on+Fifth+699+5th+Ave+S+Naples+FL]]></description>
+        <styleUrl>#pin-hotel</styleUrl>
+        <Point>
+          <coordinates>-81.7948,26.142,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>
