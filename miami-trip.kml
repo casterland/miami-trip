@@ -105,8 +105,8 @@
       </Placemark>
     </Folder>
     <Folder>
-      <name>Day 2 · Tue, Dec 29 — Miami Discovery → Key Largo Sunset</name>
-      <description><![CDATA[Morning/midday in Miami (Wynwood Walls, Walt Grace Vintage opens 11 AM Tue!, Little Havana lunch), then cruise ~1h 15m south into Key Largo for Florida Bay sunset & Key Lime Pie.<br/><br/>Turn-by-turn route: https://www.google.com/maps/dir/300+NW+26th+St,+Miami,+FL+33127/3555+SW+8th+St,+Miami,+FL+33135/102601+Overseas+Hwy,+Key+Largo,+FL+33037/103900+Overseas+Hwy,+Key+Largo,+FL+33037/99336+Overseas+Hwy,+Key+Largo,+FL+33037]]></description>
+      <name>Day 2 · Tue, Dec 29 — Miami, Micro Center &amp; Key Largo Sunset</name>
+      <description><![CDATA[Morning in Wynwood + Walt Grace Vintage (opens 11 AM Tue!), Cuban lunch at Versailles, PC-paradise stop at Micro Center Miami, then cruise south to Key Largo for Florida Bay sunset & Key Lime Pie.<br/><br/>Turn-by-turn route: https://www.google.com/maps/dir/300+NW+26th+St,+Miami,+FL+33127/3555+SW+8th+St,+Miami,+FL+33135/7795+W+Flagler+St,+Miami,+FL+33144/102601+Overseas+Hwy,+Key+Largo,+FL+33037/103900+Overseas+Hwy,+Key+Largo,+FL+33037/99336+Overseas+Hwy,+Key+Largo,+FL+33037]]></description>
       <Placemark>
         <name>Prestige Imports / Lamborghini Miami</name>
         <description><![CDATA[<b>Tue Dec 29 · 9:45 AM (en route from FLL)</b> · Car Culture<br/>Address: 14800 Biscayne Blvd, North Miami Beach, FL 33181<br/>Exotic showroom stocked with Lamborghinis, Paganis, and rare hypercars.<br/>Tip: Right along Biscayne Blvd between FLL and Miami — a fast 20-minute car-lover warm-up if starting in FLL.<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Prestige+Imports+14800+Biscayne+Blvd+North+Miami+Beach+FL]]></description>
@@ -133,10 +133,18 @@
       </Placemark>
       <Placemark>
         <name>Little Havana &amp; Versailles Cuban Bakery</name>
-        <description><![CDATA[<b>Tue Dec 29 · 12:30 PM</b> · Food & Culture<br/>Address: 3555 SW 8th St, Miami, FL 33135<br/>Miami's iconic Cuban landmark on Calle Ocho — Cubanos, medianoches, croquetas, and cafecitos.<br/>Tip: Hit the bakery counter & walk-up ventanita for a quick, authentic lunch before rolling south to the Keys.<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Versailles+Restaurant+3555+SW+8th+St+Miami+FL]]></description>
+        <description><![CDATA[<b>Tue Dec 29 · 12:15 PM</b> · Food & Culture<br/>Address: 3555 SW 8th St, Miami, FL 33135<br/>Miami's iconic Cuban landmark on Calle Ocho — Cubanos, medianoches, croquetas, and cafecitos.<br/>Tip: Hit the bakery counter & walk-up ventanita for a quick, authentic lunch — Micro Center is just 10 mins straight west from here!<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Versailles+Restaurant+3555+SW+8th+St+Miami+FL]]></description>
         <styleUrl>#pin-day2</styleUrl>
         <Point>
           <coordinates>-80.2528,25.765,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Micro Center Miami (PC &amp; Tech Paradise)</name>
+        <description><![CDATA[<b>Tue Dec 29 · 1:15 PM (Open 10 AM – 9 PM)</b> · Tech & PC Gear<br/>Address: 7795 W Flagler St, Ste M31, Miami, FL 33144<br/>The legendary PC builder & tech superstore — wall-to-wall GPUs, custom keyboards, 3D printers, sim-racing rigs, and in-store-only deals.<br/>Tip: Only 10 mins west of Versailles and right by SR-826 / Florida Turnpike for a clean shot straight south to Key Largo (or west to US-41!). Open Mon–Sat 10 AM–9 PM.<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Micro+Center+7795+W+Flagler+St+Miami+FL+33144]]></description>
+        <styleUrl>#pin-day2</styleUrl>
+        <Point>
+          <coordinates>-80.32227,25.77231,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
@@ -172,12 +180,12 @@
         </Point>
       </Placemark>
       <Placemark>
-        <name>Day 2 · Miami Discovery → Key Largo Sunset</name>
-        <description><![CDATA[~75 mi (Wynwood → Little Havana → Key Largo) · ~1h 45m total drive time]]></description>
+        <name>Day 2 · Miami Discovery + Micro Center → Key Largo Sunset</name>
+        <description><![CDATA[~82 mi (Wynwood → Versailles → Micro Center → Key Largo) · ~1h 55m total drive time]]></description>
         <styleUrl>#line-route-day2</styleUrl>
         <LineString>
           <tessellate>1</tessellate>
-          <coordinates>-80.2001,25.8037,0 -80.1994,25.801,0 -80.2528,25.765,0 -80.2415,25.729,0 -80.328,25.635,0 -80.445,25.475,0 -80.445,25.355,0 -80.415,25.235,0 -80.405,25.12,0 -80.4283,25.1118,0 -80.444,25.092,0 -80.4723,25.0666,0</coordinates>
+          <coordinates>-80.2001,25.8037,0 -80.1994,25.801,0 -80.2528,25.765,0 -80.3223,25.7723,0 -80.355,25.635,0 -80.445,25.475,0 -80.445,25.355,0 -80.415,25.235,0 -80.405,25.12,0 -80.4283,25.1118,0 -80.444,25.092,0 -80.4723,25.0666,0</coordinates>
         </LineString>
       </Placemark>
     </Folder>

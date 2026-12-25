@@ -160,10 +160,70 @@
     .pill.anchor { background: #fee2e2; color: #b91c1c; }
     .pill.optional { background: #f3e8ff; color: #6d28d9; }
     .pill.car { background: #ffedd5; color: #c2410c; }
+    .pill.tech { background: #dbeafe; color: #1d4ed8; }
     .pill.everglades { background: #d1fae5; color: #047857; }
     .pill.keys { background: #cffafe; color: #0e7490; }
     .pill.hotel { background: #e0e7ff; color: #3730a3; }
     .pill.custom { background: #cffafe; color: #0e7490; }
+
+    .stop-card.skipped-card { opacity: 0.56; }
+
+    /* Ryan-friendly 3-way reaction row */
+    .vote-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 9px;
+      flex-wrap: wrap;
+    }
+    .vote-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+    .vote-btn:hover { border-color: #94a3b8; color: var(--ink); }
+    .vote-btn.v-must.active { background: #ffedd5; border-color: #ea580c; color: #9a3412; }
+    .vote-btn.v-good.active { background: #e0f2fe; border-color: #0284c7; color: #075985; }
+    .vote-btn.v-skip.active { background: #e2e8f0; border-color: #64748b; color: #334155; }
+
+    .welcome-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .welcome-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 14px; margin-bottom: 3px; }
+    .welcome-card p { font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+    .welcome-dismiss {
+      background: rgba(255,255,255,0.12); border: none; color: #e2e8f0;
+      width: 24px; height: 24px; border-radius: 6px; cursor: pointer; font-size: 14px; flex-shrink: 0;
+    }
+
+    .dad-tools {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--ink-soft);
+    }
 
     .card-right-btns { display: flex; gap: 5px; flex-shrink: 0; }
 
@@ -427,8 +487,7 @@
         <span class="anchor-pill">★ Revs Institute · Dec 31 @ 12 PM</span>
         <button class="btn btn-dark" id="btn-layout-mode" type="button" title="Switch between Mobile and Desktop Split view">📱 Mobile View</button>
         <button class="btn btn-add" id="btn-add-stop" type="button">📍 + Add a Stop</button>
-        <button class="btn btn-dark" id="btn-share" type="button">🔗 Share</button>
-        <button class="btn btn-primary" id="btn-kml" type="button">🗺️ .KML</button>
+        <button class="btn btn-primary" id="btn-share" type="button">📤 Send to Dad</button>
       </div>
     </header>
 
@@ -562,16 +621,17 @@
           strategy: "loop-fll-kl-naples",
           showHotels: true,
           showTraffic: false,
-          starred: ["revs-institute", "walt-grace", "sundowners-kl", "shark-valley"],
+          votes: { "revs-institute": "must", "micro-center": "must", "walt-grace": "must" }, // { [id]: "must" | "good" | "skip" }
           customStops: [], // { id, name, day, author, note, lat, lng }
           notes: {},       // { [stopOrHotelId]: [{ id, author, text }] }
+          welcomeDismissed: false,
           selectedId: null,
           openNoteFor: null,
           dropMode: false,
           pendingLatLng: null,
           lastAuthor: "Ryan",
-          layoutMode: window.innerWidth <= 900 ? "mobile" : "split", // "mobile" | "split"
-          mobilePane: "map", // "map" | "list"
+          layoutMode: window.innerWidth <= 900 ? "mobile" : "split",
+          mobilePane: "map",
         };
         try {
           const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
@@ -580,7 +640,10 @@
         try {
           if (location.hash.startsWith("#state=")) {
             const parsed = JSON.parse(decodeURIComponent(location.hash.slice(7)));
-            if (Array.isArray(parsed.starred)) defaults.starred = parsed.starred;
+            if (parsed.votes && typeof parsed.votes === "object") defaults.votes = parsed.votes;
+            if (Array.isArray(parsed.starred) && !parsed.votes) {
+              parsed.starred.forEach((id) => { defaults.votes[id] = "must"; });
+            }
             if (parsed.strategy) defaults.strategy = parsed.strategy;
             if (parsed.day3Mode) defaults.day3Mode = parsed.day3Mode;
             if (Array.isArray(parsed.customStops)) defaults.customStops = parsed.customStops;
@@ -603,13 +666,25 @@
               strategy: state.strategy,
               showHotels: state.showHotels,
               showTraffic: state.showTraffic,
-              starred: state.starred,
+              votes: state.votes,
               customStops: state.customStops,
               notes: state.notes,
+              welcomeDismissed: state.welcomeDismissed,
               lastAuthor: state.lastAuthor,
             })
           );
         } catch {}
+        updateShareButton();
+      }
+
+      function updateShareButton() {
+        const mustCount = Object.values(state.votes).filter((v) => v === "must").length;
+        const noteCount = Object.values(state.notes).reduce((sum, arr) => sum + arr.length, 0);
+        const total = mustCount + state.customStops.length + noteCount;
+        const shareBtn = document.getElementById("btn-share");
+        if (shareBtn) {
+          shareBtn.textContent = total > 0 ? `📤 Send to Dad (${total})` : "📤 Send to Dad";
+        }
       }
 
       function showToast(msg) {
@@ -831,6 +906,9 @@
       function getVisibleStops() {
         return getAllStops().filter((stop) => {
           if (state.activeTab === "hotels") return false;
+          if (state.activeTab === "picks") {
+            return state.votes[stop.id] === "must" || stop.isCustom || (state.notes[stop.id] && state.notes[stop.id].length > 0);
+          }
           if (state.activeTab !== "all" && stop.day !== state.activeTab) return false;
           if (stop.day === "day3" && stop.routeTag) {
             if (state.day3Mode === "from-miami" && stop.routeTag === "from-key-largo") return false;
@@ -841,7 +919,7 @@
 
       function getVisibleRoutes() {
         return data.routes.filter((r) => {
-          if (state.activeTab === "hotels") return false;
+          if (state.activeTab === "hotels" || state.activeTab === "picks") return false;
           if (state.activeTab !== "all" && r.day !== state.activeTab) return false;
           if (r.day === "day3" && r.routeTag) {
             return r.routeTag === state.day3Mode;
@@ -1041,13 +1119,22 @@
         }
       }
 
-      function toggleStar(id, ev) {
+      function setVote(id, vote, ev) {
         ev.stopPropagation();
-        const idx = state.starred.indexOf(id);
-        if (idx >= 0) state.starred.splice(idx, 1);
-        else state.starred.push(id);
+        if (state.votes[id] === vote) delete state.votes[id];
+        else state.votes[id] = vote;
         saveState();
         renderSidebar();
+      }
+
+      function renderVoteRow(id) {
+        const v = state.votes[id] || "";
+        return `
+          <div class="vote-row" onclick="event.stopPropagation()">
+            <button class="vote-btn v-must ${v === "must" ? "active" : ""}" data-vote="${id}|must" type="button">🔥 Must Do</button>
+            <button class="vote-btn v-good ${v === "good" ? "active" : ""}" data-vote="${id}|good" type="button">👍 Good</button>
+            <button class="vote-btn v-skip ${v === "skip" ? "active" : ""}" data-vote="${id}|skip" type="button">🤷 Skip</button>
+          </div>`;
       }
 
       function deleteCustomStop(id, ev) {
@@ -1072,6 +1159,7 @@
       function categoryPillClass(cat) {
         const lower = cat.toLowerCase();
         if (lower.includes("added by")) return "custom";
+        if (lower.includes("tech") || lower.includes("pc")) return "tech";
         if (lower.includes("car")) return "car";
         if (lower.includes("everglades")) return "everglades";
         if (lower.includes("keys")) return "keys";
@@ -1117,6 +1205,7 @@
         const tabsEl = document.getElementById("day-tabs");
         const items = [
           { id: "all", label: "Full Trip", color: null },
+          { id: "picks", label: "🔥 Top Picks", color: "#ea580c" },
           ...data.days.map((d) => ({ id: d.id, label: `${d.label} · ${d.shortDate}`, color: d.color })),
           { id: "hotels", label: "Hotels", color: "#4f46e5" },
         ];
@@ -1141,11 +1230,15 @@
       }
 
       function renderStopCard(stop, number) {
-        const isStarred = state.starred.includes(stop.id);
+        const vote = state.votes[stop.id] || "";
         const color = stop.isCustom ? "#0891b2" : stop.priority === "anchor" ? "#dc2626" : dayColorMap[stop.day];
-        const cardClass = stop.isCustom ? "custom-card" : stop.priority === "anchor" ? "anchor-card" : "";
+        const cardClass = [
+          stop.isCustom ? "custom-card" : stop.priority === "anchor" ? "anchor-card" : "",
+          vote === "skip" ? "skipped-card" : "",
+          state.selectedId === stop.id ? "selected" : "",
+        ].join(" ");
         return `
-          <article class="stop-card ${cardClass} ${state.selectedId === stop.id ? "selected" : ""}" data-id="${stop.id}" data-lat="${stop.lat}" data-lng="${stop.lng}">
+          <article class="stop-card ${cardClass}" data-id="${stop.id}" data-lat="${stop.lat}" data-lng="${stop.lng}">
             <div class="stop-head">
               <div class="pin-num" style="background:${color}">${stop.isCustom ? "+" : stop.priority === "anchor" ? "★" : number}</div>
               <div class="stop-title-wrap">
@@ -1158,14 +1251,14 @@
               </div>
               <div class="card-right-btns">
                 ${stop.isCustom ? `<button class="icon-btn" data-del-stop="${stop.id}" title="Remove added stop" type="button">🗑</button>` : ""}
-                <button class="star-btn ${isStarred ? "starred" : ""}" data-star="${stop.id}" title="Star pick" type="button">${isStarred ? "★" : "☆"}</button>
               </div>
             </div>
             <p class="stop-summary">${escapeHtml(stop.summary)}</p>
             ${stop.tips ? `<div class="stop-tip"><strong>Tip:</strong> ${escapeHtml(stop.tips)}</div>` : ""}
+            ${renderVoteRow(stop.id)}
             ${renderNotesBlock(stop.id)}
             <div class="stop-actions">
-              <button class="maps-link" data-open-note="${stop.id}" type="button" style="color:#0891b2;">💬 Add note</button>
+              <button class="maps-link" data-open-note="${stop.id}" type="button" style="color:#0891b2;">💬 Add comment</button>
               <span class="stop-links">
                 <a class="maps-link" href="${streetViewUrl(stop.lat, stop.lng)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:#64748b;">Street View</a>
                 <a class="maps-link" href="${stop.mapsUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Google Maps ↗</a>
@@ -1177,12 +1270,19 @@
 
       function renderSidebar() {
         const body = document.getElementById("sidebar-body");
-        const totalNotes = Object.values(state.notes).reduce((sum, arr) => sum + arr.length, 0);
-        let html = `
-          <div class="picks-summary">
-            <span><strong>★ ${state.starred.length} picks</strong> · <strong>📍 ${state.customStops.length} added stops</strong> · <strong>💬 ${totalNotes} notes</strong> — tap <em>Share My Stops &amp; Notes</em> to send back!</span>
-          </div>
-        `;
+        let html = "";
+
+        if (!state.welcomeDismissed) {
+          html += `
+            <div class="welcome-card">
+              <div>
+                <h3>Hey Ryan — Help Plan the Trip!</h3>
+                <p>Vote <strong>🔥 / 👍 / 🤷</strong> on stops, tap <strong>💬 Add comment</strong>, or hit <strong>📍 + Add a Stop</strong> to drop your own pin on the map. Tap <strong>📤 Send to Dad</strong> when you're done!</p>
+              </div>
+              <button class="welcome-dismiss" id="btn-dismiss-welcome" title="Dismiss" type="button">×</button>
+            </div>
+          `;
+        }
 
         if (state.activeTab === "hotels") {
           html += `
@@ -1208,9 +1308,9 @@
             <div class="section-heading" style="margin-top:10px;"><span>2. Curated Hotel Shortlist</span><span>Tap to locate</span></div>
             ${data.hotels
               .map((h) => {
-                const isStarred = state.starred.includes(h.id);
+                const vote = state.votes[h.id] || "";
                 return `
-                  <article class="stop-card" data-id="${h.id}" data-lat="${h.lat}" data-lng="${h.lng}">
+                  <article class="stop-card ${vote === "skip" ? "skipped-card" : ""}" data-id="${h.id}" data-lat="${h.lat}" data-lng="${h.lng}">
                     <div class="stop-head">
                       <div class="pin-num" style="background:var(--hotel)">H</div>
                       <div class="stop-title-wrap">
@@ -1221,18 +1321,54 @@
                           <span>${h.nightHint}</span>
                         </div>
                       </div>
-                      <button class="star-btn ${isStarred ? "starred" : ""}" data-star="${h.id}" type="button">${isStarred ? "★" : "☆"}</button>
                     </div>
                     <p class="stop-summary">${h.summary}</p>
+                    ${renderVoteRow(h.id)}
                     ${renderNotesBlock(h.id)}
                     <div class="stop-actions">
-                      <button class="maps-link" data-open-note="${h.id}" type="button" style="color:#0891b2;">💬 Add note</button>
+                      <button class="maps-link" data-open-note="${h.id}" type="button" style="color:#0891b2;">💬 Add comment</button>
                       <a class="maps-link" href="${h.mapsUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Google Maps ↗</a>
                     </div>
                   </article>`;
               })
               .join("")}
           `;
+        } else if (state.activeTab === "picks") {
+          const pickedStops = getVisibleStops();
+          const pickedHotels = data.hotels.filter(
+            (h) => state.votes[h.id] === "must" || (state.notes[h.id] && state.notes[h.id].length > 0)
+          );
+          html += `
+            <div class="day-banner" style="border-left-color:#ea580c">
+              <div class="day-banner-top">
+                <h2>🔥 Top Picks, Added Stops &amp; Notes</h2>
+                <span class="drive-chip">${pickedStops.length + pickedHotels.length} saved</span>
+              </div>
+              <p>Everything marked <strong>🔥 Must Do</strong>, dropped via <strong>+ Add a Stop</strong>, or commented on shows up right here. Tap <strong>📤 Send to Dad</strong> to text this list back!</p>
+            </div>
+          `;
+          if (!pickedStops.length && !pickedHotels.length) {
+            html += `<p style="font-size:13px;color:var(--ink-soft);padding:12px;">No picks yet — tap 🔥 Must Do on stops you're excited about or drop a pin with + Add a Stop!</p>`;
+          } else {
+            pickedStops.forEach((s, idx) => { html += renderStopCard(s, idx + 1); });
+            if (pickedHotels.length) {
+              html += `<div class="section-heading"><span>🔥 Picked / Commented Hotels</span></div>`;
+              pickedHotels.forEach((h) => {
+                html += `
+                  <article class="stop-card" data-id="${h.id}" data-lat="${h.lat}" data-lng="${h.lng}">
+                    <div class="stop-head">
+                      <div class="pin-num" style="background:var(--hotel)">H</div>
+                      <div class="stop-title-wrap">
+                        <div class="stop-title">${h.name}</div>
+                        <div class="stop-meta"><span class="pill hotel">${h.city}</span><span>${h.nightHint}</span></div>
+                      </div>
+                    </div>
+                    ${renderVoteRow(h.id)}
+                    ${renderNotesBlock(h.id)}
+                  </article>`;
+              });
+            }
+          }
         } else {
           const activeDay = data.days.find((d) => d.id === state.activeTab);
           if (activeDay) {
@@ -1291,7 +1427,28 @@
           });
         }
 
+        html += `
+          <div class="dad-tools">
+            <span>Export for Google My Maps</span>
+            <button class="maps-link" id="btn-kml-footer" type="button">🗺️ Download .KML</button>
+          </div>
+        `;
+
         body.innerHTML = html;
+
+        const dismissBtn = document.getElementById("btn-dismiss-welcome");
+        if (dismissBtn) {
+          dismissBtn.addEventListener("click", () => {
+            state.welcomeDismissed = true;
+            saveState();
+            renderSidebar();
+          });
+        }
+
+        const kmlFooterBtn = document.getElementById("btn-kml-footer");
+        if (kmlFooterBtn) {
+          kmlFooterBtn.addEventListener("click", triggerKmlExport);
+        }
 
         // Wire card events
         body.querySelectorAll(".stop-card").forEach((card) => {
@@ -1300,8 +1457,11 @@
           });
         });
 
-        body.querySelectorAll(".star-btn").forEach((btn) => {
-          btn.addEventListener("click", (ev) => toggleStar(btn.dataset.star, ev));
+        body.querySelectorAll("[data-vote]").forEach((btn) => {
+          btn.addEventListener("click", (ev) => {
+            const [id, vote] = btn.dataset.vote.split("|");
+            setVote(id, vote, ev);
+          });
         });
 
         body.querySelectorAll("[data-del-stop]").forEach((btn) => {
@@ -1500,7 +1660,7 @@ ${hotelsXml}
       document.getElementById("btn-share").addEventListener("click", async () => {
         const payload = encodeURIComponent(
           JSON.stringify({
-            starred: state.starred,
+            votes: state.votes,
             strategy: state.strategy,
             day3Mode: state.day3Mode,
             customStops: state.customStops,
@@ -1509,16 +1669,30 @@ ${hotelsXml}
         );
         const url = `${location.origin}${location.pathname}#state=${payload}`;
         history.replaceState(null, "", `#state=${payload}`);
+
+        // Use native mobile Share Sheet when available (super easy for Ryan on iPhone!)
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: "My Miami & Keys Trip Picks",
+              text: "Here are my picks, comments, and added stops for our Florida trip!",
+              url,
+            });
+            return;
+          } catch (e) {
+            if (e && e.name === "AbortError") return;
+          }
+        }
         try {
           await navigator.clipboard.writeText(url);
-          showToast("Copied link with all your stops, notes & picks!");
+          showToast("Copied link with all your votes, stops & notes — text it to Dad!");
         } catch {
-          showToast("Updated URL in address bar — copy & text it!");
+          showToast("Updated URL in address bar — copy & text it to Dad!");
         }
       });
 
       const modal = document.getElementById("kml-modal");
-      document.getElementById("btn-kml").addEventListener("click", () => {
+      function triggerKmlExport() {
         const blob = new Blob([buildKmlString()], { type: "application/vnd.google-earth.kml+xml" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
@@ -1526,7 +1700,7 @@ ${hotelsXml}
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 1500);
         modal.classList.add("open");
-      });
+      }
 
       document.getElementById("btn-close-modal").addEventListener("click", () => modal.classList.remove("open"));
       modal.addEventListener("click", (e) => {
@@ -1535,6 +1709,7 @@ ${hotelsXml}
 
       hotelBtn.textContent = `🏨 Hotels: ${state.showHotels ? "On" : "Off"}`;
       updateTrafficBtn();
+      updateShareButton();
       applyLayout(false);
       renderTabs();
       renderSidebar();
