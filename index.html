@@ -991,27 +991,7 @@
             if (status === "OK" && result) {
               directionsCache.set(route.id, result);
               renderResult(result);
-            } else if (state.activeTab === "gta6") {
-            html += `
-              <div class="day-banner" style="border-left-color:#db2777">
-                <div class="day-banner-top">
-                  <h2>🎮 Real-Life GTA 6 (Leonida &amp; Vice City) Spots</h2>
-                  <span class="drive-chip">Along Our Route</span>
-                </div>
-                <p>Real-world Miami, Key Largo (Key Lento), and Everglades (Grassrivers) landmarks from the GTA 6 trailers—including <strong>The Caribbean Club</strong> (inspiration for <em>The Rusty Anchor</em> in Key Largo)!</p>
-              </div>
-            `;
-          } else if (state.activeTab === "parks") {
-            html += `
-              <div class="day-banner" style="border-left-color:#059669">
-                <div class="day-banner-top">
-                  <h2>🌿 Parks, Scenic Drives &amp; Museums</h2>
-                  <span class="drive-chip">A1A → Keys → US-41</span>
-                </div>
-                <p>Coastal state parks along A1A &amp; Hollywood, a 68-ft mangrove tower, Old Cutler canopy drive, Coral Castle Museum, Fakahatchee's ancient cypress boardwalk, and Revs Institute.</p>
-              </div>
-            `;
-          } else {
+            } else {
               directionsCache.set(route.id, null);
               drawFallbackPolyline(route);
             }
