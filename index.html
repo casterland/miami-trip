@@ -685,8 +685,7 @@
       const directionsCache = new Map();
 
       let activeMarkers = [];
-      let activePolylines = [];
-      let activeDirectionRenderers = [];
+      const persistentRouteLines = new Map(); // routeId -> { route, polyline }
       let previewRenderer = null;
       let previewPolyline = null;
       let userLocationMarker = null;
@@ -987,13 +986,9 @@
         }
       });
 
-      function clearMapOverlays() {
+      function clearMarkersOnly() {
         activeMarkers.forEach((m) => m.setMap(null));
-        activePolylines.forEach((p) => p.setMap(null));
-        activeDirectionRenderers.forEach((r) => r.setMap(null));
         activeMarkers = [];
-        activePolylines = [];
-        activeDirectionRenderers = [];
         markerById.clear();
         infoWindow.close();
       }
@@ -1079,65 +1074,58 @@
         });
       }
 
-      function getVisibleRoutes() {
-        if (state.searchQuery) return [];
-        return data.routes.filter((r) => {
-          if (["picks", "gta6", "parks"].includes(state.activeTab)) return false;
-          if (r.routeTag === "from-miami") return false;
-          if (state.activeTab !== "all" && r.day !== state.activeTab) return false;
-          return true;
+      function getMainRoutes() {
+        return data.routes.filter((r) => r.routeTag !== "from-miami");
+      }
+
+      // Draw all road-trip route lines ONCE so they NEVER vanish or blink when clicking tabs, pins, or search
+      function initPersistentRoutes() {
+        getMainRoutes().forEach((route) => {
+          const fallbackPath = route.coordinates.map(([lat, lng]) => ({ lat, lng }));
+          const polyline = new google.maps.Polyline({
+            path: fallbackPath,
+            geodesic: true,
+            strokeColor: route.color,
+            strokeOpacity: 0.9,
+            strokeWeight: 5,
+            zIndex: 10,
+            map,
+          });
+          persistentRouteLines.set(route.id, { route, polyline });
+
+          // Upgrade path in-place to exact road-hugging Google Directions geometry when available
+          const coords = route.coordinates;
+          if (coords.length < 2) return;
+          const origin = { lat: coords[0][0], lng: coords[0][1] };
+          const destination = { lat: coords[coords.length - 1][0], lng: coords[coords.length - 1][1] };
+          const middle = coords.slice(1, -1);
+          const step = Math.max(1, Math.ceil(middle.length / 6));
+          const waypoints = middle
+            .filter((_, i) => i % step === 0)
+            .slice(0, 6)
+            .map(([lat, lng]) => ({ location: { lat, lng }, stopover: false }));
+
+          directionsService.route(
+            { origin, destination, waypoints, travelMode: google.maps.TravelMode.DRIVING },
+            (result, status) => {
+              if (status === "OK" && result && result.routes[0]?.overview_path) {
+                polyline.setPath(result.routes[0].overview_path);
+              }
+            }
+          );
         });
       }
 
-      function drawFallbackPolyline(route) {
-        const path = route.coordinates.map(([lat, lng]) => ({ lat, lng }));
-        activePolylines.push(
-          new google.maps.Polyline({
-            path, geodesic: true, strokeColor: route.color, strokeOpacity: 0.9, strokeWeight: 5, map,
-          })
-        );
-      }
-
-      function drawGoogleDrivingRoute(route) {
-        const coords = route.coordinates;
-        if (coords.length < 2) return;
-        const origin = { lat: coords[0][0], lng: coords[0][1] };
-        const destination = { lat: coords[coords.length - 1][0], lng: coords[coords.length - 1][1] };
-        const middle = coords.slice(1, -1);
-        const step = Math.max(1, Math.ceil(middle.length / 6));
-        const waypoints = middle
-          .filter((_, i) => i % step === 0)
-          .slice(0, 6)
-          .map(([lat, lng]) => ({ location: { lat, lng }, stopover: false }));
-
-        const renderResult = (result) => {
-          activeDirectionRenderers.push(
-            new google.maps.DirectionsRenderer({
-              map, directions: result, suppressMarkers: true, preserveViewport: true,
-              polylineOptions: { strokeColor: route.color, strokeOpacity: 0.88, strokeWeight: 5 },
-            })
-          );
-        };
-
-        if (directionsCache.has(route.id)) {
-          const cached = directionsCache.get(route.id);
-          if (cached) renderResult(cached);
-          else drawFallbackPolyline(route);
-          return;
-        }
-
-        directionsService.route(
-          { origin, destination, waypoints, travelMode: google.maps.TravelMode.DRIVING },
-          (result, status) => {
-            if (status === "OK" && result) {
-              directionsCache.set(route.id, result);
-              renderResult(result);
-            } else {
-              directionsCache.set(route.id, null);
-              drawFallbackPolyline(route);
-            }
-          }
-        );
+      function updateRouteEmphasis() {
+        const isDayTab = ["day1", "day2", "day3", "day4"].includes(state.activeTab) && !state.searchQuery;
+        persistentRouteLines.forEach(({ route, polyline }) => {
+          const isFocused = !isDayTab || route.day === state.activeTab;
+          polyline.setOptions({
+            strokeOpacity: isFocused ? 0.92 : 0.35,
+            strokeWeight: isDayTab && isFocused ? 6 : isFocused ? 5 : 3.5,
+            zIndex: isFocused ? 20 : 5,
+          });
+        });
       }
 
       function renderInfoNotes(id) {
@@ -1173,17 +1161,21 @@
       }
 
       function renderMap(fit = false) {
-        clearMapOverlays();
+        clearMarkersOnly();
+        updateRouteEmphasis();
         const bounds = new google.maps.LatLngBounds();
         let hasPoints = false;
 
-        getVisibleRoutes().forEach((route) => {
-          drawGoogleDrivingRoute(route);
-          route.coordinates.forEach(([lat, lng]) => {
-            bounds.extend({ lat, lng });
-            hasPoints = true;
-          });
-        });
+        if (!state.searchQuery && (state.activeTab === "all" || ["day1", "day2", "day3", "day4"].includes(state.activeTab))) {
+          getMainRoutes()
+            .filter((r) => state.activeTab === "all" || r.day === state.activeTab)
+            .forEach((route) => {
+              route.coordinates.forEach(([lat, lng]) => {
+                bounds.extend({ lat, lng });
+                hasPoints = true;
+              });
+            });
+        }
 
         const stops = getVisibleStops();
         stops.forEach((stop, idx) => {
@@ -1771,6 +1763,7 @@ ${foldersXml}${customFolder}
       updateTrafficBtn();
       updateShareButton();
       applyLayout(false);
+      initPersistentRoutes();
       renderTabs();
       renderSidebar();
       renderMap(true);

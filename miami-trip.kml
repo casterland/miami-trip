@@ -104,8 +104,8 @@
       </Placemark>
     </Folder>
     <Folder>
-      <name>Day 2 · Tue, Dec 29 — Scenic A1A Drive → Miami &amp; Micro Center → Key Largo</name>
-      <description><![CDATA[Cruise oceanfront A1A through Dania Beach, Hollywood (Anne Kolb tower & Broadwalk), and Haulover Inlet, then cut inland before slow South Beach traffic into Wynwood, Walt Grace Vintage, Versailles, Micro Center, and south via Old Cutler/Coral Castle to Key Largo sunset!<br/><br/>Turn-by-turn route: https://www.google.com/maps/dir/100+E+Las+Olas+Blvd,+Fort+Lauderdale,+FL+33301/6503+N+Ocean+Dr,+Dania+Beach,+FL+33004/751+Sheridan+St,+Hollywood,+FL+33019/200+Johnson+St,+Hollywood,+FL+33019/10800+Collins+Ave,+Miami+Beach,+FL+33154/300+NW+26th+St,+Miami,+FL+33127/3555+SW+8th+St,+Miami,+FL+33135/7795+W+Flagler+St,+Miami,+FL+33144/28655+S+Dixie+Hwy,+Homestead,+FL+33033/103900+Overseas+Hwy,+Key+Largo,+FL+33037]]></description>
+      <name>Day 2 · Tue, Dec 29 — Full Scenic A1A → South Beach &amp; Miami → Card Sound to Key Largo</name>
+      <description><![CDATA[Run oceanfront A1A all the way from Fort Lauderdale through Dania Beach, Hollywood, Haulover Inlet, Ocean Drive & South Pointe Park, cross the Venetian Causeway into Wynwood, Walt Grace, Versailles & Micro Center, then take canopy-lined Old Cutler Road & Card Sound Road into Key Largo!<br/><br/>Turn-by-turn route: https://www.google.com/maps/dir/100+E+Las+Olas+Blvd,+Fort+Lauderdale,+FL+33301/751+Sheridan+St,+Hollywood,+FL+33019/10800+Collins+Ave,+Miami+Beach,+FL+33154/736+Ocean+Dr,+Miami+Beach,+FL+33139/1+Washington+Ave,+Miami+Beach,+FL+33139/300+NW+26th+St,+Miami,+FL+33127/3555+SW+8th+St,+Miami,+FL+33135/7795+W+Flagler+St,+Miami,+FL+33144/58000+Card+Sound+Rd,+Key+Largo,+FL+33030/104080+Overseas+Hwy,+Key+Largo,+FL+33037]]></description>
       <Placemark>
         <name>Dr. Von D. Mizell-Eula Johnson State Park (A1A · Dania)</name>
         <description><![CDATA[<b>Tue Dec 29 · 8:45 AM (A1A Drive)</b> · Park & Scenic A1A<br/>Address: 6503 N Ocean Dr, Dania Beach, FL 33004<br/>A rare undeveloped stretch of barrier-island beach right along A1A just south of Port Everglades. From the north jetty you can watch towering cruise ships and mega-yachts glide right past the beach, plus walk shaded coastal hammock boardwalks away from the high-rises.<br/>Tip: Open 8 AM to sunset ($6/car). Even a quick 15-minute drive through the park road is super scenic right off A1A!<br/>Website: https://www.floridastateparks.org/mizell<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Dr+Von+D+Mizell+Eula+Johnson+State+Park+Dania+Beach+FL]]></description>
@@ -124,7 +124,7 @@
       </Placemark>
       <Placemark>
         <name>Hollywood Beach Broadwalk (A1A Ocean Cruise)</name>
-        <description><![CDATA[<b>Tue Dec 29 · 9:45 AM</b> · Scenic A1A<br/>Address: 200 Johnson St, Hollywood, FL 33019<br/>A classic retro-Florida 2.5-mile brick oceanfront promenade running parallel to A1A, lined with palm trees, surf shops, beachfront cafes, and lively street performers. Way more laid-back and driveable than South Beach—great for a slow window-down cruise or quick beachside coffee.<br/>Tip: A1A runs right along the beach here with great ocean views through the windshield—keep rolling south through Hallandale & Sunny Isles!<br/>Website: https://www.hollywoodfl.org<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Hollywood+Beach+Broadwalk+Hollywood+FL]]></description>
+        <description><![CDATA[<b>Tue Dec 29 · 9:45 AM</b> · Scenic A1A<br/>Address: 200 Johnson St, Hollywood, FL 33019<br/>A classic retro-Florida 2.5-mile brick oceanfront promenade running right along A1A, lined with palm trees, surf shops, beachfront cafes, and street performers. Awesome for a breezy windows-down coastal cruise or quick beachside coffee stop on the way south.<br/>Tip: A1A runs right along the beach here with great ocean views through the windshield—keep rolling south through Hallandale & Sunny Isles!<br/>Website: https://www.hollywoodfl.org<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Hollywood+Beach+Broadwalk+Hollywood+FL]]></description>
         <styleUrl>#pin-day2</styleUrl>
         <Point>
           <coordinates>-80.119,26.0112,0</coordinates>
@@ -148,15 +148,39 @@
       </Placemark>
       <Placemark>
         <name>Haulover Park &amp; Haulover Inlet (A1A Boat Spotting)</name>
-        <description><![CDATA[<b>Tue Dec 29 · 10:30 AM (Last A1A Stop!)</b> · Park & Scenic A1A<br/>Address: 10800 Collins Ave, Miami Beach, FL 33154<br/>Right on A1A sits the internet-famous Haulover Inlet—one of the wildest boating channels in America, where massive center-consoles and yachts punch straight through churning Atlantic swells. The surrounding oceanfront park also has huge breezy kite-flying lawns and coastal pier views.<br/>Tip: Local traffic pro-tip: Right after Haulover & Bal Harbour (~96th St / Broad Causeway), cut west across the bay into Wynwood to completely dodge slow Mid-Beach & South Beach traffic!<br/>Website: https://www.miamidade.gov/global/service.page?Mduid_service=ser1467139399994649<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Haulover+Park+10800+Collins+Ave+Miami+Beach+FL]]></description>
+        <description><![CDATA[<b>Tue Dec 29 · 10:15 AM (A1A Drive)</b> · Park & Scenic A1A<br/>Address: 10800 Collins Ave, Miami Beach, FL 33154<br/>Right on A1A sits the internet-famous Haulover Inlet—one of the wildest boating channels in America, where massive center-consoles and yachts punch straight through churning Atlantic swells. The surrounding oceanfront park also has huge breezy kite-flying lawns and coastal pier views.<br/>Tip: Stay right on A1A (Collins Ave) south past Bal Harbour and Surfside to roll straight down into Miami Beach and Ocean Drive!<br/>Website: https://www.miamidade.gov/global/service.page?Mduid_service=ser1467139399994649<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Haulover+Park+10800+Collins+Ave+Miami+Beach+FL]]></description>
         <styleUrl>#pin-day2</styleUrl>
         <Point>
           <coordinates>-80.1285,25.8932,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
+        <name>Ocean Drive &amp; The Colony Hotel (A1A · GTA 6 &apos;Ocean Beach&apos;)</name>
+        <description><![CDATA[<b>Tue Dec 29 · 10:45 AM (A1A Cruise)</b> · GTA 6 · Scenic A1A<br/>Address: 736 Ocean Dr, Miami Beach, FL 33139<br/>The iconic pastel neon Art Deco strip featured all over the GTA 6 trailers as 'Ocean Beach,' anchored by The Colony Hotel's glowing blue sign, vintage architecture, palm-lined beachfront, and nonstop exotic cars cruising the strip.<br/>Tip: Continue right down to the southern tip of Miami Beach (South Pointe Park, 3 minutes south) before looping west across the Venetian Causeway!<br/>Website: https://colonymiami.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=The+Colony+Hotel+736+Ocean+Dr+Miami+Beach+FL]]></description>
+        <styleUrl>#pin-day2</styleUrl>
+        <Point>
+          <coordinates>-80.1316,25.7775,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>South Pointe Park &amp; Pier (Tip of Miami Beach)</name>
+        <description><![CDATA[<b>Tue Dec 29 · 11:00 AM</b> · Park & Scenic A1A<br/>Address: 1 Washington Ave, Miami Beach, FL 33139<br/>A sweeping 17-acre waterfront park at the very southern tip of South Beach where Government Cut meets the Atlantic. Walk out on the pier for panoramic views of Fisher Island, the downtown Miami skyline, and towering cruise ships and yachts gliding right past the jetty.<br/>Tip: From here, head right onto the Venetian Causeway (5 minutes north) to cross Biscayne Bay into Wynwood!<br/>Website: https://www.miamibeachfl.gov/city-hall/parks-and-recreation/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=South+Pointe+Park+Miami+Beach+FL]]></description>
+        <styleUrl>#pin-day2</styleUrl>
+        <Point>
+          <coordinates>-80.134,25.7658,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Venetian Causeway (GTA 6 &apos;Rialto Islands&apos; Cruise)</name>
+        <description><![CDATA[<b>Tue Dec 29 · 11:20 AM (Bay Crossing to Wynwood)</b> · GTA 6 · Scenic Drive<br/>Address: Venetian Causeway, Miami, FL 33139<br/>Featured prominently in the GTA 6 trailers as the 'Rialto Islands,' this historic chain of artificial islands and low-lying drawbridges links South Beach directly to Downtown Miami & Wynwood across Biscayne Bay. Rockstar recreated it right down to the toll booth and bayfront mansions—one of the best windshield sightseeing drives in Florida.<br/>Tip: Small toll ($2.25) and drops you just 5 minutes from Wynwood Walls & Walt Grace Vintage!<br/>Website: https://www.miamidade.gov<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Venetian+Causeway+Miami+FL]]></description>
+        <styleUrl>#pin-day2</styleUrl>
+        <Point>
+          <coordinates>-80.165,25.791,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
         <name>Wynwood Walls &amp; Arts District</name>
-        <description><![CDATA[<b>Tue Dec 29 · 11:00 AM</b> · Explore<br/>Address: 2516 NW 2nd Ave, Miami, FL 33127<br/>Miami's colorful outdoor street-art neighborhood—and a major real-life inspiration for GTA 6's mural-covered arts district—where entire warehouse blocks are painted by world-famous graffiti artists alongside indie sneaker shops and cafes.<br/>Tip: Park once in a Wynwood garage and walk to both Wynwood Walls and Walt Grace Vintage (they're just 3 minutes apart).<br/>Website: https://thewynwoodwalls.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Wynwood+Walls+Miami+FL]]></description>
+        <description><![CDATA[<b>Tue Dec 29 · 11:35 AM</b> · Explore<br/>Address: 2516 NW 2nd Ave, Miami, FL 33127<br/>Miami's colorful outdoor street-art neighborhood—and a major real-life inspiration for GTA 6's mural-covered arts district—where entire warehouse blocks are painted by world-famous graffiti artists alongside indie sneaker shops and cafes.<br/>Tip: Park once in a Wynwood garage and walk to both Wynwood Walls and Walt Grace Vintage (they're just 3 minutes apart).<br/>Website: https://thewynwoodwalls.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Wynwood+Walls+Miami+FL]]></description>
         <styleUrl>#pin-day2</styleUrl>
         <Point>
           <coordinates>-80.1994,25.801,0</coordinates>
@@ -164,26 +188,10 @@
       </Placemark>
       <Placemark>
         <name>Walt Grace Vintage (Cars · Guitars · Cafe)</name>
-        <description><![CDATA[<b>Tue Dec 29 · 11:30 AM (Opens 11 AM)</b> · Car Culture<br/>Address: 300 NW 26th St, Miami, FL 33127<br/>A genuinely one-of-a-kind Wynwood gallery that blends three awesome worlds under one roof: museum-grade classic Porsches and Ferraris, walls of rare vintage electric guitars, and a killer specialty espresso bar. You can sip a coffee while checking out multi-million-dollar analog supercars up close.<br/>Tip: Closed Mondays, OPEN Tuesdays 11 AM – 7 PM — lines up right with Dec 29!<br/>Website: https://waltgracevintage.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Walt+Grace+Vintage+300+NW+26th+St+Miami+FL]]></description>
+        <description><![CDATA[<b>Tue Dec 29 · 12:00 PM (Opens 11 AM)</b> · Car Culture<br/>Address: 300 NW 26th St, Miami, FL 33127<br/>A genuinely one-of-a-kind Wynwood gallery that blends three awesome worlds under one roof: museum-grade classic Porsches and Ferraris, walls of rare vintage electric guitars, and a killer specialty espresso bar. You can sip a coffee while checking out multi-million-dollar analog supercars up close.<br/>Tip: Closed Mondays, OPEN Tuesdays 11 AM – 7 PM — lines up right with Dec 29!<br/>Website: https://waltgracevintage.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Walt+Grace+Vintage+300+NW+26th+St+Miami+FL]]></description>
         <styleUrl>#pin-day2</styleUrl>
         <Point>
           <coordinates>-80.2001,25.8037,0</coordinates>
-        </Point>
-      </Placemark>
-      <Placemark>
-        <name>Venetian Causeway (GTA 6 &apos;Rialto Islands&apos; Cruise)</name>
-        <description><![CDATA[<b>Tue Dec 29 · Quick 10-Min Bay Loop from Wynwood</b> · GTA 6 · Scenic Drive<br/>Address: Venetian Causeway, Miami, FL 33139<br/>Featured prominently in the GTA 6 trailers as the 'Rialto Islands,' this historic chain of artificial islands and low-lying drawbridges stretches across Biscayne Bay between Downtown Miami and Miami Beach. Rockstar recreated it right down to the toll booth and waterfront mansions—super fun, low-stress car sightseeing just 5 minutes from Wynwood.<br/>Tip: Small toll ($2.25). Great quick bay cruise right out of Wynwood—and you can turn back before hitting South Beach traffic if Ocean Drive looks jammed!<br/>Website: https://www.miamidade.gov<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Venetian+Causeway+Miami+FL]]></description>
-        <styleUrl>#pin-day2</styleUrl>
-        <Point>
-          <coordinates>-80.165,25.791,0</coordinates>
-        </Point>
-      </Placemark>
-      <Placemark>
-        <name>Ocean Drive &amp; The Colony Hotel (GTA 6 &apos;Ocean Beach&apos;)</name>
-        <description><![CDATA[<b>Tue Dec 29 · Optional (Skip if South Beach is slow)</b> · GTA 6 · Optional Detour<br/>Address: 736 Ocean Dr, Miami Beach, FL 33139<br/>The iconic pastel neon Art Deco strip featured all over the GTA 6 trailers as 'Ocean Beach,' anchored by The Colony Hotel's glowing blue sign and classic palm-lined beachfront. Worth a quick look if traffic is moving, or skip cleanly if South Beach looks backed up—we'll make the game-time call!<br/>Tip: Check the live 🚦 Traffic toggle on this map before crossing to South Beach; real-life Ocean Drive is partially pedestrianized and slow during holiday week.<br/>Website: https://colonymiami.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=The+Colony+Hotel+736+Ocean+Dr+Miami+Beach+FL]]></description>
-        <styleUrl>#pin-day2</styleUrl>
-        <Point>
-          <coordinates>-80.1316,25.7775,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
@@ -227,6 +235,14 @@
         </Point>
       </Placemark>
       <Placemark>
+        <name>Card Sound Road &amp; Alabama Jack&apos;s (Scenic Keys Backroad)</name>
+        <description><![CDATA[<b>Tue Dec 29 · 4:00 PM (Scenic Entry to Key Largo)</b> · Scenic Drive · Keys<br/>Address: 58000 Card Sound Rd, Key Largo, FL 33030<br/>A short, unforgettable scenic detour into Key Largo instead of the flat 18-Mile Stretch: Card Sound Road winds through wild mangrove islands past Alabama Jack's—an iconic weathered open-air shack perched on stilts over a mangrove canal—then climbs the sweeping high-arch Card Sound Bridge with panoramic views over Biscayne Bay and Barnes Sound.<br/>Tip: Only adds ~5–10 mins (small bridge toll) and drops you straight onto northern Key Largo just minutes from Caribbean Club & Pennekamp!<br/>Website: https://www.facebook.com/p/Alabama-Jacks-100063462615437/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Alabama+Jacks+58000+Card+Sound+Rd+Key+Largo+FL]]></description>
+        <styleUrl>#pin-day2</styleUrl>
+        <Point>
+          <coordinates>-80.3788,25.2913,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
         <name>Caribbean Club — Key Largo (GTA 6 &apos;The Rusty Anchor&apos;)</name>
         <description><![CDATA[<b>Tue Dec 29 · 4:30 PM (2 mins from Sundowners!)</b> · GTA 6 Landmark<br/>Address: 104080 Overseas Hwy, Key Largo, FL 33037<br/>THE famous Key Largo waterfront dive bar that inspired 'The Rusty Anchor' in GTA 6's Leonida Keys (Key Lento)—and also where the classic 1948 Humphrey Bogart movie 'Key Largo' was filmed! Complete with its weathered bayside pier, sticker-plastered walls, old-school Florida vibe, and historic rooftop windmill aesthetic, it's become a huge IRL pilgrimage stop for GTA fans.<br/>Tip: Sits literally 2 minutes north of Pennekamp & Sundowners right on US-1! (Note: it's an old-school 21+ dive bar inside, so if Ryan's under 21 it's still an awesome quick outdoor pier/waterfront sunset photo & merch stop!)<br/>Website: https://www.caribbeanclubkl.com/<br/>Google Maps: https://www.google.com/maps/search/?api=1&query=Caribbean+Club+104080+Overseas+Hwy+Key+Largo+FL]]></description>
         <styleUrl>#pin-day2</styleUrl>
@@ -259,21 +275,21 @@
         </Point>
       </Placemark>
       <Placemark>
-        <name>Day 2A · Scenic A1A Coastal Cruise (FLL → Hollywood → Haulover → Wynwood, Skipping South Beach)</name>
-        <description><![CDATA[~30 mi · ~1 hr scenic oceanfront drive]]></description>
+        <name>Day 2A · Full Scenic A1A Cruise (FLL → Hollywood → Haulover → Ocean Drive → South Pointe → Venetian Causeway → Wynwood)</name>
+        <description><![CDATA[~36 mi · ~1h 15m scenic oceanfront drive]]></description>
         <styleUrl>#line-route-day2-a1a</styleUrl>
         <LineString>
           <tessellate>1</tessellate>
-          <coordinates>-80.1418,26.1188,0 -80.1106,26.0847,0 -80.1294,26.0463,0 -80.119,26.0112,0 -80.1394,25.9188,0 -80.1285,25.8932,0 -80.165,25.888,0 -80.2001,25.8037,0</coordinates>
+          <coordinates>-80.1418,26.1188,0 -80.1106,26.0847,0 -80.119,26.0112,0 -80.1285,25.8932,0 -80.1316,25.7775,0 -80.134,25.7658,0 -80.165,25.791,0 -80.2001,25.8037,0</coordinates>
         </LineString>
       </Placemark>
       <Placemark>
-        <name>Day 2B · Wynwood → Micro Center → Old Cutler / Coral Castle → Key Largo</name>
-        <description><![CDATA[~78 mi · ~1h 45m]]></description>
+        <name>Day 2B · Wynwood → Micro Center → Old Cutler → Card Sound Bridge → Key Largo</name>
+        <description><![CDATA[~82 mi · ~1h 50m]]></description>
         <styleUrl>#line-route-day2-south</styleUrl>
         <LineString>
           <tessellate>1</tessellate>
-          <coordinates>-80.2001,25.8037,0 -80.2528,25.765,0 -80.3223,25.7723,0 -80.2644,25.7119,0 -80.4444,25.5005,0 -80.415,25.235,0 -80.405,25.12,0 -80.4283,25.1118,0 -80.444,25.092,0</coordinates>
+          <coordinates>-80.2001,25.8037,0 -80.2528,25.765,0 -80.3223,25.7723,0 -80.2644,25.7119,0 -80.4444,25.5005,0 -80.3788,25.2913,0 -80.3944,25.1486,0 -80.4283,25.1118,0 -80.444,25.092,0</coordinates>
         </LineString>
       </Placemark>
     </Folder>
