@@ -519,7 +519,6 @@
         </div>
         <div class="map-floating">
           <button class="btn btn-light" id="btn-toggle-traffic" type="button">🚦 Traffic: Off</button>
-          <button class="btn btn-light" id="btn-toggle-hotels" type="button">🏨 Hotels: On</button>
           <button class="btn btn-light" id="btn-fit-map" type="button">⌖ Fit Route</button>
         </div>
         <div class="map-legend">
@@ -655,6 +654,8 @@
             if (parsed.notes && typeof parsed.notes === "object") defaults.notes = parsed.notes;
           }
         } catch {}
+        defaults.showHotels = false;
+        if (defaults.activeTab === "hotels") defaults.activeTab = "all";
         defaults.dropMode = false;
         defaults.openNoteFor = null;
         return defaults;
@@ -1083,7 +1084,8 @@
           hasPoints = true;
         });
 
-        if (state.showHotels || state.activeTab === "hotels") {
+        // Hotels disabled by user preference
+        if (false && state.showHotels) {
           data.hotels.forEach((hotel) => {
             const marker = new google.maps.Marker({
               position: { lat: hotel.lat, lng: hotel.lng },
@@ -1227,7 +1229,6 @@
           { id: "gta6", label: "🎮 GTA 6", color: "#db2777" },
           { id: "parks", label: "🌿 Parks & Museums", color: "#059669" },
           ...data.days.map((d) => ({ id: d.id, label: `${d.label} · ${d.shortDate}`, color: d.color })),
-          { id: "hotels", label: "Hotels", color: "#4f46e5" },
         ];
         tabsEl.innerHTML = items
           .map(
@@ -1360,9 +1361,7 @@
           `;
         } else if (state.activeTab === "picks") {
           const pickedStops = getVisibleStops();
-          const pickedHotels = data.hotels.filter(
-            (h) => state.votes[h.id] === "must" || (state.notes[h.id] && state.notes[h.id].length > 0)
-          );
+          const pickedHotels = [];
           html += `
             <div class="day-banner" style="border-left-color:#ea580c">
               <div class="day-banner-top">
@@ -1692,14 +1691,6 @@ ${hotelsXml}
         updateTrafficBtn();
       });
 
-      const hotelBtn = document.getElementById("btn-toggle-hotels");
-      hotelBtn.addEventListener("click", () => {
-        state.showHotels = !state.showHotels;
-        saveState();
-        hotelBtn.textContent = `🏨 Hotels: ${state.showHotels ? "On" : "Off"}`;
-        renderMap(false);
-      });
-
       document.getElementById("btn-fit-map").addEventListener("click", () => renderMap(true));
 
       document.getElementById("btn-share").addEventListener("click", async () => {
@@ -1752,7 +1743,6 @@ ${hotelsXml}
         if (e.target === modal) modal.classList.remove("open");
       });
 
-      hotelBtn.textContent = `🏨 Hotels: ${state.showHotels ? "On" : "Off"}`;
       updateTrafficBtn();
       updateShareButton();
       applyLayout(false);
